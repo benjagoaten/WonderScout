@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+publish/
+Releases/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Things the app writes at runtime (personal data stays on your PC)
+log.txt
+*.log
+date-calibration*.json
+*.tmp
+
+# Claude Code session files
+.claude/

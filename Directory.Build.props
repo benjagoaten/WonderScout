@@ -1,0 +1,8 @@
+<Project>
+  <!-- Applies to every project in this folder.
+       Non-deterministic builds give each compiled DLL a unique hash. Windows Smart App Control caches
+       its block decision per file hash, so an identical rebuild of a blocked DLL would stay blocked. -->
+  <PropertyGroup>
+    <Deterministic>false</Deterministic>
+  </PropertyGroup>
+</Project>

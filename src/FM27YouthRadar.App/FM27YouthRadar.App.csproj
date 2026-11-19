@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Windows desktop app (WPF). Uses the same Core library as the console tool. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Only for the tray icon / Windows notifications (NotifyIcon). Its namespace is not imported
+         globally (see below), so names like MessageBox keep meaning the WPF ones. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FM27YouthRadar.App</RootNamespace>
+    <AssemblyName>FM27 Youth Radar</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <!-- Icon for the .exe (Explorer, taskbar, shortcuts). Rendered from AppIcon.xaml. -->
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- Version shown in the app and used by the installer/updates. Raise it for every release. -->
+    <Version>0.9.0</Version>
+    <!-- Our own Main (Program.cs) so Velopack can run before the app starts -->
+    <StartupObject>FM27YouthRadar.App.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <None Remove="Assets\app-512.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FM27YouthRadar.Core\FM27YouthRadar.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\config\offsets.json" Link="offsets.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+  </ItemGroup>
+
+</Project>

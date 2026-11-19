@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Platforms>x64</Platforms>
+    <!-- FM27 is a 64-bit process; a 64-bit reader is required to read its full address space. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FM27YouthRadar.Cli</RootNamespace>
+    <AssemblyName>FM27YouthRadar</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FM27YouthRadar.Core\FM27YouthRadar.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The single config file with process names, version profiles, signatures and offsets.
+         It lives in /config and is copied next to the .exe on every build. -->
+    <None Include="..\..\config\offsets.json" Link="offsets.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,287 @@
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
+using FM27YouthRadar.App.ViewModels;
+
+namespace FM27YouthRadar.App;
+
+/// <summary>
+/// The main window. All data logic lives in MainViewModel; this file only does window-specific things:
+/// the dark title bar and the player profile card (open/close animations, blurred background).
+/// </summary>
+public partial class MainWindow : Window
+{
+    private readonly MainViewModel _vm = new();
+    private readonly BlurEffect _blur = new() { Radius = 0, KernelType = KernelType.Gaussian, RenderingBias = RenderingBias.Performance };
+    private bool _cardOpen;
+    private readonly Services.TrayNotifier _tray = new();
+
+    private void BringToFront()
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        Activate();
+    }
+
+    public MainWindow()
+    {
+        InitializeComponent();
+        DataContext = _vm;
+        SourceInitialized += (_, _) => UseDarkTitleBar();
+        // Start screen while pictures load and the first scan runs (at least ~1.3 s, so it never just flickers).
+        Loaded += async (_, _) =>
+        {
+            StartGlowDrift();
+            SplashSweep.BeginAnimation(RotateTransform.AngleProperty,
+                new DoubleAnimation(0, 360, TimeSpan.FromSeconds(1.6)) { RepeatBehavior = RepeatBehavior.Forever });
+            var minimum = Task.Delay(1300);
+            // Newest offsets from GitHub first (max 3 s; after an FM patch this is what makes the scan work again)
+            try { await Services.OffsetsUpdater.RefreshAsync(TimeSpan.FromSeconds(3)); await _vm.StartAsync(); }
+            finally { await minimum; HideSplash(); }
+            _vm.StartUpdateChecks();
+        };
+        StateChanged += (_, _) => OnWindowStateChanged();
+        Closed += (_, _) => _vm.Dispose();
+        // The card never gets taller than the window (its attribute area scrolls instead).
+        SizeChanged += (_, _) =>
+        {
+            Card.MaxHeight = Math.Max(300, ActualHeight - 120);
+            AttrCard.MaxWidth = Math.Max(600, ActualWidth - 60);
+            // second light sits bottom right
+            System.Windows.Controls.Canvas.SetLeft(GlowB, ActualWidth - 720);
+            System.Windows.Controls.Canvas.SetTop(GlowB, ActualHeight - 520);
+        };
+
+        _vm.PropertyChanged += OnViewModelChanged;
+        SetupSelection();
+
+        // Windows notifications for new wonderkids / hidden gems while the app is in the background.
+        _tray.IconClicked += BringToFront;
+        _tray.NotificationClicked += tag =>
+        {
+            BringToFront();
+            if (tag is PlayerRow row) _vm.SelectedPlayer = row;
+        };
+        _vm.Discovery += (title, text, row) =>
+        {
+            if (_vm.WindowsNotifications && !IsActive) _tray.Show(title, text, row);
+        };
+        Closed += (_, _) => _tray.Dispose();
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key != Key.Escape) return;
+            if (_vm.IsShortlistPickerOpen) { _vm.IsShortlistPickerOpen = false; e.Handled = true; }
+            else if (_vm.IsAttrSearchOpen) { _vm.ApplyAttrSearchCommand.Execute(null); e.Handled = true; }
+            else if (_vm.SelectedPlayer != null) { _vm.SelectedPlayer = null; e.Handled = true; }
+            else if (_vm.HasChecked) { _vm.ClearChecks(); e.Handled = true; }
+        };
+    }
+
+    // ------------------------------------------------------------------ profile card + attribute window
+
+    private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.Page)) { AnimatePageIn(); return; }
+        if (e.PropertyName == nameof(MainViewModel.IsAttrSearchOpen))
+        {
+            if (_vm.IsAttrSearchOpen) OpenLayer(AttrOverlay, AttrCardScale);
+            else CloseLayer(AttrOverlay, AttrCardScale);
+            return;
+        }
+        if (e.PropertyName != nameof(MainViewModel.SelectedPlayer)) return;
+        var player = _vm.SelectedPlayer;
+        if (player == null)
+        {
+            if (_cardOpen) { _cardOpen = false; CloseLayer(Overlay, CardScale); TintGlow(null); }
+            return;
+        }
+        TintGlow(player);
+        // The card keeps showing the player while it fades out, so it gets its own DataContext.
+        Card.DataContext = player;
+        if (!_cardOpen) { _cardOpen = true; OpenLayer(Overlay, CardScale); }
+    }
+
+    private static readonly IEasingFunction EaseOut = new CubicEase { EasingMode = EasingMode.EaseOut };
+    private static readonly IEasingFunction EaseIn = new CubicEase { EasingMode = EasingMode.EaseIn };
+
+    private static DoubleAnimation Anim(double to, int ms, IEasingFunction ease) =>
+        new(to, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
+
+    private int _openLayers;
+
+    /// <summary>Blur and dim the window, then let the card zoom softly into place.</summary>
+    private void OpenLayer(FrameworkElement layer, ScaleTransform scale)
+    {
+        if (layer.Visibility == Visibility.Visible && layer.Opacity > 0.99) return;
+        _openLayers++;
+        MainLayer.Effect = _blur;                 // only while something is shown (blur costs GPU time)
+        layer.Visibility = Visibility.Visible;
+        layer.BeginAnimation(OpacityProperty, Anim(1, 220, EaseOut));
+        _blur.BeginAnimation(BlurEffect.RadiusProperty, Anim(12, 280, EaseOut));
+        scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.94, 1, TimeSpan.FromMilliseconds(300)) { EasingFunction = EaseOut });
+        scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.94, 1, TimeSpan.FromMilliseconds(300)) { EasingFunction = EaseOut });
+    }
+
+    /// <summary>Reverse: the card shrinks a little and fades, the blur clears, then everything is hidden.</summary>
+    private void CloseLayer(FrameworkElement layer, ScaleTransform scale)
+    {
+        if (layer.Visibility != Visibility.Visible) return;
+        _openLayers = Math.Max(0, _openLayers - 1);
+        bool lastOne = _openLayers == 0;
+        var fade = Anim(0, 180, EaseIn);
+        fade.Completed += (_, _) =>
+        {
+            if (layer.Opacity > 0.01) return; // reopened meanwhile
+            layer.Visibility = Visibility.Collapsed;
+            if (_openLayers == 0) MainLayer.Effect = null;
+        };
+        layer.BeginAnimation(OpacityProperty, fade);
+        if (lastOne) _blur.BeginAnimation(BlurEffect.RadiusProperty, Anim(0, 200, EaseIn));
+        scale.BeginAnimation(ScaleTransform.ScaleXProperty, Anim(0.96, 180, EaseIn));
+        scale.BeginAnimation(ScaleTransform.ScaleYProperty, Anim(0.96, 180, EaseIn));
+    }
+
+    /// <summary>Clicking outside the attribute window applies it and closes it.</summary>
+    private void AttrBackdrop_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _vm.ApplyAttrSearchCommand.Execute(null);
+        e.Handled = true;
+    }
+
+    /// <summary>
+    /// A player was picked in one of the lists. Only real clicks/keys open the card (not list refreshes),
+    /// and the list's own selection is cleared right away, so a refresh can never change the shown player
+    /// and clicking the same player again later opens it again.
+    /// </summary>
+    private void PlayerList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (sender is not System.Windows.Controls.Primitives.Selector list) return;
+        if (e.AddedItems.Count != 1 || e.AddedItems[0] is not PlayerRow row) return;
+        // A real pick = the mouse button is down on the list, or the list has keyboard focus (arrow keys).
+        // Only a left click or the arrow keys open a profile (never a right-click or a list refresh).
+        bool arrowKey = Keyboard.IsKeyDown(Key.Up) || Keyboard.IsKeyDown(Key.Down) || Keyboard.IsKeyDown(Key.PageUp)
+                        || Keyboard.IsKeyDown(Key.PageDown) || Keyboard.IsKeyDown(Key.Home) || Keyboard.IsKeyDown(Key.End);
+        bool byUser = Mouse.RightButton != MouseButtonState.Pressed &&
+                      ((list.IsMouseOver && Mouse.LeftButton == MouseButtonState.Pressed) || (list.IsKeyboardFocusWithin && arrowKey));
+        if (!byUser) { list.SelectedItem = null; return; }
+
+        _vm.SelectedPlayer = row;
+        // Clear after this event has finished, so the click doesn't leave a stale highlight behind.
+        Dispatcher.BeginInvoke(() => list.SelectedItem = null, System.Windows.Threading.DispatcherPriority.Background);
+    }
+
+    /// <summary>Enter in the shortlist's name box saves the new name.</summary>
+    private void RenameBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || sender is not System.Windows.Controls.TextBox box) return;
+        box.GetBindingExpression(System.Windows.Controls.TextBox.TextProperty)?.UpdateSource();
+        Keyboard.ClearFocus();
+        e.Handled = true;
+    }
+
+    /// <summary>Clicking the dimmed area outside the card closes it.</summary>
+    private void Backdrop_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _vm.SelectedPlayer = null;
+        e.Handled = true;
+    }
+
+    // ------------------------------------------------------------------ start screen, page changes, background light
+
+    private void HideSplash()
+    {
+        var fade = new DoubleAnimation(0, TimeSpan.FromMilliseconds(480)) { EasingFunction = EaseIn };
+        fade.Completed += (_, _) =>
+        {
+            Splash.Visibility = Visibility.Collapsed;
+            SplashSweep.BeginAnimation(RotateTransform.AngleProperty, null); // stop spinning when hidden
+        };
+        Splash.BeginAnimation(OpacityProperty, fade);
+        SplashScale.BeginAnimation(ScaleTransform.ScaleXProperty, Anim(1.06, 480, EaseIn));
+        SplashScale.BeginAnimation(ScaleTransform.ScaleYProperty, Anim(1.06, 480, EaseIn));
+        AnimatePageIn();
+    }
+
+    /// <summary>The page that just became visible glides up a little and fades in.</summary>
+    private void AnimatePageIn()
+    {
+        FrameworkElement page = _vm.Page switch { 1 => IntakePage, 2 => SettingsPage, 3 => ShortlistsPage, _ => PlayersPage };
+        if (page.RenderTransform is not TranslateTransform move)
+            page.RenderTransform = move = new TranslateTransform();
+        page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)) { EasingFunction = EaseOut });
+        move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(14, 0, TimeSpan.FromMilliseconds(340)) { EasingFunction = EaseOut });
+    }
+
+    /// <summary>The two soft lights behind the glass drift very slowly back and forth.</summary>
+    private void StartGlowDrift()
+    {
+        static void Drift(TranslateTransform t, DependencyProperty prop, double to, double seconds)
+        {
+            t.BeginAnimation(prop, new DoubleAnimation(0, to, TimeSpan.FromSeconds(seconds))
+            {
+                AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever,
+                EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut },
+            });
+        }
+        Drift(GlowAMove, TranslateTransform.XProperty, 160, 17);
+        Drift(GlowAMove, TranslateTransform.YProperty, 110, 23);
+        Drift(GlowBMove, TranslateTransform.XProperty, -180, 19);
+        Drift(GlowBMove, TranslateTransform.YProperty, -120, 26);
+    }
+
+    private static readonly Color Mint = Color.FromRgb(0x1D, 0xE9, 0xB6), Blue = Color.FromRgb(0x3B, 0x82, 0xF6);
+
+    /// <summary>While a profile is open the background light takes that club's colours; back to mint/blue after.</summary>
+    private void TintGlow(PlayerRow? player)
+    {
+        Color a = Mint, b = Blue;
+        if (player?.Player.Club is { } club && Services.ClubColors.For(club.Uid) is { } pair)
+        {
+            a = pair.Primary; b = pair.Secondary;
+        }
+        void To(GradientStop stop, Color c, byte alpha) =>
+            stop.BeginAnimation(GradientStop.ColorProperty,
+                new ColorAnimation(Color.FromArgb(alpha, c.R, c.G, c.B), TimeSpan.FromMilliseconds(600)) { EasingFunction = EaseOut });
+        To(GlowAColor, a, 0x38); To(GlowAEdge, a, 0);
+        To(GlowBColor, b, 0x2C); To(GlowBEdge, b, 0);
+    }
+
+    // ------------------------------------------------------------------ own title bar
+
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+    private void Maximize_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+    /// <summary>
+    /// A maximised window with its own title bar sticks out a few pixels past the screen edges,
+    /// so the content is moved in by that much; the maximise button switches to "restore".
+    /// </summary>
+    private void OnWindowStateChanged()
+    {
+        bool max = WindowState == WindowState.Maximized;
+        var edge = SystemParameters.WindowResizeBorderThickness;
+        Root.Margin = max ? new Thickness(edge.Left + 4, edge.Top + 4, edge.Right + 4, edge.Bottom + 4) : new Thickness(0);
+        MaxButton.Content = max ? "\uE923" : "\uE922";
+        MaxButton.ToolTip = max ? "Gendan" : "Maksimer";
+    }
+
+    // ------------------------------------------------------------------ dark title bar
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
+
+    /// <summary>Asks Windows 10/11 to draw the title bar dark, so it matches the app.</summary>
+    private void UseDarkTitleBar()
+    {
+        const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20, DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2;
+        var hwnd = new WindowInteropHelper(this).Handle;
+        int on = 1, round = DWMWCP_ROUND;
+        DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int));
+        DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref round, sizeof(int)); // Windows 11 rounded corners
+    }
+}

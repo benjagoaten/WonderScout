@@ -1,0 +1,91 @@
+{
+  // FM27 Youth Radar config. Comments are allowed in this file.
+  // All memory layout knowledge lives here, keyed by game build, so a patch only needs a new profile.
+  "schemaVersion": 1,
+
+  // Process names to look for (without .exe). FM27 on Steam runs as fm.exe.
+  "processNames": [ "fm" ],
+  // Fallback when no process name matches.
+  "windowTitleContains": "Football Manager 27",
+
+  "profiles": [
+    // Run "FM27YouthRadar info" with the game open: it prints a ready-made profile block
+    // for your exact build. Paste it here, then copy signatures/offsets from the previous profile
+    // and verify them (docs/LOCATING.md). A profile only matches if every non-null "match" field
+    // equals the running build.
+    {
+      "name": "FM27 Steam build 26620374",
+      "gameVersion": "FILL IN (shown in FM main menu)",
+      "verified": true,
+      "match": {
+        "steamBuildId": "26620374",
+        "gameAssemblyFingerprint": "GA-6AF5C817-59904984"
+      },
+      "module": "game_plugin.dll",
+      "signatures": {
+        // MSVC RTTI class names. The vtables are found at runtime, so these survive most patches.
+        "rtti.player": ".?AVACTUAL_PLAYER@db@@",
+        "rtti.club": ".?AVCLUB@db@@",
+        "rtti.nation": ".?AVNATION@db@@",
+        "rtti.currency": ".?AVCURRENCY_RECORD@db@@",
+        // The single TRANSFER_MANAGER object holds the current in-game date at game.dateOffset
+        // (found with calibrate-date: followed 22/3/2028 -> 23/3/2028; there is exactly one such object).
+        "rtti.gameDate": ".?AVTRANSFER_MANAGER@@"
+      },
+      "offsets": {
+        // db::ACTUAL_PLAYER (offsets from the object start = its vtable pointer)
+        "player.size": "0x3C8",        // objects are 0x3C8 bytes, packed back to back
+        "player.value": "0x234",       // int32 market value in base currency (x currency.rate = shown value)
+        "value.notForSale": "300000000", // marker value FM shows as "Ikke til salg" (e.g. Messi)
+        "player.ca": "0x264",          // int16, 1..200
+        "player.pa": "0x266",          // int16, 1..200 (resolved in a running save)
+        // Milestone 3. All verified against Anders Blynov's in-game profile (2028-04).
+        "player.positions": "0x150",   // 15 bytes, ratings 1..20 in order GK SW DL DC DR DM WBL WBR ML MC MR AML AMC AMR ST
+        "player.attributes": "0x15F",  // 54 bytes, 1..100 (shown in game as round(v/5)); order in Models/Attributes.cs
+        "player.height": "0x22E",      // int16 cm
+        "player.personality": "0x2F8", // 8 bytes, 1..20; which byte is which trait is NOT confirmed yet
+        "player.contract": "0x330",    // -> db::FULL_CONTRACT (null = no contract)
+        "contract.weeklyWage": "0x20", // int32 per week, base currency (404 x 8.70 x 52/12 = "15K kr/måned")
+        "contract.expiryDay": "0x48",  // (int16 day-of-year, int16 year): 366/2028 = 31/12/2028
+        "player.femaleByte": "0x2A1",  // bit 0x10 set = female player. Verified: set for all 143 women
+        "player.femaleMask": "0x10",   // with women's name flags, 0 of 3000 men; women are excluded from scans
+        "player.id": "0x290",          // int32, per-save row id
+        "player.uid": "0x294",         // int32, FM unique ID
+        "player.fullName": "0x2C8",    // -> string
+        "player.firstName": "0x2D8",   // -> name entry -> string
+        "player.secondName": "0x2E0",  // -> name entry -> string
+        "player.commonName": "0x2E8",  // -> name entry -> string (null for most players)
+        "player.nation": "0x2F0",      // -> db::NATION
+        "player.dobDay": "0x310",      // int16 day of year
+        "player.dobYear": "0x312",     // int16 year
+        "player.team": "0x130",        // -> db::TEAM the player plays for (current club = team.club)
+        "player.previousClub": "0x390",// -> db::CLUB (previous club, e.g. Kane -> Tottenham; not used yet)
+        "team.club": "0x30",           // db::TEAM -> db::CLUB
+        "nameEntry.string": "0x0",
+
+        // db::NATION
+        "nation.uid": "0xC",           // int32 FM nation ID (graphics packs: Benin = 7, Danmark = 764)
+        "nation.name": "0x18",         // -> string, e.g. "Danmark" (in the game's language)
+        "nation.shortName": "0x20",
+        "nation.code": "0x28",         // -> string, e.g. "DEN"
+        "nation.currency": "0x100",    // -> db::CURRENCY_RECORD
+
+        // db::CURRENCY_RECORD
+        "currency.name": "0x18",       // -> string, "Danish Krone"
+        "currency.symbol": "0x30",     // -> string, "kr."
+        "currency.rate": "0x38",       // float, base currency -> this currency (DKK 8.70)
+
+        // db::CLUB
+        "club.uid": "0xC",             // int32 FM club ID (logo packs: Brøndby = 496, FC København = 505)
+        "club.name": "0xC0",
+        "club.shortName": "0xC8",
+        "club.nation": "0xD8",         // -> db::NATION
+
+        // Dates are (int16 day-of-year, int16 year) with day 1 = 1 January. Verified against known
+        // birthdays: Messi 175/1987 = 24 Jun, Haaland 203/2000 = 21 Jul, Mbappe = 20 Dec, Yamal = 13 Jul.
+        "date.dayBase": "1",
+        "game.dateOffset": "0x7F4"     // in the rtti.gameDate object: (int16 day-of-year, int16 year)
+      }
+    }
+  ]
+}
