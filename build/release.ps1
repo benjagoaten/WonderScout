@@ -4,7 +4,8 @@
   First time only:   dotnet tool install -g vpk
   Build locally:     .\build\release.ps1 -Version 0.9.0
   Build + publish:   .\build\release.ps1 -Version 0.9.1 -Publish
-                     (needs $env:GITHUB_TOKEN = a GitHub token with "repo" access, and GitHubRepo set in
+                     (needs a GitHub token with "Contents: Read and write" on the repo, in $env:GITHUB_TOKEN
+                      or in %USERPROFILE%\.wonderscout\github-token.txt, and GitHubRepo set in
                       src\FM27YouthRadar.App\Services\AppInfo.cs)
 
   Output: .\Releases\  ->  WonderScout-win-Setup.exe  (what people download)
@@ -44,7 +45,10 @@ if ($LASTEXITCODE -ne 0) { throw 'vpk pack failed' }
 
 if ($Publish) {
     if (-not $repoUrl) { throw 'Set GitHubRepo in AppInfo.cs first.' }
-    if (-not $env:GITHUB_TOKEN) { throw 'Set $env:GITHUB_TOKEN first.' }
+    # The token: $env:GITHUB_TOKEN, or the file %USERPROFILE%\.wonderscout\github-token.txt (outside the repo, never in git)
+    $tokenFile = Join-Path $env:USERPROFILE '.wonderscout\github-token.txt'
+    if (-not $env:GITHUB_TOKEN -and (Test-Path $tokenFile)) { $env:GITHUB_TOKEN = (Get-Content -Raw $tokenFile).Trim() }
+    if (-not $env:GITHUB_TOKEN) { throw "No GitHub token: set `$env:GITHUB_TOKEN or save it in $tokenFile" }
     Write-Host "== Publishing GitHub Release v$Version"
     vpk upload github --repoUrl $repoUrl --token $env:GITHUB_TOKEN --publish `
         --releaseName "WonderScout $Version" --tag "v$Version" -o Releases
