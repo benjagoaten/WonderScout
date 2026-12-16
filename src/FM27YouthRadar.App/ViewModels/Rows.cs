@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Windows.Media;
 using FM27YouthRadar.App.Services;
 using FM27YouthRadar.Core.Analysis;
@@ -35,13 +36,13 @@ public sealed class PlayerRow : Mvvm.ObservableObject
     /// <summary>Average CA of the club's 15 best players (see Core ClubStrength); null without a club.</summary>
     public double? ClubStrength { get; }
     /// <summary>"Wonderkid", "Skjult perle" or both, for notifications and the card.</summary>
-    public string DiscoveryText => (IsWonderkid, IsHiddenGem) switch
+    public string DiscoveryText => L.T((IsWonderkid, IsHiddenGem) switch
     {
         (true, true) => "Wonderkid · skjult perle",
         (true, false) => "Wonderkid",
         (false, true) => "Skjult perle",
         _ => ""
-    };
+    });
     public string ClubStrengthText => ClubStrength is double s ? $"{Core.Analysis.ClubStrength.Label(s)} ({s:0})" : "–";
 
     // ---- Milestone 4: talent score
@@ -63,27 +64,46 @@ public sealed class PlayerRow : Mvvm.ObservableObject
         {
             if (Player.Attributes is not { } a) return "?";
             int l = a[Attr.LeftFoot], r = a[Attr.RightFoot];
-            return l == r ? $"Begge: {PlayerAttributes.FootLabel(l)}"
-                 : r > l ? $"Højre ({PlayerAttributes.FootLabel(r).ToLower()})"
-                 : $"Venstre ({PlayerAttributes.FootLabel(l).ToLower()})";
+            return l == r ? L.F("Begge: {0}", PlayerAttributes.FootLabel(l))
+                 : r > l ? L.F("Højre ({0})", PlayerAttributes.FootLabel(r).ToLower(L.Culture))
+                 : L.F("Venstre ({0})", PlayerAttributes.FootLabel(l).ToLower(L.Culture));
         }
     }
     // Academy players without a real contract have an empty date (year 1900) and no wage.
     private bool HasContract => Player.Contract is { } c && c.Expires is { Year: > 1950 };
     public string WageText => HasContract && Player.Contract is { } c && c.WeeklyWageBase > 0
-        ? $"{(_currency?.FromBase(c.WeeklyWageBase) ?? c.WeeklyWageBase) * 52 / 12:N0} {_currency?.Symbol ?? ""}/md.".Replace("  ", " ")
+        ? L.F("{0:N0} {1}/md.", (_currency?.FromBase(c.WeeklyWageBase) ?? c.WeeklyWageBase) * 52 / 12, _currency?.Symbol ?? "").Replace("  ", " ")
         : "–";
-    public string ContractText => HasContract ? Player.Contract!.Expires!.Value.ToString("dd-MM-yyyy") : "Ingen kontrakt";
+    public string ContractText => HasContract ? Player.Contract!.Expires!.Value.ToString("d", L.Culture) : L.T("Ingen kontrakt");
     public string QuickFacts => $"{PositionText} · {HeightText} · {FootText}";
 
     private IReadOnlyList<AttrColumn>? _attrColumns;
     /// <summary>Teknisk / Mental / Fysisk (+ Målmand for keepers) for the player panel.</summary>
     public IReadOnlyList<AttrColumn> AttrColumns => _attrColumns ??= BuildColumns();
 
+    // ---- Udvikling: what to train and which traits suit him (Core DevelopmentAdvisor)
+    private DevelopmentPlan? _plan;
+    private bool _planDone;
+    private DevelopmentPlan? Plan
+    {
+        get
+        {
+            if (!_planDone) { _plan = DevelopmentAdvisor.For(Player); _planDone = true; }
+            return _plan;
+        }
+    }
+    public IReadOnlyList<TrainingRow> TrainingTips => Plan?.Training.Select(t => new TrainingRow(t)).ToList() ?? new();
+    public IReadOnlyList<TraitRow> GoodTraits => Plan?.Traits.Select(t => new TraitRow(t)).ToList() ?? new();
+    public IReadOnlyList<TraitRow> AvoidTraits => Plan?.Avoid.Select(t => new TraitRow(t)).ToList() ?? new();
+    public bool HasGoodTraits => Plan?.Traits.Count > 0;
+    public bool HasAvoidTraits => Plan?.Avoid.Count > 0;
+    public string DevelopmentNote => Plan?.Note ?? "";
+    private HashSet<string> TrainNames => Plan?.Training.Select(t => t.Focus).ToHashSet() ?? new();
+
     private IReadOnlyList<AttrCell>? _hidden;
     /// <summary>The hidden attributes (consistency, important matches, injury proneness...).</summary>
     public IReadOnlyList<AttrCell> HiddenAttrs => _hidden ??= Player.Attributes is { } a
-        ? AttributeCatalog.All.Where(x => x.Group == AttrGroup.Hidden).Select(x => new AttrCell(x.Danish, a[x.Attr])).ToList()
+        ? AttributeCatalog.All.Where(x => x.Group == AttrGroup.Hidden).Select(x => new AttrCell(x.Name, a[x.Attr])).ToList()
         : Array.Empty<AttrCell>();
 
     // Set pieces get their own "Dødbolde" block under Teknisk, like in FM.
@@ -99,19 +119,20 @@ public sealed class PlayerRow : Mvvm.ObservableObject
     private IReadOnlyList<AttrColumn> BuildColumns()
     {
         if (Player.Attributes is not { } a) return Array.Empty<AttrColumn>();
-        var da = StringComparer.Create(new System.Globalization.CultureInfo("da-DK"), false);
+        var da = StringComparer.Create(L.Culture, false);
         var best = TalentScorer.BestPosition(Player);
         var key = TalentScorer.KeyAttributesFor(best).ToHashSet();
+        var train = TrainNames;
         bool keeper = best == Pos.GK;
 
-        List<object> Cells(IEnumerable<AttrInfo> attrs) => attrs.OrderBy(x => x.Danish, da)
-            .Select(x => (object)new AttrCell(x.Danish, a[x.Attr], key.Contains(x.Attr))).ToList();
+        List<object> Cells(IEnumerable<AttrInfo> attrs) => attrs.OrderBy(x => x.Name, da)
+            .Select(x => (object)new AttrCell(x.Name, a[x.Attr], key.Contains(x.Attr), train.Contains(x.Danish))).ToList();
         IEnumerable<AttrInfo> Group(AttrGroup g) => AttributeCatalog.All.Where(x => x.Group == g);
 
         var first = keeper
             ? Cells(AttributeCatalog.All.Where(x => x.Group == AttrGroup.Goalkeeping || KeeperTechnical.Contains(x.Attr)))
             : Cells(Group(AttrGroup.Technical).Where(x => !SetPieces.Contains(x.Attr)));
-        first.Add(new AttrHeader("Dødbolde"));
+        first.Add(new AttrHeader(L.T("Dødbolde")));
         first.AddRange(Cells(AttributeCatalog.All.Where(x => SetPieces.Contains(x.Attr))));
 
         var physical = Cells(Group(AttrGroup.Physical));
@@ -119,28 +140,28 @@ public sealed class PlayerRow : Mvvm.ObservableObject
 
         return new[]
         {
-            new AttrColumn(keeper ? "Målmand" : "Teknisk", first),
-            new AttrColumn("Mental", Cells(Group(AttrGroup.Mental))),
-            new AttrColumn("Fysisk", physical),
+            new AttrColumn(L.T(keeper ? "Målmand" : "Teknisk"), first),
+            new AttrColumn(L.T("Mental"), Cells(Group(AttrGroup.Mental))),
+            new AttrColumn(L.T("Fysisk"), physical),
         };
     }
 
     public Player Player { get; }
     public string Name => Player.DisplayName;
     public int? Age => Player.Age;
-    public string AgeText => Player.Age is int a ? $"{a} år" : "? år";
+    public string AgeText => L.F("{0} år", Player.Age is int a ? a.ToString() : "?");
     public string NationCode => Player.Nation?.Code ?? "?";
     public string NationName => Player.Nation?.Name ?? "?";
-    public string ClubName => Player.Club?.Name ?? "Ingen klub";
+    public string ClubName => Player.Club?.Name ?? L.T("Ingen klub");
     public short CA => Player.CurrentAbility;
     public short PA => Player.PotentialAbility;
     public string ValueText { get; }
     public double ValueSort { get; }
     public int Uid => Player.Uid;
-    public string BornText => Player.DateOfBirth?.ToString("dd-MM-yyyy") ?? "?";
+    public string BornText => Player.DateOfBirth?.ToString("d", L.Culture) ?? "?";
     public string SubLine => $"{AgeText} · {NationName}";
     public string Initials => string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(s => char.ToUpper(s[0])));
-    public string OriginText => Player.IsGenerated ? "Lavet af spillet (newgen)" : "Fra spillets database";
+    public string OriginText => L.T(Player.IsGenerated ? "Lavet af spillet (newgen)" : "Fra spillets database");
     public string? FullNameText => Player.FullName != null && Player.FullName != Name ? Player.FullName : null;
 
     // Talent tier
@@ -159,6 +180,22 @@ public sealed class PlayerRow : Mvvm.ObservableObject
     // Club colours (from the club logo; mint if the club has no logo). Bound with IsAsync in XAML.
     private ClubColors.Pair? Colors => Player.Club is { } c ? ClubColors.For(c.Uid) : null;
     public Brush ClubBrush => Frozen(Colors?.Primary ?? ClubColors.Fallback, 255);
+    public Color ClubColor => Colors?.Primary ?? ClubColors.Fallback;
+    /// <summary>The tilted plate behind the profile card: club colour 1 into 2, strong.</summary>
+    public Brush ClubPlate
+    {
+        get
+        {
+            var p = Colors?.Primary ?? ClubColors.Fallback;
+            var s = Colors?.Secondary ?? Color.FromRgb(0x3B, 0x82, 0xF6);
+            var b = new LinearGradientBrush { StartPoint = new(0, 0), EndPoint = new(1, 1) };
+            b.GradientStops.Add(new GradientStop(Color.FromArgb(200, p.R, p.G, p.B), 0));
+            b.GradientStops.Add(new GradientStop(Color.FromArgb(120, s.R, s.G, s.B), 0.55));
+            b.GradientStops.Add(new GradientStop(Color.FromArgb(40, p.R, p.G, p.B), 1));
+            b.Freeze();
+            return b;
+        }
+    }
     public Brush ClubSoftBrush => Frozen(Colors?.Primary ?? ClubColors.Fallback, 46);
     /// <summary>The profile card's banner: club colour 1 into club colour 2, fading into the card.</summary>
     public Brush ClubBanner
@@ -192,13 +229,36 @@ public sealed class PlayerRow : Mvvm.ObservableObject
 }
 
 /// <summary>One attribute line in the player panel: name, value 1..20 and FM-style colour.</summary>
-public sealed class AttrCell(string name, int value, bool isKey = false)
+public sealed class AttrCell(string name, int value, bool isKey = false, bool isTrain = false)
 {
+    /// <summary>One of the attributes the Udvikling tab says to train (gets a small arrow).</summary>
+    public bool IsTrain { get; } = isTrain;
     public string Name { get; } = name;
     public int Value { get; } = value;
     public Brush Brush => TierBrushes.ForAttribute(Value);
     /// <summary>One of the most important attributes for the player's best position (FM's green highlight).</summary>
     public bool IsKey { get; } = isKey;
+}
+
+/// <summary>One line of "Træn i": priority badge, attribute, its value and why.</summary>
+public sealed class TrainingRow(TrainingTip t)
+{
+    public string Priority => t.Priority.ToString();
+    public string Focus => L.T(t.Focus);
+    public int Value => t.Value;
+    public Brush ValueBrush => TierBrushes.ForAttribute(t.Value);
+    public string Reason => t.Reason;
+}
+
+/// <summary>A trait suggestion (or one to avoid) with a fit bar out of 60 px.</summary>
+public sealed class TraitRow(TraitTip t)
+{
+    public string Name => t.Name;
+    /// <summary>FM's English name under the translated one; not shown twice when the app is in English.</summary>
+    public string FmName => L.Current.Code == "en" ? "" : t.FmName;
+    public string Reason => t.Reason;
+    // fit is the average of the trait's attributes / 20; 10 -> empty bar, 20 -> full
+    public double FitBar => Math.Clamp((t.Fit * 20 - 10) / 10, 0.08, 1) * 60;
 }
 
 /// <summary>A small heading inside a column, e.g. "Dødbolde".</summary>
@@ -227,7 +287,7 @@ public sealed class ScorePartRow(ScorePart part, double totalWeight)
     public string Explanation => part.Explanation;
     public string ValueText => (part.Value * 100).ToString("0");
     public string WeightText => totalWeight > 0 ? $"{part.Weight / totalWeight * 100:0} %" : "0 %";
-    public double Bar => part.Value * 120;
+    public double Bar => part.Value * 72;
 }
 
 /// <summary>A column of attributes (Teknisk, Mental, Fysisk, Målmand).</summary>
@@ -261,7 +321,7 @@ public sealed class CohortNationRow(Nation nation, IReadOnlyList<PlayerRow> play
     public PlayerRow? Best => Players.FirstOrDefault();
     public int Rank { get; set; }
     public string Summary =>
-        $"{Count:N0} spillere · {WorldClass} verdensklasse · {Stars} stjerne-emner · {Good} gode talenter · snit-score {AverageScore:0}";
+        L.F("{0:N0} spillere · {1} verdensklasse · {2} stjerne-emner · {3} gode talenter · snit-score {4:0}", Count, WorldClass, Stars, Good, AverageScore);
     public ImageSource? Flag => GraphicsLibrary.Current.Get(PictureKind.Nation, Nation.Uid, 48);
     public ImageSource? FlagLarge => GraphicsLibrary.Current.Get(PictureKind.Nation, Nation.Uid, 96);
 }

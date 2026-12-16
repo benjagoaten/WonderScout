@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.App.Mvvm;
 using FM27YouthRadar.App.Services;
 
@@ -14,7 +15,7 @@ public sealed partial class MainViewModel
 
     public int CheckedCount => _checked.Count;
     public bool HasChecked => _checked.Count > 0;
-    public string CheckedText => _checked.Count == 1 ? "1 spiller valgt" : $"{_checked.Count} spillere valgt";
+    public string CheckedText => _checked.Count == 1 ? L.T("1 spiller valgt") : L.F("{0} spillere valgt", _checked.Count);
 
     public void SetChecked(PlayerRow row, bool on)
     {
@@ -59,18 +60,18 @@ public sealed partial class MainViewModel
             if (!list.Contains(r.Uid)) { AddTo(list, r); added++; }
         SaveShortlists();
         string text = added == rows.Count
-            ? $"{Players(added)} tilføjet til {list.Name}."
-            : $"{Players(added)} tilføjet til {list.Name} ({rows.Count - added} var der i forvejen).";
-        AddToast(new ToastItem("Shortlist opdateret", text, null, false));
+            ? L.F("{0} tilføjet til {1}.", Players(added), list.Name)
+            : L.F("{0} tilføjet til {1} ({2} var der i forvejen).", Players(added), list.Name, rows.Count - added);
+        AddToast(new ToastItem(L.T("Shortlist opdateret"), text, null, false));
         if (rows.Count > 1 || rows.Any(r => r.IsChecked)) ClearChecks();
 
-        static string Players(int n) => n == 1 ? "1 spiller" : $"{n} spillere";
+        static string Players(int n) => n == 1 ? L.T("1 spiller") : L.F("{0} spillere", n);
     }
 
     public ShortlistItem CreateShortlist(string name)
     {
         name = name.Trim();
-        if (name.Length == 0) name = $"Shortlist {Shortlists.Count + 1}";
+        if (name.Length == 0) name = L.F("Shortlist {0}", Shortlists.Count + 1);
         var item = new ShortlistItem(new ShortlistData { Name = name }, SaveShortlists);
         Shortlists.Add(item);
         SaveShortlists();

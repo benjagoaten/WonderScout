@@ -15,6 +15,8 @@ public sealed class ScanResult
     public int ObjectsFound { get; init; }
     public int Rejected { get; init; }
     public int WomenExcluded { get; init; }
+    /// <summary>Average height of the excluded women (proof that the female flag really is that).</summary>
+    public double WomenAverageHeight { get; init; }
     public int Duplicates { get; init; }
     public TimeSpan LocateTime { get; init; }
     public TimeSpan HeapScanTime { get; init; }
@@ -43,7 +45,9 @@ public sealed class PlayerReader
     private RttiLocator? _rtti;
     private nint _vtPlayer, _vtClub, _vtNation, _vtGameDate, _vtCurrency;
     private readonly ConcurrentDictionary<nint, Currency?> _currencyCache = new();
+    private readonly ConcurrentDictionary<nint, Team?> _teamCache = new();
     private int _womenSkipped;
+    private long _womenHeightSum;
 
     private readonly ConcurrentDictionary<nint, string?> _nameEntryCache = new();
     private readonly ConcurrentDictionary<nint, Nation?> _nationCache = new();
@@ -109,7 +113,7 @@ public sealed class PlayerReader
         if (_l.DayBase == null) warnings.Add("Date format (day 0 or 1 = 1 January) not verified: birth dates may be off by one day.");
 
         // Caches are only valid for one scan: the game frees and reuses memory between scans.
-        _nameEntryCache.Clear(); _nationCache.Clear(); _clubCache.Clear(); _currencyCache.Clear();
+        _nameEntryCache.Clear(); _nationCache.Clear(); _clubCache.Clear(); _currencyCache.Clear(); _teamCache.Clear();
 
         // --- 2. heap scan (players and the date-holding object in the same pass) ---
         var regions = _game.GetReadableRegions().Where(r => r.Kind == RegionKind.Private && r.IsWritable).ToList();
@@ -127,6 +131,7 @@ public sealed class PlayerReader
         var players = new ConcurrentBag<Player>();
         int rejected = 0;
         _womenSkipped = 0;
+        _womenHeightSum = 0;
         int dayBase = _l.DayBase ?? 0;
         Parallel.ForEach(objects, () => new byte[_l.PlayerSize], (addr, loopState, buf) =>
         {
@@ -149,7 +154,7 @@ public sealed class PlayerReader
 
         // --- layout sanity check ---
         if (objects.Count == 0)
-            throw new LayoutMismatchException("No player objects found. Is a save game loaded?");
+            throw new NoPlayersException("No player objects found. Is a save game loaded?");
         double validRatio = (players.Count + women) / (double)objects.Count;
         if (validRatio < 0.90)
             throw new LayoutMismatchException(
@@ -168,6 +173,7 @@ public sealed class PlayerReader
             ObjectsFound = objects.Count,
             Rejected = rejected,
             WomenExcluded = women,
+            WomenAverageHeight = women == 0 ? 0 : _womenHeightSum / (double)women,
             Duplicates = dupes,
             LocateTime = locate,
             HeapScanTime = stats.Elapsed,
@@ -209,6 +215,7 @@ public sealed class PlayerReader
         if ((b[_l.PlayerFemaleByte] & _l.PlayerFemaleMask) != 0)
         {
             Interlocked.Increment(ref _womenSkipped);
+            Interlocked.Add(ref _womenHeightSum, BitConverter.ToInt16(b, _l.PlayerHeight));
             return null;
         }
 
@@ -225,6 +232,7 @@ public sealed class PlayerReader
         // Current club: player -> team (first team, B team, U19...) -> club. Null = no club.
         nint teamPtr = (nint)BitConverter.ToInt64(b, _l.PlayerTeam);
         var club = MemoryReader.IsPlausiblePointer(teamPtr) ? GetClub(_m.ReadPointer(teamPtr + _l.TeamClub)) : null;
+        var team = club != null ? GetTeam(teamPtr, club) : null;
 
         int value = BitConverter.ToInt32(b, _l.PlayerValue);
 
@@ -251,6 +259,7 @@ public sealed class PlayerReader
             Age = age,
             Nation = nation,
             Club = club,
+            Team = team,
             CurrentAbility = ca,
             PotentialAbility = pa,
             ValueBase = Math.Max(0, value),
@@ -271,6 +280,19 @@ public sealed class PlayerReader
         if (wage < 0 || wage > 50_000_000) return null;
         var expiry = new FmDate(_m.ReadInt16(p + _l.ContractExpiryDay), _m.ReadInt16(p + _l.ContractExpiryDay + 2));
         return new Contract(wage, expiry.ToDate(dayBase));
+    }
+
+    /// <summary>db::TEAM: the team's own name (if FM gave it one) and its age limit (100 or more = none).</summary>
+    private Team? GetTeam(nint p, Club club)
+    {
+        if (_l.TeamAgeLimit is not int ageOff) return null;
+        return _teamCache.GetOrAdd(p, ptr =>
+        {
+            int limit = _m.ReadByte(ptr + ageOff);
+            string? name = _l.TeamName is int n ? NullIfEmpty(ReadLenString(_m.ReadPointer(ptr + n))) : null;
+            string? shortName = _l.TeamShortName is int s ? NullIfEmpty(ReadLenString(_m.ReadPointer(ptr + s))) : null;
+            return new Team(ptr, club, name, shortName, limit is > 10 and < 30 ? limit : null);
+        });
     }
 
     private Nation? GetNation(nint p)

@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 namespace FM27YouthRadar.Core.Models;
 
 /// <summary>
@@ -18,7 +19,11 @@ public enum Attr
 
 public enum AttrGroup { Technical, Mental, Physical, Goalkeeping, Hidden, Foot }
 
-public sealed record AttrInfo(Attr Attr, string Danish, AttrGroup Group);
+public sealed record AttrInfo(Attr Attr, string Danish, AttrGroup Group)
+{
+    /// <summary>The name in the chosen language (Danish is the key).</summary>
+    public string Name => L.T(Danish);
+}
 
 public static class AttributeCatalog
 {
@@ -97,7 +102,7 @@ public sealed class PlayerAttributes(byte[] raw)
     public static int ToTwenty(int raw) => Math.Clamp((int)Math.Round(raw / 5.0, MidpointRounding.AwayFromZero), 1, 20);
 
     /// <summary>FM's words for footedness (1..20 scale). Checked: 20 = "Meget stærk", 9 = "Rimelig".</summary>
-    public static string FootLabel(int twenty) => twenty switch
+    public static string FootLabel(int twenty) => L.T(twenty switch
     {
         >= 18 => "Meget stærk",
         >= 15 => "Stærk",
@@ -105,7 +110,7 @@ public sealed class PlayerAttributes(byte[] raw)
         >= 9 => "Rimelig",
         >= 5 => "Svag",
         _ => "Meget svag"
-    };
+    });
 }
 
 /// <summary>Positions in FM27's stored order (15 ratings of 1..20 from player.positions).</summary>
@@ -120,6 +125,10 @@ public static class Positions
     {
         "MV", "LIB", "F(V)", "F(C)", "F(H)", "DM", "WB(V)", "WB(H)", "M(V)", "M(C)", "M(H)", "OM(V)", "OM(C)", "OM(H)", "A(C)"
     };
+
+    /// <summary>The position code in the chosen language ("F(C)" in Danish, "D(C)" in English).</summary>
+    public static string Name(int index) => L.T(Danish[index]);
+    public static string Name(Pos p) => Name((int)p);
 
     /// <summary>Natural = 20, accomplished from 15, competent from 10 (FM's colours: green, light green, yellow).</summary>
     public const int Natural = 20, Accomplished = 15, Competent = 10;

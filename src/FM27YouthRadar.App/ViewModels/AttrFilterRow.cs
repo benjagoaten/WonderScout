@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.App.Mvvm;
 using FM27YouthRadar.Core.Models;
 
@@ -18,7 +19,7 @@ public sealed class AttrSearchItem : ObservableObject
     }
 
     public AttrInfo Info { get; }
-    public string Name => Info.Danish;
+    public string Name => Info.Name;
 
     private double _min;
     /// <summary>The slider value (0..20). Double because sliders work in doubles; always whole numbers.</summary>

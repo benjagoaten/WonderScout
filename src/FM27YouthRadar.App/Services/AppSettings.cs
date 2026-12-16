@@ -8,6 +8,11 @@ namespace FM27YouthRadar.App.Services;
 public sealed class AppSettings
 {
     public string CurrencyNation { get; set; } = "DEN";
+    /// <summary>
+    /// App language (Core/Localization/L.cs): en, da, es, pt, de, fr, it, tr, zh, ru. English on a fresh install;
+    /// the welcome guide's first step lets the user pick another.
+    /// </summary>
+    public string? Language { get; set; }
     public string IntakeMaxAge { get; set; } = "17";
     public string GraphicsFolder { get; set; } = GraphicsLibrary.DefaultRoot;
 
@@ -16,10 +21,21 @@ public sealed class AppSettings
     public bool NotifyWonderkids { get; set; } = true;
     public bool NotifyHiddenGems { get; set; } = true;
     public bool WindowsNotifications { get; set; } = true;
+    /// <summary>True once the welcome guide has been seen (closed, skipped or finished).</summary>
+    public bool WelcomeDone { get; set; }
 
     /// <summary>FM's own shortlist folder, where "Eksportér til FM" puts the files.</summary>
     public string FmShortlistFolder { get; set; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Sports Interactive", "Football Manager 27", "shortlists");
+
+    /// <summary>The club you manage (FM club ID), for the "Min klub" theme.</summary>
+    public int? MyClubUid { get; set; }
+
+    /// <summary>Theme key: "club" (colours of MyClubUid, the standard) or one of ThemeManager.Presets.</summary>
+    public string Theme { get; set; } = "club";
+    /// <summary>The last colours used (#RRGGBB), so the app starts in them before the club logo is loaded.</summary>
+    public string? ThemeAccent { get; set; }
+    public string? ThemeAccent2 { get; set; }
 
     // Talent score weights (see Core/Analysis/TalentScore.cs)
     public double WeightPotential { get; set; } = 45;
@@ -36,10 +52,14 @@ public sealed class AppSettings
         try
         {
             if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
+            {
+                var s = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
+                s.Language ??= "da";   // settings from before languages existed: the app was Danish
+                return s;
+            }
         }
         catch (Exception ex) { Log.Warn($"Settings unreadable, using defaults: {ex.Message}"); }
-        return new AppSettings();
+        return new AppSettings { Language = "en" };
     }
 
     public void Save()

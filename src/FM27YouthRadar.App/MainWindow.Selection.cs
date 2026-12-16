@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -22,13 +23,14 @@ public partial class MainWindow
 
     private void SetupSelection()
     {
-        foreach (var grid in new[] { PlayersGrid, NationGrid, ShortlistGrid })
+        foreach (var grid in new[] { PlayersGrid, NationGrid, ShortlistGrid, ClubGrid })
         {
             grid.ContextMenu = new ContextMenu();   // filled in each time it opens
             grid.PreviewMouseLeftButtonDown += Grid_PreviewMouseLeftButtonDown;
             grid.PreviewMouseMove += Grid_PreviewMouseMove;
             grid.PreviewMouseLeftButtonUp += (_, _) => EndPaint();
-            grid.LostMouseCapture += (_, _) => EndPaint();
+            // (the event also bubbles up from children, e.g. the scroll bar: only the list's own capture counts)
+            grid.LostMouseCapture += (g, e) => { if (ReferenceEquals(e.OriginalSource, g)) EndPaint(); };
             // A right-click must not select the row (that would open the profile); the menu still opens.
             grid.PreviewMouseRightButtonDown += (_, e) => e.Handled = true;
         }
@@ -58,18 +60,30 @@ public partial class MainWindow
         var pos = e.GetPosition(_paintGrid);
         PaintAt(pos);
 
-        // Near the top or bottom edge: keep scrolling while the button is held
-        double edge = 36;
-        int dir = pos.Y < edge + 30 ? -1 : pos.Y > _paintGrid.ActualHeight - edge ? 1 : 0; // +30 = header row
-        if (dir != 0) StartAutoScroll(dir); else StopAutoScroll();
+        // Near or beyond the top/bottom edge: keep scrolling while the button is held, faster the further out you are
+        double edge = 36, top = HeaderHeight(_paintGrid) + edge, bottom = _paintGrid.ActualHeight - edge;
+        double outside = pos.Y < top ? pos.Y - top : pos.Y > bottom ? pos.Y - bottom : 0;
+        if (outside == 0) { StopAutoScroll(); return; }
+        int lines = Math.Min(8, 1 + (int)(Math.Abs(outside) / 45));
+        StartAutoScroll(outside < 0 ? -lines : lines);
     }
+
+    private static double HeaderHeight(DataGrid grid) => FindChild<DataGridColumnHeadersPresenter>(grid)?.ActualHeight ?? 0;
 
     /// <summary>Ticks the row under the point (horizontal position doesn't matter, so you can drag sloppily).</summary>
     private void PaintAt(Point pos)
     {
         if (_paintGrid == null) return;
-        var probe = new Point(Math.Min(Math.Max(pos.X, 60), _paintGrid.ActualWidth - 20), pos.Y);
-        if (_paintGrid.InputHitTest(probe) is DependencyObject hit && RowAt(hit) is { } row && row != _lastPainted)
+        // Outside the list (or the whole window) counts as its first/last visible row.
+        double top = HeaderHeight(_paintGrid) + 6, bottom = Math.Max(top, _paintGrid.ActualHeight - 6);
+        var probe = new Point(Math.Min(Math.Max(pos.X, 60), _paintGrid.ActualWidth - 20), Math.Clamp(pos.Y, top, bottom));
+        var row = _paintGrid.InputHitTest(probe) is DependencyObject hit ? RowAt(hit) : null;
+        // A short list doesn't fill the area: below its end means the last player.
+        if (row == null && pos.Y > top && _paintGrid.Items.Count > 0 &&
+            _paintGrid.ItemContainerGenerator.ContainerFromIndex(_paintGrid.Items.Count - 1) is DataGridRow last &&
+            pos.Y >= last.TranslatePoint(new Point(0, 0), _paintGrid).Y)
+            row = last.Item as PlayerRow;
+        if (row != null && row != _lastPainted)
         {
             // fill any rows skipped by a fast drag between the last painted row and this one
             var items = _paintGrid.Items;
@@ -84,28 +98,31 @@ public partial class MainWindow
         }
     }
 
-    private void StartAutoScroll(int dir)
+    private void StartAutoScroll(int lines)
     {
-        _autoScroll ??= new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
-        _autoScroll.Tag = dir;
-        if (_autoScroll.IsEnabled) return;
-        _autoScroll.Tick += AutoScrollTick;
+        if (_autoScroll == null)
+        {
+            _autoScroll = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
+            _autoScroll.Tick += AutoScrollTick;
+        }
+        _autoScroll.Tag = lines; // negative = up
         _autoScroll.Start();
     }
 
     private void AutoScrollTick(object? sender, EventArgs e)
     {
         if (_paintGrid == null || FindChild<ScrollViewer>(_paintGrid) is not { } sv) { StopAutoScroll(); return; }
-        if ((int)_autoScroll!.Tag! < 0) sv.LineUp(); else sv.LineDown();
+        if (Mouse.LeftButton != MouseButtonState.Pressed) { EndPaint(); return; }
+        int lines = (int)_autoScroll!.Tag!;
+        for (int n = Math.Abs(lines); n > 0; n--)
+            if (lines < 0) sv.LineUp(); else sv.LineDown();
         _paintGrid.UpdateLayout();
         PaintAt(Mouse.GetPosition(_paintGrid));
     }
 
     private void StopAutoScroll()
     {
-        if (_autoScroll == null) return;
-        _autoScroll.Stop();
-        _autoScroll.Tick -= AutoScrollTick;
+        _autoScroll?.Stop();
     }
 
     private void EndPaint()
@@ -159,8 +176,8 @@ public partial class MainWindow
         if (!usingTicks && e.OriginalSource is DependencyObject src && RowAt(src) is { } clicked) rows = new() { clicked };
         if (rows.Count == 0) { e.Handled = true; return; }
 
-        string who = rows.Count == 1 ? rows[0].Name : $"{rows.Count} spillere";
-        menu.Items.Add(new MenuItem { Header = $"Tilføj {who} til shortlist", IsEnabled = false, Icon = Glyph("") });
+        string who = rows.Count == 1 ? rows[0].Name : L.F("{0} spillere", rows.Count);
+        menu.Items.Add(new MenuItem { Header = L.F("Tilføj {0} til shortlist", who), IsEnabled = false, Icon = Glyph("") });
 
         foreach (var list in _vm.Shortlists)
         {
@@ -168,7 +185,7 @@ public partial class MainWindow
             var item = new MenuItem
             {
                 Header = list.Name,
-                InputGestureText = already == rows.Count ? "alle på listen" : already > 0 ? $"{already} på listen" : list.CountText,
+                InputGestureText = already == rows.Count ? L.T("alle på listen") : already > 0 ? L.F("{0} på listen", already) : list.CountText,
                 Icon = Glyph(already == rows.Count ? "" : "", already == rows.Count),
             };
             var target = list;
@@ -176,7 +193,7 @@ public partial class MainWindow
             menu.Items.Add(item);
         }
 
-        var create = new MenuItem { Header = "Ny shortlist…", Icon = Glyph("", true) };
+        var create = new MenuItem { Header = L.T("Ny shortlist…"), Icon = Glyph("", true) };
         create.Click += (_, _) =>
         {
             if (AskForName(rows.Count) is { } name) _vm.AddToShortlist(_vm.CreateShortlist(name), rows);
@@ -186,7 +203,7 @@ public partial class MainWindow
         if (grid == ShortlistGrid && _vm.SelectedShortlist is { } shown)
         {
             menu.Items.Add(new Separator());
-            var remove = new MenuItem { Header = $"Fjern {who} fra {shown.Name}", Icon = Glyph("") };
+            var remove = new MenuItem { Header = L.F("Fjern {0} fra {1}", who, shown.Name), Icon = Glyph("") };
             remove.Click += (_, _) => _vm.RemoveFromCurrentShortlist(rows);
             menu.Items.Add(remove);
         }
@@ -194,7 +211,7 @@ public partial class MainWindow
         if (usingTicks)
         {
             menu.Items.Add(new Separator());
-            var clear = new MenuItem { Header = "Fjern markering", InputGestureText = "Esc", Icon = Glyph("") };
+            var clear = new MenuItem { Header = L.T("Fjern markering"), InputGestureText = "Esc", Icon = Glyph("") };
             clear.Click += (_, _) => _vm.ClearChecks();
             menu.Items.Add(clear);
         }
@@ -213,17 +230,17 @@ public partial class MainWindow
     private string? AskForName(int playerCount)
     {
         var box = new TextBox { Padding = new Thickness(10, 7, 10, 7), Margin = new Thickness(0, 12, 0, 16) };
-        var ok = new Button { Content = "Opret", Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(18, 7, 18, 7), IsDefault = true };
-        var cancel = new Button { Content = "Annuller", Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0), IsCancel = true };
+        var ok = new Button { Content = L.T("Opret"), Style = (Style)FindResource("PrimaryButton"), Padding = new Thickness(18, 7, 18, 7), IsDefault = true };
+        var cancel = new Button { Content = L.T("Annuller"), Padding = new Thickness(14, 7, 14, 7), Margin = new Thickness(0, 0, 8, 0), IsCancel = true };
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
         buttons.Children.Add(cancel);
         buttons.Children.Add(ok);
 
         var panel = new StackPanel();
-        panel.Children.Add(new TextBlock { Text = "Ny shortlist", FontSize = 17, FontWeight = FontWeights.SemiBold, FontFamily = (FontFamily)FindResource("DisplayFont") });
+        panel.Children.Add(new TextBlock { Text = L.T("Ny shortlist"), FontSize = 17, FontWeight = FontWeights.SemiBold, FontFamily = (FontFamily)FindResource("DisplayFont") });
         panel.Children.Add(new TextBlock
         {
-            Text = playerCount == 1 ? "Spilleren kommer på listen med det samme." : $"De {playerCount} spillere kommer på listen med det samme.",
+            Text = playerCount == 1 ? L.T("Spilleren kommer på listen med det samme.") : L.F("De {0} spillere kommer på listen med det samme.", playerCount),
             Foreground = (Brush)FindResource("MutedBrush"), Margin = new Thickness(0, 4, 0, 0),
         });
         panel.Children.Add(box);

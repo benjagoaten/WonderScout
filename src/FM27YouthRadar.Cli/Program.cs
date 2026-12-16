@@ -61,6 +61,9 @@ internal static class Program
                 "scan" => PlayerCommands.Scan(game, config, opts),
                 "intakes" => PlayerCommands.Intakes(game, config, opts),
                 "calibrate-date" => PlayerCommands.CalibrateDate(game, config, opts),
+                "explore" => PlayerCommands.ResolveForResearch(game, config) is { } ep ? Explore.Run(game, ep, opts.Argument, opts.GetInt("depth") ?? 2) : 3,
+                "teams" => PlayerCommands.ResolveForResearch(game, config) is { } tp ? TeamResearch.Run(game, tp, opts.Argument, opts.GetInt("bytes") ?? 0x200) : 3,
+                "check" => PlayerCommands.Check(game, config),
                 "rtti" => PlayerCommands.RttiInfo(game, config, opts.Argument),
                 _ => Usage($"Unknown command '{opts.Command}'")
             };
@@ -183,6 +186,7 @@ internal static class Program
               scan [--top 30] [--max-age 17] [--nation DEN] [--min-pa 120] [--newgens]
                    [--max-value 50m] [--currency DEN] [--csv players.csv]
                                                read all players and list the best by PA
+              check                            does each profile in offsets.json fit the running build?
               calibrate-date <yyyy-mm-dd>      teach the tool where the in-game date is (run twice)
               calibrate-date --reset           start date calibration over
               rtti <ClassName>                 find a C++ class vtable by RTTI name and count its objects

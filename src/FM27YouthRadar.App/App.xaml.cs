@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -37,6 +38,21 @@ public partial class App : Application
         Log.EchoToConsole = false;
         Log.Init();
         Log.Info("Desktop app started");
+        // Colours first, before any window: last time's theme colours (the club logo isn't loaded yet).
+        var settings = Services.AppSettings.Load();
+        L.SetLanguage(settings.Language);   // before any window, so every text starts in the right language
+        try
+        {
+            if (settings.ThemeAccent != null && settings.ThemeAccent2 != null)
+                Services.ThemeManager.Apply((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(settings.ThemeAccent),
+                                            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(settings.ThemeAccent2));
+            else
+            {
+                var (a, b) = Services.ThemeManager.Resolve(settings.Theme, null);
+                Services.ThemeManager.Apply(a, b);
+            }
+        }
+        catch (Exception ex) { Log.Warn($"Theme: {ex.Message}"); }
 
         DispatcherUnhandledException += OnUnhandled;
         TaskScheduler.UnobservedTaskException += (_, args) =>
@@ -50,8 +66,8 @@ public partial class App : Application
     private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Log.Error("Unhandled UI error", e.Exception);
-        MessageBox.Show($"Der skete en uventet fejl. Detaljer er gemt i:\n{Log.FilePath}",
-            "FM27 Youth Radar", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(L.T("Der skete en uventet fejl. Detaljer er gemt i:") + "\n" + Log.FilePath,
+            "WonderScout", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true; // keep the app running
     }
 }

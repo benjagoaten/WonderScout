@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.Core.Logging;
 using Velopack;
 using Velopack.Sources;
@@ -33,24 +34,24 @@ public sealed class Updater
     /// <summary>Checks GitHub and downloads a newer version if there is one. Returns true when one is ready.</summary>
     public async Task<bool> CheckAsync()
     {
-        if (!AppInfo.HasRepo) { Status = "Automatiske opdateringer er ikke sat op endnu."; return false; }
-        if (Manager is not { } m) { Status = "Kunne ikke starte opdateringer."; return false; }
-        if (!m.IsInstalled) { Status = "Opdateringer virker kun i den installerede app (Setup.exe)."; return false; }
+        if (!AppInfo.HasRepo) { Status = L.T("Automatiske opdateringer er ikke sat op endnu."); return false; }
+        if (Manager is not { } m) { Status = L.T("Kunne ikke starte opdateringer."); return false; }
+        if (!m.IsInstalled) { Status = L.T("Opdateringer virker kun i den installerede app (Setup.exe)."); return false; }
         if (_ready != null) return true;
         try
         {
             var info = await m.CheckForUpdatesAsync();
-            if (info == null) { Status = "Du har den nyeste version."; return false; }
-            Status = $"Henter version {info.TargetFullRelease.Version} …";
+            if (info == null) { Status = L.T("Du har den nyeste version."); return false; }
+            Status = L.F("Henter version {0} …", info.TargetFullRelease.Version);
             await m.DownloadUpdatesAsync(info);
             _ready = info;
-            Status = $"Version {info.TargetFullRelease.Version} er klar. Genstart for at bruge den.";
+            Status = L.F("Version {0} er klar. Genstart for at bruge den.", info.TargetFullRelease.Version);
             Log.Info($"Updater: version {info.TargetFullRelease.Version} downloaded");
             return true;
         }
         catch (Exception ex)
         {
-            Status = "Kunne ikke søge efter opdateringer (er du på nettet?).";
+            Status = L.T("Kunne ikke søge efter opdateringer (er du på nettet?).");
             Log.Warn($"Updater: check failed: {ex.Message}");
             return false;
         }

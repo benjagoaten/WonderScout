@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.App.Mvvm;
 using FM27YouthRadar.Core.Models;
 
@@ -10,7 +11,7 @@ namespace FM27YouthRadar.App.ViewModels;
 /// </summary>
 public sealed class AttrPreset(string name, Attr[] twelve, Attr[] ten) : ObservableObject
 {
-    public string Name { get; } = name;
+    public string Name => L.T(name);
     public IReadOnlyDictionary<Attr, int> Minimums { get; } =
         twelve.Select(a => (a, 12)).Concat(ten.Select(a => (a, 10))).ToDictionary(x => x.a, x => x.Item2);
 
@@ -18,11 +19,11 @@ public sealed class AttrPreset(string name, Attr[] twelve, Attr[] ten) : Observa
     public bool IsSelected { get => _isSelected; set => Set(ref _isSelected, value); }
 
     public string Tooltip =>
-        "Mindst 12: " + string.Join(", ", Minimums.Where(m => m.Value == 12).Select(m => Danish(m.Key))) + "\n" +
-        "Mindst 10: " + string.Join(", ", Minimums.Where(m => m.Value == 10).Select(m => Danish(m.Key))) + "\n" +
-        "Alder 15–17";
+        L.F("Mindst {0}: {1}", 12, string.Join(", ", Minimums.Where(m => m.Value == 12).Select(m => Danish(m.Key)))) + "\n" +
+        L.F("Mindst {0}: {1}", 10, string.Join(", ", Minimums.Where(m => m.Value == 10).Select(m => Danish(m.Key)))) + "\n" +
+        L.F("Alder {0}–{1}", 15, 17);
 
-    private static string Danish(Attr a) => AttributeCatalog.All.First(x => x.Attr == a).Danish;
+    private static string Danish(Attr a) => AttributeCatalog.All.First(x => x.Attr == a).Name;
 }
 
 public sealed partial class MainViewModel

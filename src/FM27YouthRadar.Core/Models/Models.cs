@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 namespace FM27YouthRadar.Core.Models;
 
 /// <summary>
@@ -21,6 +22,12 @@ public sealed record Nation(nint Address, int Uid, string Name, string? ShortNam
 public sealed record Club(nint Address, int Uid, string Name, string? ShortName, Nation? Nation);
 
 /// <summary>
+/// One of a club's teams (db::TEAM): first team, B/II team, U21, U19... Name is FM's own name for it, only set for
+/// some teams ("Brøndby IF II", "FC Bayern U19"); AgeLimit is null for teams without one (first and B teams).
+/// </summary>
+public sealed record Team(nint Address, Club Club, string? Name, string? ShortName, int? AgeLimit);
+
+/// <summary>
 /// One player (db::ACTUAL_PLAYER). Milestone 2 fields only; the full model comes in Milestone 3.
 /// "init" properties are set once when the object is created and then never change.
 /// </summary>
@@ -38,6 +45,8 @@ public sealed class Player
     public int? Age { get; init; }                // null until the in-game date is known
     public Nation? Nation { get; init; }
     public Club? Club { get; init; }
+    /// <summary>The team inside the club he plays for (first team, B team, U19...). Null without a club.</summary>
+    public Team? Team { get; init; }
     public short CurrentAbility { get; init; }    // 1..200
     public short PotentialAbility { get; init; }  // 1..200 in a running save (see PotentialAbility docs)
 
@@ -73,9 +82,9 @@ public sealed class Player
             var good = Enumerable.Range(0, Positions.Count)
                 .Where(i => PositionRatings[i] >= Positions.Accomplished)
                 .OrderByDescending(i => PositionRatings[i])
-                .Select(i => Positions.Danish[i]).ToList();
+                .Select(i => Positions.Name(i)).ToList();
             if (good.Count == 0) // nothing accomplished: show the best one
-                good.Add(Positions.Danish[Array.IndexOf(PositionRatings, PositionRatings.Max())]);
+                good.Add(Positions.Name(Array.IndexOf(PositionRatings, PositionRatings.Max())));
             return string.Join(", ", good);
         }
     }

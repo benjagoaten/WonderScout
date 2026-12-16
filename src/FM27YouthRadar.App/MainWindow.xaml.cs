@@ -1,6 +1,8 @@
+using FM27YouthRadar.Core.Localization;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -32,16 +34,17 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = _vm;
         SourceInitialized += (_, _) => UseDarkTitleBar();
+        // Developer testing: "--secondary-screen" opens the window on another monitor, without taking focus
+        if (Environment.GetCommandLineArgs().Contains("--secondary-screen")) OpenOnSecondaryScreen();
         // Start screen while pictures load and the first scan runs (at least ~1.3 s, so it never just flickers).
         Loaded += async (_, _) =>
         {
             StartGlowDrift();
-            SplashSweep.BeginAnimation(RotateTransform.AngleProperty,
-                new DoubleAnimation(0, 360, TimeSpan.FromSeconds(1.6)) { RepeatBehavior = RepeatBehavior.Forever });
             var minimum = Task.Delay(1300);
             // Newest offsets from GitHub first (max 3 s; after an FM patch this is what makes the scan work again)
             try { await Services.OffsetsUpdater.RefreshAsync(TimeSpan.FromSeconds(3)); await _vm.StartAsync(); }
             finally { await minimum; HideSplash(); }
+            ShowWelcomeIfNew();
             _vm.StartUpdateChecks();
         };
         StateChanged += (_, _) => OnWindowStateChanged();
@@ -49,14 +52,18 @@ public partial class MainWindow : Window
         // The card never gets taller than the window (its attribute area scrolls instead).
         SizeChanged += (_, _) =>
         {
-            Card.MaxHeight = Math.Max(300, ActualHeight - 120);
             AttrCard.MaxWidth = Math.Max(600, ActualWidth - 60);
             // second light sits bottom right
             System.Windows.Controls.Canvas.SetLeft(GlowB, ActualWidth - 720);
             System.Windows.Controls.Canvas.SetTop(GlowB, ActualHeight - 520);
+            if (TourOpen) PlaceTour(animate: false);
         };
 
         _vm.PropertyChanged += OnViewModelChanged;
+        // theme: the background light follows the colours, and the theme list is ready before the first scan
+        Services.ThemeManager.Changed += () => TintGlow(_vm.SelectedPlayer);
+        TintGlow(null);
+        _vm.ApplyTheme(keepUntilKnown: true);
         SetupSelection();
 
         // Windows notifications for new wonderkids / hidden gems while the app is in the background.
@@ -73,8 +80,18 @@ public partial class MainWindow : Window
         Closed += (_, _) => _tray.Dispose();
         PreviewKeyDown += (_, e) =>
         {
+            if (TourOpen)
+            {
+                if (e.Key == Key.Escape) EndTour();
+                else if (e.Key is Key.Right or Key.Enter or Key.Space) TourNext_Click(this, e);
+                else if (e.Key == Key.Left) TourBack_Click(this, e);
+                e.Handled = true;   // the window behind is "paused" while the tour runs
+                return;
+            }
             if (e.Key != Key.Escape) return;
-            if (_vm.IsShortlistPickerOpen) { _vm.IsShortlistPickerOpen = false; e.Handled = true; }
+            if (_vm.IsFeedbackOpen) { _vm.IsFeedbackOpen = false; e.Handled = true; }
+            else if (WelcomeOpen) { CloseWelcome(); e.Handled = true; }
+            else if (_vm.IsShortlistPickerOpen) { _vm.IsShortlistPickerOpen = false; e.Handled = true; }
             else if (_vm.IsAttrSearchOpen) { _vm.ApplyAttrSearchCommand.Execute(null); e.Handled = true; }
             else if (_vm.SelectedPlayer != null) { _vm.SelectedPlayer = null; e.Handled = true; }
             else if (_vm.HasChecked) { _vm.ClearChecks(); e.Handled = true; }
@@ -86,6 +103,17 @@ public partial class MainWindow : Window
     private void OnViewModelChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(MainViewModel.Page)) { AnimatePageIn(); return; }
+        if (e.PropertyName == nameof(MainViewModel.IsFeedbackOpen))
+        {
+            if (_vm.IsFeedbackOpen)
+            {
+                _vm.SelectedPlayer = null;
+                OpenLayer(FeedbackLayer, FeedbackScale);
+                Dispatcher.BeginInvoke(() => FeedbackBox.Focus(), System.Windows.Threading.DispatcherPriority.Input);
+            }
+            else CloseLayer(FeedbackLayer, FeedbackScale);
+            return;
+        }
         if (e.PropertyName == nameof(MainViewModel.IsAttrSearchOpen))
         {
             if (_vm.IsAttrSearchOpen) OpenLayer(AttrOverlay, AttrCardScale);
@@ -96,13 +124,18 @@ public partial class MainWindow : Window
         var player = _vm.SelectedPlayer;
         if (player == null)
         {
-            if (_cardOpen) { _cardOpen = false; CloseLayer(Overlay, CardScale); TintGlow(null); }
+            if (_cardOpen) { _cardOpen = false; ClosePanel(); TintGlow(null); }
             return;
         }
         TintGlow(player);
         // The card keeps showing the player while it fades out, so it gets its own DataContext.
         Card.DataContext = player;
-        if (!_cardOpen) { _cardOpen = true; OpenLayer(Overlay, CardScale); }
+        PanelScroll.ScrollToTop();
+        if (!_cardOpen)
+        {
+            _cardOpen = true;
+            OpenPanel();
+        }
     }
 
     private static readonly IEasingFunction EaseOut = new CubicEase { EasingMode = EasingMode.EaseOut };
@@ -112,6 +145,41 @@ public partial class MainWindow : Window
         new(to, TimeSpan.FromMilliseconds(ms)) { EasingFunction = ease };
 
     private int _openLayers;
+
+    /// <summary>The player panel glides in from the right; the list behind it stays usable (no blur).</summary>
+    private void OpenPanel()
+    {
+        SetWideColumns(false);
+        Overlay.Visibility = Visibility.Visible;
+        Overlay.BeginAnimation(OpacityProperty, Anim(1, 180, EaseOut));
+        PanelSlide.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(48, 0, TimeSpan.FromMilliseconds(260)) { EasingFunction = EaseOut });
+    }
+
+    private void ClosePanel()
+    {
+        var fade = Anim(0, 160, EaseIn);
+        fade.Completed += (_, _) =>
+        {
+            if (_cardOpen) return;
+            Overlay.Visibility = Visibility.Collapsed;
+            SetWideColumns(true);
+        };
+        Overlay.BeginAnimation(OpacityProperty, fade);
+        PanelSlide.BeginAnimation(TranslateTransform.XProperty, Anim(36, 160, EaseIn));
+    }
+
+    /// <summary>
+    /// While the profile panel takes the right side, the player lists drop their widest columns
+    /// (Klub, Værdi, Vurdering) so the rest still fits; they come back when it closes.
+    /// </summary>
+    private void SetWideColumns(bool visible)
+    {
+        var tier = (DataTemplate)FindResource("TierCell");
+        foreach (var grid in new[] { PlayersGrid, NationGrid, ShortlistGrid, ClubGrid })
+            foreach (var col in grid.Columns)
+                if (col.SortMemberPath is "ClubName" or "ValueSort" || col is DataGridTemplateColumn t && t.CellTemplate == tier)
+                    col.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+    }
 
     /// <summary>Blur and dim the window, then let the card zoom softly into place.</summary>
     private void OpenLayer(FrameworkElement layer, ScaleTransform scale)
@@ -184,6 +252,34 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Clicking the dimmed area outside the card closes it.</summary>
+    /// <summary>The card's two tabs: Attributter / Udvikling og traits.</summary>
+    private void CardTab_Checked(object sender, RoutedEventArgs e)
+    {
+        if (AttrsView == null || DevView == null) return;   // during load
+        bool dev = ReferenceEquals(sender, TabDev);
+        AttrsView.Visibility = dev ? Visibility.Collapsed : Visibility.Visible;
+        DevView.Visibility = dev ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Copies the open player's name (for FM's search box) and shows "Kopieret" for a moment.</summary>
+    private async void CopyName_Click(object sender, RoutedEventArgs e)
+    {
+        if (Card.DataContext is not PlayerRow p) return;
+        try { Clipboard.SetText(p.Name); }
+        catch (System.Runtime.InteropServices.ExternalException) { return; }   // clipboard busy in another app
+        CopyNameIcon.Text = "\uE73E";
+        CopyNameDone.Visibility = Visibility.Visible;
+        await Task.Delay(1600);
+        CopyNameIcon.Text = "\uE8C8";
+        CopyNameDone.Visibility = Visibility.Collapsed;
+    }
+
+    private void FeedbackBackdrop_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        _vm.IsFeedbackOpen = false;
+        e.Handled = true;
+    }
+
     private void Backdrop_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         _vm.SelectedPlayer = null;
@@ -195,11 +291,7 @@ public partial class MainWindow : Window
     private void HideSplash()
     {
         var fade = new DoubleAnimation(0, TimeSpan.FromMilliseconds(480)) { EasingFunction = EaseIn };
-        fade.Completed += (_, _) =>
-        {
-            Splash.Visibility = Visibility.Collapsed;
-            SplashSweep.BeginAnimation(RotateTransform.AngleProperty, null); // stop spinning when hidden
-        };
+        fade.Completed += (_, _) => Splash.Visibility = Visibility.Collapsed;
         Splash.BeginAnimation(OpacityProperty, fade);
         SplashScale.BeginAnimation(ScaleTransform.ScaleXProperty, Anim(1.06, 480, EaseIn));
         SplashScale.BeginAnimation(ScaleTransform.ScaleYProperty, Anim(1.06, 480, EaseIn));
@@ -209,7 +301,7 @@ public partial class MainWindow : Window
     /// <summary>The page that just became visible glides up a little and fades in.</summary>
     private void AnimatePageIn()
     {
-        FrameworkElement page = _vm.Page switch { 1 => IntakePage, 2 => SettingsPage, 3 => ShortlistsPage, _ => PlayersPage };
+        FrameworkElement page = _vm.Page switch { 1 => IntakePage, 2 => SettingsPage, 3 => ShortlistsPage, 4 => ClubPage, _ => PlayersPage };
         if (page.RenderTransform is not TranslateTransform move)
             page.RenderTransform = move = new TranslateTransform();
         page.BeginAnimation(OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(260)) { EasingFunction = EaseOut });
@@ -233,12 +325,10 @@ public partial class MainWindow : Window
         Drift(GlowBMove, TranslateTransform.YProperty, -120, 26);
     }
 
-    private static readonly Color Mint = Color.FromRgb(0x1D, 0xE9, 0xB6), Blue = Color.FromRgb(0x3B, 0x82, 0xF6);
-
-    /// <summary>While a profile is open the background light takes that club's colours; back to mint/blue after.</summary>
+    /// <summary>While a profile is open the background light takes that club's colours; back to the theme's after.</summary>
     private void TintGlow(PlayerRow? player)
     {
-        Color a = Mint, b = Blue;
+        Color a = Services.ThemeManager.Accent, b = Services.ThemeManager.Accent2;
         if (player?.Player.Club is { } club && Services.ClubColors.For(club.Uid) is { } pair)
         {
             a = pair.Primary; b = pair.Secondary;
@@ -267,7 +357,7 @@ public partial class MainWindow : Window
         var edge = SystemParameters.WindowResizeBorderThickness;
         Root.Margin = max ? new Thickness(edge.Left + 4, edge.Top + 4, edge.Right + 4, edge.Bottom + 4) : new Thickness(0);
         MaxButton.Content = max ? "\uE923" : "\uE922";
-        MaxButton.ToolTip = max ? "Gendan" : "Maksimer";
+        MaxButton.ToolTip = max ? L.T("Gendan") : L.T("Maksimer");
     }
 
     // ------------------------------------------------------------------ dark title bar
@@ -276,6 +366,25 @@ public partial class MainWindow : Window
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int value, int size);
 
     /// <summary>Asks Windows 10/11 to draw the title bar dark, so it matches the app.</summary>
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
+    private void OpenOnSecondaryScreen()
+    {
+        var other = System.Windows.Forms.Screen.AllScreens.FirstOrDefault(sc => !sc.Primary);
+        if (other == null) return;
+        ShowActivated = false;
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        SourceInitialized += (_, _) =>
+        {
+            var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            var wa = other.WorkingArea;
+            // pixels: fill the other screen's work area (minus a small margin)
+            SetWindowPos(hwnd, IntPtr.Zero, wa.Left + 20, wa.Top + 20, Math.Min(wa.Width - 40, 1600), Math.Min(wa.Height - 40, 960),
+                         0x0004 /* NOZORDER */ | 0x0010 /* NOACTIVATE */);
+        };
+    }
+
     private void UseDarkTitleBar()
     {
         const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20, DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUND = 2;

@@ -3,7 +3,10 @@ using FM27YouthRadar.Core.Signatures;
 namespace FM27YouthRadar.Core.Reading;
 
 /// <summary>Thrown when the memory layout doesn't match what offsets.json describes.</summary>
-public sealed class LayoutMismatchException(string message) : Exception(message);
+public class LayoutMismatchException(string message) : Exception(message);
+
+/// <summary>There are no players in memory at all: normally just because no save game is loaded yet.</summary>
+public sealed class NoPlayersException(string message) : LayoutMismatchException(message);
 
 /// <summary>
 /// All offsets from the matched profile, parsed once and checked up front, so a missing key gives
@@ -40,6 +43,10 @@ public sealed class GameLayout
     public int PlayerFemaleMask { get; }
     public int PlayerTeam { get; }
     public int TeamClub { get; }
+    /// <summary>Optional (Club page): the team's own name and age limit. Null = not in this profile, teams then aren't split.</summary>
+    public int? TeamName { get; }
+    public int? TeamShortName { get; }
+    public int? TeamAgeLimit { get; }
     public int NameEntryString { get; }
 
     public int NationName { get; }
@@ -113,6 +120,9 @@ public sealed class GameLayout
         PlayerFemaleMask = O("player.femaleMask");
         PlayerTeam = O("player.team");
         TeamClub = O("team.club");
+        TeamName = p.TryGetOffset("team.name", out int tn) ? tn : null;
+        TeamShortName = p.TryGetOffset("team.shortName", out int ts) ? ts : null;
+        TeamAgeLimit = p.TryGetOffset("team.ageLimit", out int ta) ? ta : null;
         NameEntryString = O("nameEntry.string");
 
         NationName = O("nation.name");

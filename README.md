@@ -1,7 +1,7 @@
-# FM27 Youth Radar
+# WonderScout
 
-Et scouting-værktøj til **Football Manager 27**, der finder de største talenter i dit save, især de nyeste
-regens fra ungdomsindtagene. Det kører ved siden af spillet og **læser kun** spillets hukommelse. Det ændrer
+En værktøjskasse til **Football Manager 27**: scouting af de største talenter og de nyeste regens
+fra ungdomsindtagene. Det kører ved siden af spillet og **læser kun** spillets hukommelse. Det ændrer
 aldrig noget i spillet eller dit savegame.
 
 *English summary at the bottom.*
@@ -24,23 +24,24 @@ aldrig noget i spillet eller dit savegame.
 
 ## Installation
 
-1. Hent **`FM27YouthRadarApp-win-Setup.exe`** under [Releases](../../releases).
+1. Hent **`FM27HelpToolkit-win-Setup.exe`** under [Releases](../../releases).
 2. Kør den. Du behøver ikke administratorrettigheder eller .NET, alt er med.
 3. Windows viser måske *"Windows beskyttede din pc"*, fordi programmet ikke er kodesigneret (det koster penge).
    Klik **Flere oplysninger → Kør alligevel**.
-4. Start FM27, indlæs dit save, og åbn **FM27 Youth Radar** fra Start-menuen eller skrivebordet.
+4. Start FM27, indlæs dit save, og åbn **WonderScout** fra Start-menuen eller skrivebordet.
 
 Appen opdaterer sig selv. Når en ny version er hentet, kommer der en **Genstart**-knap i menuen.
 
 ### Hvilke FM-versioner virker?
 
-Appen kender spillets hukommelse for bestemte versioner (se `config/offsets.json`). Efter en FM-patch henter
-den selv de nyeste offsets fra dette repo, så snart de er opdateret. Indtil da viser den en tydelig besked om,
-at versionen ikke er understøttet, i stedet for forkerte data.
+Appen kender spillets hukommelse for bestemte versioner (se `config/offsets.json`). Efter en FM-patch prøver den
+selv den seneste kendte opsætning og kontrollerer felterne (`Core/Reading/LayoutCheck.cs`). Passer alt, virker den
+med det samme. Har patchen flyttet noget, viser den ingen data, indtil nye offsets er hentet fra dette repo.
 
 | FM27-version | Steam build | Status |
 |---|---|---|
-| Nuværende (november 2026) | 26620374 | ✅ testet |
+| November 2026 | 26620374 | ✅ testet |
+| November 2026 (patch) | 26797085 | ✅ godkendt automatisk |
 
 ## Privatliv og sikkerhed
 
@@ -60,7 +61,7 @@ Kræver **.NET 8 SDK** (`winget install Microsoft.DotNet.SDK.8`).
 
 ```
 dotnet build -c Release
-.\src\FM27YouthRadar.App\bin\x64\Release\net8.0-windows\"FM27 Youth Radar.exe"
+.\src\FM27YouthRadar.App\bin\x64\Release\net8.0-windows\"WonderScout.exe"
 ```
 
 **Ny udgivelse** (installer og auto-update via [Velopack](https://velopack.io)):
@@ -104,7 +105,7 @@ Et uofficielt fan-projekt. Ikke tilknyttet, godkendt af eller forbundet med Spor
 
 ## English summary
 
-**FM27 Youth Radar** is a free, read-only scouting companion for Football Manager 27 (Windows). It reads the running
+**WonderScout** is a free, read-only scouting companion for Football Manager 27 (Windows). It reads the running
 game's memory, never writes to it, and finds the best young players and newest regens. It has filters, an FM-style
 attribute search with role presets, a talent score, youth intake overviews, shortlists you can export straight into
 FM, and wonderkid notifications. Download the `Setup.exe` from Releases. It updates itself and fetches new memory

@@ -1,0 +1,576 @@
+0|Beklenmeyen bir hata oluştu. Ayrıntılar şuraya kaydedildi:
+1|{0} oyuncu
+2|{0} izleme listesine ekle
+3|hepsi listede
+4|{0} listede
+5|Yeni liste…
+6|{0}: {1} listesinden çıkar
+7|Seçimi temizle
+8|Oluştur
+9|İptal
+10|Yeni liste
+11|Oyuncu hemen listeye eklenir.
+12|{0} oyuncu hemen listeye eklenir.
+13|Geri yükle
+14|Büyüt
+15|FM27 çalışmıyor. Oyunu başlat, kaydını yükle ve Şimdi tara'ya bas.
+16|Hiç oyuncu bulunamadı. FM27'de kaydını yükle ve Şimdi tara'ya bas.
+17|Oyunun belleği offsets.json ile uyuşmuyor (muhtemelen bir güncelleme). Yanlış veri göstermemek için hiçbir şey gösterilmiyor. Ayrıntılar log.txt içinde.
+18|offsets.json eksik veya geçersiz. Ayrıntılar log.txt içinde.
+19|Tarama sırasında beklenmeyen hata. Ayrıntılar log.txt içinde.
+20|FM27 güncellendi (Steam build {0}) ve oyunun verileri yer değiştirdi.
+21|Uygulama yanlış rakam göstermemek için hiçbir şey göstermiyor. Yeni sürüme uyarlanması gerekiyor.
+22|Oyun tarihi {0} · oluşturma {1}
+23|Filtreler:
+24|Rapordaki oyuncular
+25|Wonderkid'ler
+26|Gizli cevherler
+27|Oyuncular
+28|En güçlü ülkeler
+29|Puan = uygulamanın yetenek puanı (0–100): potansiyel, yaşının ilerisinde olma, mentalite, kilit özellikler ve fizik. Sıralamak için bir sütuna tıkla.
+30|Otomatik güncellemeler henüz ayarlanmadı.
+31|Güncellemeler başlatılamadı.
+32|Güncellemeler yalnızca kurulu uygulamada çalışır (Setup.exe).
+33|En son sürüme sahipsin.
+34|{0} sürümü indiriliyor …
+35|{0} sürümü hazır. Kullanmak için yeniden başlat.
+36|Güncellemeler aranamadı (internete bağlı mısın?).
+37|{0} yeni wonderkid
+38|{0} yeni gizli cevher
+39|En iyi: {0}, {1}, {2} · puan {3}
+40|Yeni wonderkid bulundu
+41|Yeni gizli cevher bulundu
+42|{0}, {1}, {2} · {3} · puan {4}
+43|Her dakika otomatik taranıyor
+44|Her {0} dakikada bir otomatik taranıyor
+45|Otomatik tarama kapalı
+46|Özellikler
+47|Özellikler ({0})
+48|{0:N0} oyuncu eşleşiyor
+49|Bağlı değil
+50|Henüz taranmadı
+51|Kuşaktaki oyuncular
+52|{0} kuşağı
+53|Potansiyel {0:P0} · Yaşının ilerisinde {1:P0} · Mentalite {2:P0} · Kilit özellikler {3:P0} · Fizik {4:P0}
+54|Grafikler yükleniyor…
+55|Yüzler, logolar ve bayraklar yükleniyor…
+56|Klasörde grafik bulunamadı. Oyuncular baş harfleriyle gösteriliyor.
+57|{0:N0} yüz · {1:N0} kulüp logosu · {2:N0} bayrak
+58|FM27'ye bağlandı
+59|d MMMM yyyy
+60|Bilinmeyen tarih
+61|{0:N0} oyuncu · {1:0.0} sn · saat {2:HH:mm}
+62|yeni FM sürümü, otomatik olarak kontrol edildi ve onaylandı
+63|{0:N0} kadın filtrelendi · salt okunur
+64|{0:N0} oyuncu
+65|{0} · {1} yaş
+66|{0} kuşağındaki oyuncular
+67|Bu kuşakta yıldız adayı yok. Tüm oyuncuları görmek için "Tümü"nü seç.
+68|{1:N0} oyuncudan {0} yıldız aday ve üstü gösteriliyor
+69|{0:N0} oyuncunun tamamı gösteriliyor
+70|arama "{0}"
+71|ülke {0}
+72|en az {0} yaş
+73|en fazla {0} yaş
+74|PA en az {0}
+75|değer en fazla {0} Mn
+76|sadece newgen'ler
+77|sadece wonderkid'ler
+78|sadece gizli cevherler
+79|yok (tüm oyuncular)
+80|Raporu kaydet
+81|HTML raporu
+82|({1:N0} oyuncunun en iyi {0:N0}'i)
+83|Rapor oluşturulamadı:
+84|Rapor
+85|Oyuncuları dışa aktar
+86|CSV dosyası
+87|{0:N0} oyuncu {1} konumuna kaydedildi
+88|Dosya kaydedilemedi:
+89|Dışa aktar
+90|Danimarka kronu (kr.)
+91|İngiliz sterlini (£)
+92|Euro (€)
+93|ABD doları ($)
+94|İsveç kronu (kr)
+95|Norveç kronu (kr)
+96|En az {0}: {1}
+97|Yaş {0}–{1}
+98|1 oyuncu seçildi
+99|{0} oyuncu seçildi
+100|{0}, {1} listesine eklendi.
+101|{0}, {1} listesine eklendi ({2} zaten oradaydı).
+102|Liste güncellendi
+103|1 oyuncu
+104|Liste {0}
+105|İzleme listesi
+106|{0} listede
+107|"{0}" listesi ({1}) silinsin mi?
+108|Bu geri alınamaz.
+109|Listeyi sil
+110|FM'in izleme listesi klasörünü seç
+111|Dışa aktarma hazır ama FM27'nin dosya biçimi eksik: uygulamanın biçimi öğrenmesi için FM'den klasöre bir liste kaydet.
+112|{0} olarak kaydedildi. FM'de: Transferler → İzleme listeleri → … → Listeyi içe aktar.
+113|Kaydedilemedi:
+114|Liste boş. Bir oyuncu aç ve eklemek için + Liste'ye bas.
+115|Oyuncuların verilerini görmek için oyunu tara.
+116|Oyunculardan {0} tanesi son taramada bulunamadı (en alta bak).
+117|Kulübünü seç
+118|Tema: kulüp renkleri
+119|Tema: {0}
+120|{0} renkleri
+121|Kadrodaki eksikleri ve transfer hedeflerini görmek için yukarıdan kulübünü seç.
+122|{0} oyuncu – bir ilk 11 oyuncusu eksik
+123|En zayıf ilk 11 oyuncusu CA {0} · en iyi {1} · {2} oyuncu
+124|tüm mevkiler
+125|{1} için {0:N0} olası oyuncu. En iyi 300 öneri gösteriliyor.
+126|Buradaki en zayıf ilk 11 oyuncunun CA'sı {0}.
+127|{1} kulübüne geçmeye {0} (tahmin)
+128|{0} sürümü hazır
+129|Güncellemeler aranıyor …
+130|Güncelleme hazır
+131|{0} sürümü indirildi. Kullanmak için menüde Yeniden başlat'a bas.
+132|Wonderkid · gizli cevher
+133|Wonderkid
+134|Gizli cevher
+135|İkisi de: {0}
+136|Sağ ({0})
+137|Sol ({0})
+138|{0:N0} {1}/ay
+139|Sözleşme yok
+140|Duran toplar
+141|Kalecilik
+142|Teknik
+143|Zihinsel
+144|Fiziksel
+145|{0} yaş
+146|Kulüpsüz
+147|Oyun tarafından oluşturuldu (newgen)
+148|Oyunun veritabanından
+149|{0:N0} oyuncu · {1} dünya klasında · {2} yıldız aday · {3} iyi yetenek · ortalama puan {4:0}
+150|{0} için kilit özellik ama seviyesinin altında (ortalama {1:0.0})
+151|{0} için kilit özellik; zirveye doğru bir sonraki adım
+152|Sol kanattan içeri kat eder
+153|Sağ kanattan içeri kat eder
+154|{0} olarak güçlü ayağına içeri kat eder ve şut çekebilir
+155|Sol kanattan koşar
+156|Sağ kanattan koşar
+157|{0} olarak güçlü ayağında hız ve orta var
+158|Uzaktan şut çeker
+159|Uzaktan şut sadece {0}: atakları harcar
+160|Sık sık topla koşar
+161|Top sürme sadece {0}: topu kaybeder
+162|Sık sık öldürücü pas dener
+163|Pas/vizyon çok düşük: top kaybı
+164|Kayarak müdahaleye girer
+165|Top kapma sadece {0}: kartlar ve penaltılar
+166|Hareketler dener
+167|Yetenek sadece {0}: hareketler başarısız olur
+168|Genç: özellikleri hızlı öğrenir ve antrenmandan şimdi en çok kazanır. Her seferinde bir özellik öğret (Bireysel antrenman → Oyuncu alışkanlıkları) ve onu profesyonelliği yüksek bir mentorla eşleştir.
+169|Hâlâ özellik öğrenebilir ama daha uzun sürer. Her seferinde bir tane.
+170|27 üstü: yeni özellikler yavaş öğrenilir. Bunun yerine özelliklerini ve formunu korumaya odaklan.
+171|Büyük kulüp
+172|Güçlü kulüp
+173|Orta
+174|Küçük kulüp
+175|Tüm mevkiler
+176|Kaleci (GK)
+177|Stoper (D (C))
+178|Bek / kanat bek
+179|Defansif orta saha (DM)
+180|Merkez orta saha (M (C))
+181|Kanat (M/AM L+R)
+182|Ofansif orta saha (AM (C))
+183|Forvet (ST (C))
+184|Dünya klasında
+185|Yıldız aday
+186|İyi yetenek
+187|Potansiyel
+188|Yaşının ilerisinde
+189|Mentalite
+190|Kararlılık, Önemli Maçlar, İstikrar, Sakatlıklar
+191|Kilit özellikler
+192|{0} için en önemlisi
+193|Fizik
+194|Hız, Hızlanma, Çeviklik, Doğal Kondisyon
+195|CA {0}, {2} yaşında normali {1:0}
+196|Çok ilgili
+197|İlgili
+198|Belki
+199|Biraz ilgili
+200|İlgisiz
+201|Çok güçlü
+202|Güçlü
+203|Oldukça güçlü
+204|Makul
+205|Zayıf
+206|Çok zayıf
+207|Satılık değil
+208|(temel para birimi)
+209|{0} Mn {1}
+210|{0} B {1}
+211|Kulüp veya tema değiştir
+212|KULÜBÜM
+213|Uygulamayı kapatır, yeni sürümü kurar ve yeniden başlatır
+214|Yeniden başlat
+215|Yeni sürüm
+216|Şimdi tara
+217|Taranıyor…
+218|GÖZLEMCİLİK
+219|Altyapı alımı
+220|İzleme listeleri
+221|Transfer hedefleri
+222|UYGULAMA
+223|Ayarlar
+224|CSV olarak dışa aktar
+225|Listeyi ve yılın kuşağını HTML raporu olarak kaydeder ve tarayıcıda açar
+226|İsim veya kulübe göre ara
+227|Ülke
+228|Örn. Türkiye veya TUR
+229|Yaş
+230|En az (örn. 15)
+231|En fazla (örn. 17)
+232|Min. PA
+233|Maks. değer (Mn)
+234|Örn. 50 veya 2,5
+235|Mevki
+236|Sadece newgen'ler
+237|En fazla 19 yaş ve yetenek puanı 75+
+238|En fazla 21 yaş, puan 67+ ve küçük bir kulüpte (kulüp gücü 115'in altında)
+239|FM'deki gibi ara: örn. Bitiricilik en az 17
+240|Sıfırla
+241|Kaldır
+242|OYUNCU
+243|MEVKİ
+244|KULÜP
+245|DEĞER
+246|PUAN
+247|DEĞERLENDİRME
+248|Kuşak
+249|Bir kuşak seç ve en büyük yeteneklerin hangi ülkelerde olduğunu gör
+250|Dünya klasında adaylar (puan 75+)
+251|En büyük yetenek
+252|Kuşağın en büyük yetenekleri
+253|puan
+254|Ülke ara, örn. Türkiye veya TUR
+255|Dünya klasında · yıldız adaylar · iyi yetenekler
+256|DK
+257|YA
+258|İY
+259|EN GÜÇLÜ KUŞAK ÖNCE
+260|Sadece yıldız adaylar+
+261|Kendi listelerin. Oyuncuları profillerinden + Liste ile ekle.
+262|LİSTELERİN
+263|Yeni listenin adı
+264|Listeyi oluştur
+265|Henüz liste yok. Aşağıya bir ad yaz ya da bir oyuncu açıp + Liste'ye bas.
+266|Listeyi aşağıdaki klasöre FM izleme listesi olarak kaydeder
+267|FM'e aktar
+268|Bu listeyi sil
+269|Listeyi sil
+270|Yeniden adlandırmak için tıkla
+271|Listeden çıkar
+272| · taramada bulunamadı
+273|FM'in izleme listesi klasörü
+274|Klasörün yolunu yapıştır ya da Gözat ile seç
+275|Gözat
+276|Klasörün adı
+277|ve şurada
+278|Belgeler\Sports Interactive\Football Manager 27
+279|shortlists adında bir klasörün yoksa önce onu oluştur. Ardından FM'de listeyi Transferler → İzleme listeleri → … → Listeyi içe aktar altında bulursun.
+280|Klasör henüz yok. O yolda shortlists adında bir klasör oluştur (ya da FM'de bir kez liste kaydet, oyun klasörü kendisi oluşturur).
+281|Kulübüm
+282|Kulübe gitmek için tıkla ve ilk harfleri yaz
+283|Bu mevki için oyuncu bul
+285|Eksik
+286|Maks. fiyat (Mn)
+287|Gösterilen para biriminde transfer bütçen
+288|Maks. yaş
+289|Sadece gelecek olanlar
+290|Muhtemelen ilgilenmeyecek oyuncuları gizle (tahmin)
+291|Sadece takviyeler
+292|Sadece o mevkideki en zayıf ilk 11 oyuncundan daha iyi olanlar
+293|Öneri = şimdiki seviye (en zayıf ilk 11 oyuncuna karşı) · yetenek · ilgi · fiyat · kadronun o mevkiye ne kadar ihtiyacı olduğu. İlgi; kulüplerin büyüklüğü, sizin için fazla iyi olup olmadığı, kulüpsüz olup olmadığı ve aynı ülkeden olup olmadığına göre bir tahmindir – FM'in oyuncu profilindeki kendi değerlendirmesi itibar, hırs ve maaşa da bakar.
+294|İLGİ
+295|ÖNERİ
+296|Görünüm
+297|Uygulamanın renklerini seç. Varsayılan, kulüp logosundan alınan kulübünün renkleridir. Uygulama hemen değişir.
+298|FM'deki kulübün
+299|Grafikler
+300|Yüzler, kulüp logoları ve bayrakların olduğu klasör (FM'in graphics klasörü)
+301|Yeniden yükle
+302|Varsayılan
+303|Yetenek puanı
+304|Her parçanın puanda ne kadar saydığı. Önemli olan oranlardır: hepsini aynı yaparsan eşit sayılırlar.
+305|Potansiyel (PA)
+306|Bildirimler ve otomatik tarama
+307|Her … dakikada bir otomatik tara (0 = kapalı)
+308|Yeni wonderkid'ler için bildir (en fazla 19 yaş, puan 75+)
+309|Yeni gizli cevherler için bildir (en fazla 21 yaş, puan 67+, kulüp gücü 115'in altında)
+310|Uygulama ön planda değilken Windows bildirimi de göster
+311|Yeni bulgular, uygulama açıkken önceki taramayla karşılaştırılarak bulunur. Diske hiçbir şey kaydedilmez.
+312|Dil ve para birimi
+313|Dil
+314|Para birimi
+315|Metinler hemen değişir. Bir taramadan sonra oyundaki herhangi bir para birimini seçebilirsin.
+316|Altyapı alımındaki oyuncular için maks. yaş
+317|Güncellemeleri denetle
+318|Güncellemeler
+319|Uygulama, açılışta ve her 3 saatte bir yeni sürümleri arar ve arka planda indirir. Bir FM yamasından sonra uygulama bilinen kurulumu kendisi dener ve tüm alanları kontrol eder. Uyuyorsa hemen çalışır. Uymuyorsa yeni offset'ler indirilene kadar hiçbir şey gösterilmez.
+320|Yeniden başlat ve güncelle
+321|Dosyalar
+322|Günlük dosyası (bir sorun olursa gönder)
+323|Yapılandırma (offsets.json)
+324|Uygulama yalnızca oyunun belleğini okur; oyunda ya da kaydında hiçbir şeyi değiştirmez. Kadın oyuncular filtrelenir.
+325|  ·  Bir listeye eklemek için sağ tıkla
+326|Seçimi temizle (Esc)
+327|Temizle
+328|Oyuncuyu aç
+329|Kapat
+330|Kapat (Esc)
+331|LİSTEYE EKLE
+332|Henüz listen yok. İlkini burada oluştur:
+333|Yeni liste…
+334|Gizli özellikler
+335|Yetenek puanı (0–100)
+336|YAŞ
+337|Değer
+338|Maaş
+339|Sözleşme bitişi
+340|Doğum
+341|Kulüp gücü
+342|Kulübün en iyi 15 oyuncusunun ortalama CA'sı
+343|Uygulamanın tahmini (Transfer hedefleri). FM'in kendi değerlendirmesi oyundaki oyuncu profilinde.
+344|İlgi
+345|Gelişim ve alışkanlıklar
+346|Bunu çalış (bkz. Gelişim ve alışkanlıklar)
+347|Sol ayak
+348|Sağ ayak
+349|Şunu çalıştır
+350|Bireysel antrenman → Ek odak. Özellikler altında ▲ ile işaretli.
+351|Onu daha tehlikeli yapan alışkanlıklar
+352|Özelliklerine uyuyorlar. Uygulama hangilerine zaten sahip olduğunu göremez, o yüzden FM'deki profiline bak.
+353|Özelliklerinin alışkanlığa ne kadar uyduğu
+354|Henüz hiçbir alışkanlık net uymuyor. Önce soldaki özellikleri çalıştır.
+355|Bu alışkanlıklardan kaçın
+356|Endişelenecek alışkanlık yok.
+357|Bunlardan biri varsa: Bireysel antrenman → Oyuncu alışkanlıkları → bırakmayı öğret.
+358|Özelliklere göre ara
+359|Bir minimum istemek için kaydırıcıları sürükle (1–20). – konumunda özellik önemsizdir.
+360|Oyuncuları göster
+361|Özellikleri sıfırla
+362|Tüm şartlar karşılanmalı. Diğer filtreler (ülke, yaş, PA …) hâlâ geçerli. Kapatmak için bir ön ayara tekrar tıkla.
+363|ÖN AYARLAR · YAŞ 15–17
+364|FM27'ye bağlanılıyor…
+365|Simge durumuna küçült
+366|Seç (daha fazla seçmek için fareyi basılı tutup sürükle)
+367|Orta Yapma
+368|Top Sürme
+369|Bitiricilik
+370|Kafa Vuruşu
+371|Uzaktan Şut
+372|Adam Markajı
+373|Topsuz Alan
+374|Pas
+375|Penaltı Kullanma
+376|Top Kapma
+377|Vizyon
+378|Elle Kontrol
+379|Hava Hakimiyeti
+380|Ceza Sahası Hakimiyeti
+381|İletişim
+382|Degaj
+383|Elle Oyun Başlatma
+384|Önsezi
+385|Karar Alma
+386|Bire Bir
+387|Pozisyon Alma
+388|Refleks
+389|İlk Kontrol
+390|Teknik
+391|Sol Ayak
+392|Sağ Ayak
+393|Yetenek
+394|Korner
+395|Takım Oyunu
+396|Çalışkanlık
+397|Uzun Taç
+398|Eksantriklik
+399|Kaleyi Terk Etme
+400|Yumruklama Eğilimi
+401|Hızlanma
+402|Serbest Vuruş
+403|Güç
+404|Dayanıklılık
+405|Hız
+406|Zıplama
+407|Liderlik
+408|Sertlik
+409|Denge
+410|Cesaret
+411|İstikrar
+412|Agresiflik
+413|Çeviklik
+414|Önemli Maçlar
+415|Sakatlık Eğilimi
+416|Çok Yönlülük
+417|Doğal Kondisyon
+418|Kararlılık
+419|Soğukkanlılık
+420|Konsantrasyon
+436|Şutlarını yerleştirir
+437|iyi bitiricilik ve kale önünde soğukkanlılık
+438|belirleyici pası görür ve atar
+439|güçlü uzaktan şutlar
+440|Ofsayt tuzağını bozmaya çalışır
+441|hızlı ve koşularının zamanlamasını iyi yapar
+442|rakiplerini çalımlar ve hızlıdır
+443|Verkaç oynar
+444|iyi ilk kontrol ve paslaşma
+445|Her fırsatta ileri çıkar
+446|tüm maç koşabilir ve hücuma katkı verir
+447|Rakip ceza sahasına girer
+448|iyi bitirir ve ceza sahasında boşluk bulur
+449|Topu falsolu vurur
+450|falsolu orta ve şutlar için teknik
+451|savunmacıları kandırmak için yetenek ve teknik
+452|Topu rakibin yanından atıp koşar
+453|o kadar hızlı ki onlardan kaçıp gider
+454|Kaleciyi çalımlamaya çalışır
+455|kaleciyle karşı karşıyayken top sürme, hız ve soğukkanlılık
+456|Topu almak için geriye gelir
+457|takım arkadaşlarını gole hazırlayabilir
+458|Oyunun temposunu belirler
+459|oyunu ortadan yönetir
+460|Uzun paslar dener
+461|isabetli uzun toplar
+462|Topu savunmadan çıkarır
+463|topla sakin ve teknik
+464|Rakibini yakından markaj yapar
+465|iyi markaj ve fizik
+466|Ayakta kalır
+467|aleyhine daha az serbest vuruş ve penaltı
+468|Kontra atak başlatmak için uzun elle oyun başlatır
+469|uzun ve isabetli elle oyun başlatma
+470|Zayıf ayak
+471|Sol ayağı sadece "{0}"; iki iyi ayak onu daha zor okunur yapar
+472|Sağ ayağı sadece "{0}"; iki iyi ayak onu daha zor okunur yapar
+473|Gece maçı
+474|Nane ve mavi, uygulamanın klasik görünümü
+476|Kraliyet mavisi ve altın
+478|Kırmızı ve turuncu, tam gaz
+480|Mor ve pembe
+481|Altın
+482|Altın ve bakır
+483|Buz
+484|Buz mavisi ve lavanta
+485|Çim saha
+486|Limon yeşili ve yeşil, yeni biçilmiş bir çim gibi
+487|Kulübünü aşağıdan seç
+488|Stoper
+489|Bek
+490|Kanat bek
+491|Defansif orta saha
+492|Merkez orta saha
+493|Ofansif orta saha
+494|Kanat
+495|Ters kanat
+496|Forvet
+497|Gizli
+498|Oyuncu
+499|Mevki
+500|Kulüp
+503|Puan
+504|Değerlendirme
+505|Ülke
+506|Yıldız adaylar
+507|İyi yetenekler
+508|Ortalama puan
+509|En iyi oyuncu
+510|Bana etrafı göster
+511|İleri
+512|Bitti
+513|Görünüm ayarları
+514|Tanıtım
+515|Karşılama rehberini tekrar gör ya da uygulamada bir tur at.
+516|Karşılama rehberi
+517|Turu başlat
+518|Hoş geldin:
+519|FM27 kaydındaki en büyük yetenekleri herkesten önce bul.
+520|Dilini seç
+521|Nasıl çalışır
+522|Başlamadan önce bilmen gereken üç şey.
+523|Sen oynarken FM27'yi okur
+524|FM27'yi başlat, kaydını yükle ve Şimdi tara'ya bas. Uygulama oyunu yalnızca okur; oyunda ya da kaydında hiçbir şeyi değiştirmez.
+525|Yetenekleri senin için bulur
+526|Her oyuncu 0 ile 100 arasında bir yetenek puanı alır. Wonderkid'ler ve gizli cevherler otomatik bulunur, yenileri çıktığında haber verilir.
+527|Oyunda ilerlemene yardım eder
+528|Her oyuncu için antrenman önerileri ve alışkanlıklar, kadron için transfer hedefleri ve doğrudan FM'e gönderebileceğin izleme listeleri.
+529|Hangi kulübü çalıştırıyorsun?
+530|Uygulama renklerini kulüp logondan alır ve kadrona uyan transfer hedeflerini bulur.
+531|Henüz kulüp yok: FM27'yi başlat ve kaydını yükle, burada görünecekler. Daha sonra Ayarlar'dan da seçebilirsin.
+532|Geri
+533|Turu atla
+534|Atla
+535|Menü
+536|Uygulamanın sayfaları arasında buradan geçersin. Hepsine sırayla bakacağız.
+537|Kaydını tara
+538|FM27 kaydınla açıkken Şimdi tara'ya bas. Uygulama belirli aralıklarla kendisi de tarar; oyunu en son ne zaman okuduğunu burada görürsün.
+539|Oyuncu bul
+540|İsim, ülke, yaş, PA ve değere göre ara. Wonderkid'ler ve Gizli cevherler en büyük yeteneklere kısayoldur; Özellikler ise FM'deki gibi arar.
+541|Oyuncu listesi
+542|En büyük yetenekler en üstte. Özellikler, antrenman önerileri ve alışkanlıklarla profilini görmek için bir oyuncuya tıkla. Bir listeye eklemek için sağ tıkla.
+543|Bir kuşak seç ve en büyük yeteneklerin hangi ülkelerde olduğunu gör. Yeni regen'leri pahalanmadan bulmak için birebir.
+544|Takip ettiğin oyuncuların kendi listeleri. Bunları gerçek bir izleme listesi olarak doğrudan FM'e gönderebilirsin.
+545|Uygulama kadrondaki eksikleri bulur. Bir mevkiye tıkla; bütçene uyan ve transfere açık oyuncular önerilsin.
+546|Kulübün ve teman. Kulübü ya da renkleri değiştirmek için buraya tıkla: uygulama varsayılan olarak kulübünün renklerini kullanır.
+547|Dil, para birimi, renkler, yetenek puanı ve bildirimler. Turu buradan yeniden de başlatabilirsin. İyi eğlenceler!
+548|Daha sonra Ayarlar'dan istediğin zaman değiştirebilirsin.
+549|Ne oldu ve hemen öncesinde ne yaptın? Ne kadar net olursa o kadar hızlı düzeltilir.
+550|Uygulamada neyi eksik buluyorsun? Tüm fikirler memnuniyetle karşılanır.
+551|Övgü, eleştiri ya da bambaşka bir şey.
+552|Tekrar göndermeden önce {0} saniye bekle.
+553|Gönderiliyor …
+554|Teşekkürler! Mesajın gönderildi.
+555|Mesaj gönderilemedi. İnternete bağlı mısın? Birazdan tekrar dene.
+556|Hata bildir, fikir paylaş ya da övgüde bulun
+557|Geri bildirim gönder
+558|Mesajın doğrudan WonderScout'un geliştiricisine gider.
+559|Hata
+560|Fikir
+561|Diğer
+562|İletişim (isteğe bağlı): yanıt istersen Discord adın veya e-postan
+563|Günlük dosyasını ekle (hatalarda çok yardımcı olur)
+564|Yalnızca mesajın, iletişim bilgin, uygulama sürümü, FM sürümü ve dil gönderilir. Günlük dosyası yalnızca işaretlersen: bilgisayarındaki yolları, örneğin Windows kullanıcı adını gösterir.
+565|Gönder
+566|Her oyuncu için antrenman önerileri ve alışkanlıklar, ülke ülke en iyi kuşaklar ve doğrudan FM'e gönderebileceğin listeler.
+567|Uygulama renklerini kulüp logondan alır; böylece kendi kulübün gibi hissettirir.
+568|FM27 başlatılıyor …
+569|Oyuncular aranıyor …
+570|Football Manager 27 bekleniyor …
+571|FM27 çalışıyor. Kaydını yüklemen bekleniyor …
+572|Hadi birkaç yetenek bulalım
+573|WonderScout kaydını doğrudan FM27'den okur. Başlamak için:
+574|Football Manager 27'yi başlat
+575|Uygulama oyunun çalıştığını kendisi fark eder.
+576|Kaydını yükle
+577|Sadece ana menüde değil, oyunun içinde olana kadar bekle.
+578|Oyuncular burada görünecek
+579|Uygulama kendisi tarar. Sadece birkaç saniye sürer.
+580|CA (Current Ability), oyuncunun şu anki seviyesidir; FM'in 1–200 arasındaki gizli ölçeğinde.
+581|PA (Potential Ability), oyuncunun ulaşabileceği en yüksek seviyedir; yine 1–200 arası. FM bunu asla doğrudan göstermez.
+582|WonderScout'un 0–100 arası yetenek puanı: potansiyel, yaşının ne kadar ilerisinde olduğu, mentalite, kilit özellikler ve fizik. Ağırlıklar Ayarlar'dan değiştirilebilir.
+583|Yetenek puanına ve yaşa göre dünya klasında, yıldız aday ya da iyi yetenek.
+584|FM'in aramasına yapıştırmak için adı kopyala
+585|Kopyalandı
+586|Wonderkid: en fazla 19 yaş ve puan 75+. Gizli cevher: en fazla 21 yaş, puan 67+ ve pek kimsenin takip etmediği küçük bir kulüpte.
+587|Kulübün en iyi 15 oyuncusunun ortalama CA'sı. 150 üstü büyük kulüp, 115 altı küçük kulüp.
+588|{0} oyuncu · yaş ortalaması {1:0.0} · ortalama CA {2:0}
+589|Bir kulüp seç
+590|A takım
+591|B takımı
+592|Kulübü göster
+593|Kadrolarını görmek için sağ üstten kulübünü seç.
+594|SÖZLEŞME
+595|Marka turuncusu ve sıcak sarı
+596|Min. yaş

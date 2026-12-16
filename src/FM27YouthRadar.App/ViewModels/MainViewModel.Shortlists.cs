@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
@@ -25,7 +26,7 @@ public sealed class ShortlistItem(ShortlistData data, Action changed) : Observab
     }
 
     public int Count => Data.Players.Count;
-    public string CountText => Count == 1 ? "1 spiller" : $"{Count} spillere";
+    public string CountText => Count == 1 ? L.T("1 spiller") : L.F("{0} spillere", Count);
 
     public bool Contains(int uid) => Data.Players.Any(p => p.Uid == uid);
 
@@ -94,9 +95,9 @@ public sealed partial class MainViewModel
     {
         get
         {
-            if (SelectedPlayer is not { } p) return "Shortlist";
+            if (SelectedPlayer is not { } p) return L.T("Shortlist");
             var on = Shortlists.Where(s => s.Contains(p.Uid)).ToList();
-            return on.Count switch { 0 => "Shortlist", 1 => on[0].Name, _ => $"På {on.Count} shortlists" };
+            return on.Count switch { 0 => L.T("Shortlist"), 1 => on[0].Name, _ => L.F("På {0} shortlists", on.Count) };
         }
     }
 
@@ -143,7 +144,7 @@ public sealed partial class MainViewModel
         // Enter in an empty name box does nothing; the + / Opret button picks a name for you.
         if (name.Length == 0 && mode.EndsWith("Key")) return;
         if (fromCard && SelectedPlayer == null) return; // the profile was closed meanwhile
-        if (name.Length == 0) name = $"Shortlist {Shortlists.Count + 1}";
+        if (name.Length == 0) name = L.F("Shortlist {0}", Shortlists.Count + 1);
         Core.Logging.Log.Info($"Shortlist created: '{name}' ({mode})");
         var item = new ShortlistItem(new ShortlistData { Name = name }, SaveShortlists);
         Shortlists.Add(item);
@@ -161,8 +162,8 @@ public sealed partial class MainViewModel
     public ParamCommand DeleteShortlistCommand => _delete ??= new ParamCommand(o =>
     {
         if ((o as ShortlistItem ?? SelectedShortlist) is not { } list) return;
-        if (list.Count > 0 && MessageBox.Show($"Slet shortlisten \"{list.Name}\" med {list.CountText}?\nDet kan ikke fortrydes.",
-                "Slet shortlist", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (list.Count > 0 && MessageBox.Show(L.F("Slet shortlisten \"{0}\" med {1}?", list.Name, list.CountText) + "\n" + L.T("Det kan ikke fortrydes."),
+                L.T("Slet shortlist"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         int index = Shortlists.IndexOf(list);
         Shortlists.Remove(list);
         if (SelectedShortlist == list)
@@ -204,7 +205,7 @@ public sealed partial class MainViewModel
 
     public ParamCommand BrowseFmFolderCommand => _browse ??= new ParamCommand(_ =>
     {
-        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = "Vælg FM's shortlists-mappe" };
+        var dlg = new Microsoft.Win32.OpenFolderDialog { Title = L.T("Vælg FM's shortlists-mappe") };
         if (System.IO.Directory.Exists(FmShortlistFolder)) dlg.InitialDirectory = FmShortlistFolder;
         if (dlg.ShowDialog() == true) FmShortlistFolder = dlg.FolderName;
     });
@@ -221,19 +222,19 @@ public sealed partial class MainViewModel
         }
         if (!FmShortlistWriter.IsSupported)
         {
-            ExportStatus = "Eksporten er klar, men FM27's filformat mangler: gem én shortlist fra FM i mappen, så jeg kan lære formatet.";
+            ExportStatus = L.T("Eksporten er klar, men FM27's filformat mangler: gem én shortlist fra FM i mappen, så jeg kan lære formatet.");
             return;
         }
         string path = System.IO.Path.Combine(FmShortlistFolder, FmShortlistWriter.FileName(list.Name));
         try
         {
             FmShortlistWriter.Write(path, list.Name, list.Data.Players);
-            ExportStatus = $"Gemt som {System.IO.Path.GetFileName(path)}. I FM: Rekruttering → Shortlists → … → Importér shortlist.";
+            ExportStatus = L.F("Gemt som {0}. I FM: Rekruttering → Shortlists → … → Importér shortlist.", System.IO.Path.GetFileName(path));
             Core.Logging.Log.Info($"Exported shortlist '{list.Name}' ({list.Count}) to {path}");
         }
         catch (Exception ex)
         {
-            ExportStatus = "Kunne ikke gemme: " + ex.Message;
+            ExportStatus = L.T("Kunne ikke gemme:") + " " + ex.Message;
             Core.Logging.Log.Warn($"Shortlist export failed: {ex}");
         }
     });
@@ -280,8 +281,8 @@ public sealed partial class MainViewModel
         ShortlistPlayers = found.OrderByDescending(r => r.Score).ToList();
         ShortlistMissing = missing;
         ShortlistNote = list.Count == 0
-            ? "Listen er tom. Åbn en spiller og tryk på + Shortlist for at tilføje ham."
-            : _allRows.Count == 0 ? "Scan spillet for at se spillernes data."
-            : missing.Count > 0 ? $"{missing.Count} af spillerne blev ikke fundet i den seneste scanning (se nederst)." : "";
+            ? L.T("Listen er tom. Åbn en spiller og tryk på + Shortlist for at tilføje ham.")
+            : _allRows.Count == 0 ? L.T("Scan spillet for at se spillernes data.")
+            : missing.Count > 0 ? L.F("{0} af spillerne blev ikke fundet i den seneste scanning (se nederst).", missing.Count) : "";
     }
 }

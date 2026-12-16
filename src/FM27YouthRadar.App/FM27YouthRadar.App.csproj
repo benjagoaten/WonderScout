@@ -13,7 +13,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>FM27YouthRadar.App</RootNamespace>
-    <AssemblyName>FM27 Youth Radar</AssemblyName>
+    <AssemblyName>WonderScout</AssemblyName>
     <LangVersion>latest</LangVersion>
     <!-- Icon for the .exe (Explorer, taskbar, shortcuts). Rendered from AppIcon.xaml. -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
@@ -30,7 +30,8 @@
 
   <ItemGroup>
     <Resource Include="Assets\app.ico" />
-    <None Remove="Assets\app-512.png" />
+    <Resource Include="Assets\app-512.png" />
+    <Resource Include="Assets\ws-mark.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -39,6 +40,10 @@
 
   <ItemGroup>
     <None Include="..\..\config\offsets.json" Link="offsets.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Discord webhook for "Send feedback" (secret, not in git: see config/feedback.example.json). Missing = button hidden. -->
+    <None Include="..\..\config\feedback.json" Link="feedback.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\config\feedback.json')" />
+    <!-- translations (Core/Localization/L.cs); Danish is built in -->
+    <None Include="i18n\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

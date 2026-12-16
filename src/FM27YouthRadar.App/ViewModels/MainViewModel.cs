@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Globalization;
 using System.Windows;
 using FM27YouthRadar.App.Mvvm;
@@ -28,15 +29,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public MainViewModel()
     {
         _currencyNation = _settings.CurrencyNation;
+        HookLanguage();
+        HookClubPage();
+        BuildCurrencyChoices();   // the common currencies until the first scan
         _intakeMaxAge = _settings.IntakeMaxAge;
         _graphicsFolder = _settings.GraphicsFolder;
 
-        ScanCommand = new RelayCommand(ScanAsync);
+        ScanCommand = new RelayCommand(() => ScanAsync());
         ExportCsvCommand = new RelayCommand(ExportCsv, () => Players.Count > 0);
         ResetFiltersCommand = new RelayCommand(ResetFilters);
         ReloadGraphicsCommand = new RelayCommand(() => LoadGraphicsAsync(force: true));
         ClosePlayerCommand = new RelayCommand(() => SelectedPlayer = null);
-        AttrSearchGroups = BuildAttrSearch();
+        _attrSearchGroups = BuildAttrSearch();
         OpenAttrSearchCommand = new RelayCommand(() => { UpdateAttrMatchCount(); IsAttrSearchOpen = true; });
         ApplyAttrSearchCommand = new RelayCommand(CloseAttrSearch);
         ClearAttrSearchCommand = new RelayCommand(() =>
@@ -53,6 +57,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         _autoScan.Tick += async (_, _) => { if (!IsBusy) await ScanAsync(); };
         SetupAutoScan();
+        StartWaitingForGame();
         InitShortlists();
     }
 
@@ -100,25 +105,24 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void Announce(List<PlayerRow> rows, bool wonderkids)
     {
         if (rows.Count == 0) return;
-        string kind = wonderkids ? "wonderkid" : "skjult perle";
         if (rows.Count > 5)
         {
             // Probably a big youth intake day or another save: one summary instead of many cards.
             var best = rows.OrderByDescending(r => r.Score).First();
-            string title = wonderkids ? $"{rows.Count} nye wonderkids" : $"{rows.Count} nye skjulte perler";
-            string text = $"Bedst: {best.Name}, {best.AgeText}, {best.ClubName} · score {best.ScoreText}";
+            string title = wonderkids ? L.F("{0} nye wonderkids", rows.Count) : L.F("{0} nye skjulte perler", rows.Count);
+            string text = L.F("Bedst: {0}, {1}, {2} · score {3}", best.Name, best.AgeText, best.ClubName, best.ScoreText);
             AddToast(new ToastItem(title, text, best, wonderkids));
             Discovery?.Invoke(title, text, best);
             return;
         }
         foreach (var r in rows.OrderByDescending(r => r.Score))
         {
-            string title = wonderkids ? "Ny wonderkid fundet" : "Ny skjult perle fundet";
-            string text = $"{r.Name}, {r.AgeText}, {r.NationName} · {r.ClubName} · score {r.ScoreText}";
+            string title = wonderkids ? L.T("Ny wonderkid fundet") : L.T("Ny skjult perle fundet");
+            string text = L.F("{0}, {1}, {2} · {3} · score {4}", r.Name, r.AgeText, r.NationName, r.ClubName, r.ScoreText);
             AddToast(new ToastItem(title, text, r, wonderkids));
             Discovery?.Invoke(title, text, r);
         }
-        Log.Info($"Announced {rows.Count} new {kind}(s)");
+        Log.Info($"Announced {rows.Count} new {(wonderkids ? "wonderkid" : "hidden gem")}(s)");
     }
 
     private void AddToast(ToastItem t)
@@ -145,7 +149,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     public string AutoScanText => int.TryParse(_settings.AutoScanMinutes, out int m) && m > 0
-        ? $"Scanner automatisk hvert {(m == 1 ? "minut" : $"{m}. minut")}" : "Automatisk scanning er slået fra";
+        ? (m == 1 ? L.T("Scanner automatisk hvert minut") : L.F("Scanner automatisk hvert {0}. minut", m)) : L.T("Automatisk scanning er slået fra");
 
     public string AutoScanMinutes
     {
@@ -176,12 +180,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ParamCommand RemoveAttrConditionCommand { get; }
 
     /// <summary>The columns of the search window: Teknisk, Mental, Fysisk (+ feet), Målmand, Skjulte.</summary>
-    public IReadOnlyList<AttrSearchGroup> AttrSearchGroups { get; }
+    private IReadOnlyList<AttrSearchGroup> _attrSearchGroups;
+    public IReadOnlyList<AttrSearchGroup> AttrSearchGroups { get => _attrSearchGroups; private set => Set(ref _attrSearchGroups, value); }
     private IEnumerable<AttrSearchItem> AllAttrItems => AttrSearchGroups.SelectMany(g => g.Items);
 
     /// <summary>The conditions in use (minimum above 0), shown as chips in the filter bar.</summary>
     public IReadOnlyList<AttrSearchItem> ActiveAttrConditions => AllAttrItems.Where(i => i.IsActive).ToList();
-    public string AttrButtonText => ActiveAttrConditions.Count == 0 ? "Attributter" : $"Attributter ({ActiveAttrConditions.Count})";
+    public string AttrButtonText => ActiveAttrConditions.Count == 0 ? L.T("Attributter") : L.F("Attributter ({0})", ActiveAttrConditions.Count);
 
     private bool _isAttrSearchOpen;
     public bool IsAttrSearchOpen { get => _isAttrSearchOpen; set => Set(ref _isAttrSearchOpen, value); }
@@ -194,11 +199,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private IReadOnlyList<AttrSearchGroup> BuildAttrSearch()
     {
-        var da = StringComparer.Create(new CultureInfo("da-DK"), false);
-        AttrSearchGroup G(string title, params AttrGroup[] groups) => new(title, AttributeCatalog.All
+        // the items keep their slider values when the language changes; only the order and titles are new
+        var old = _attrSearchGroups?.SelectMany(g => g.Items).ToDictionary(i => i.Info.Attr) ?? new();
+        var cmp = StringComparer.Create(L.Culture, false);
+        AttrSearchGroup G(string title, params AttrGroup[] groups) => new(L.T(title), AttributeCatalog.All
             .Where(a => groups.Contains(a.Group))
-            .OrderBy(a => a.Group).ThenBy(a => a.Danish, da)
-            .Select(a => new AttrSearchItem(a, AttrSearchChanged)).ToList());
+            .OrderBy(a => a.Group).ThenBy(a => a.Name, cmp)
+            .Select(a => old.TryGetValue(a.Attr, out var item) ? item : new AttrSearchItem(a, AttrSearchChanged)).ToList());
         return new[]
         {
             G("Teknisk", AttrGroup.Technical),
@@ -222,7 +229,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private void UpdateAttrMatchCount()
     {
         int n = FilteredRows().Count();
-        AttrMatchText = $"{n:N0} spillere matcher";
+        AttrMatchText = L.F("{0:N0} spillere matcher", n);
     }
 
     private void CloseAttrSearch()
@@ -243,13 +250,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     // ------------------------------------------------------------------ navigation
 
     private int _page;
-    /// <summary>0 = Spillere, 1 = Ungdomsindtag, 2 = Indstillinger, 3 = Shortlists.</summary>
+    /// <summary>0 = Spillere, 1 = Ungdomsindtag, 2 = Indstillinger, 3 = Shortlists, 4 = Klub.</summary>
     public int Page
     {
         get => _page;
         set
         {
             if (!Set(ref _page, value)) return;
+            SelectedPlayer = null;   // the profile panel belongs to the page it was opened from
             OnPropertyChanged(nameof(IsPlayersPage));
             OnPropertyChanged(nameof(IsIntakePage));
             OnPropertyChanged(nameof(IsSettingsPage));
@@ -264,7 +272,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private bool _isConnected;
     public bool IsConnected { get => _isConnected; private set => Set(ref _isConnected, value); }
 
-    private string _connectionText = "Ikke forbundet";
+    private string _connectionText = L.T("Ikke forbundet");
     public string ConnectionText { get => _connectionText; private set => Set(ref _connectionText, value); }
 
     private string _gameDateText = "–";
@@ -276,7 +284,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string _message = "";
     public string Message { get => _message; private set => Set(ref _message, value); }
 
-    private string _scanInfo = "Ikke scannet endnu";
+    private string _scanInfo = L.T("Ikke scannet endnu");
     public string ScanInfo { get => _scanInfo; private set => Set(ref _scanInfo, value); }
 
     private string _buildText = "";
@@ -314,18 +322,27 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// <summary>Only players aged 21 or less, score 67+, at a small club (reputation under 5000).</summary>
     public bool OnlyHiddenGems { get => _onlyHiddenGems; set { if (Set(ref _onlyHiddenGems, value)) ApplyFilters(); } }
 
-    public sealed record PosChoice(PosGroup Group, string Label)
+    /// <summary>
+    /// A class, not a record: after a language change the new list's items must count as new, otherwise the
+    /// dropdown keeps showing the old item's text.
+    /// </summary>
+    public sealed class PosChoice(PosGroup group)
     {
+        public PosGroup Group { get; } = group;
+        public string Label => PositionGroups.Label(Group);
         public override string ToString() => Label;
     }
-    public IReadOnlyList<PosChoice> PositionChoices { get; } =
-        Enum.GetValues<PosGroup>().Select(g => new PosChoice(g, PositionGroups.Label(g))).ToList();
+    private IReadOnlyList<PosChoice> _positionChoices = NewPositionChoices();
+    /// <summary>The position filter's choices (rebuilt when the language changes, so the texts follow).</summary>
+    public IReadOnlyList<PosChoice> PositionChoices { get => _positionChoices; private set => Set(ref _positionChoices, value); }
+    private static IReadOnlyList<PosChoice> NewPositionChoices() => Enum.GetValues<PosGroup>().Select(g => new PosChoice(g)).ToList();
 
     private PosChoice? _position;
     public PosChoice Position
     {
         get => _position ??= PositionChoices[0];
-        set { if (Set(ref _position, value)) ApplyFilters(); }
+        // null comes from the dropdown while its list is swapped (language change): keep the choice
+        set { if (value != null && Set(ref _position, value)) ApplyFilters(); }
     }
 
     private IReadOnlyList<PlayerRow> _players = Array.Empty<PlayerRow>();
@@ -386,7 +403,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string _newTalentsText = "–";
     public string NewTalentsText { get => _newTalentsText; private set => Set(ref _newTalentsText, value); }
 
-    private string _cohortCountLabel = "Spillere i årgangen";
+    private string _cohortCountLabel = L.T("Spillere i årgangen");
     public string CohortCountLabel { get => _cohortCountLabel; private set => Set(ref _cohortCountLabel, value); }
 
     private string _worldClassText = "–";
@@ -397,7 +414,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     /// <summary>The strongest nations of the chosen year group, for the HTML report.</summary>
     public IReadOnlyList<CohortNationRow> CohortRanking => _allNationRows;
-    public string CohortTitle => SelectedCohort == null ? "" : $"årgang {SelectedCohort.Year}";
+    public string CohortTitle => SelectedCohort == null ? "" : L.F("årgang {0}", SelectedCohort.Year);
 
     // ------------------------------------------------------------------ settings
 
@@ -408,6 +425,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         get => _currencyNation;
         set
         {
+            // the dropdown sends null while its list is swapped (after a scan): a currency is always chosen
+            if (string.IsNullOrWhiteSpace(value)) { OnPropertyChanged(); return; }
             if (!Set(ref _currencyNation, value)) return;
             _settings.CurrencyNation = value;
             _settings.Save();
@@ -469,8 +488,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             var w = CurrentWeights;
             double t = w.Total <= 0 ? 1 : w.Total;
-            return $"Potentiale {w.Potential / t:P0} · Foran sin alder {w.AheadOfAge / t:P0} · Mentalitet {w.Mentality / t:P0} · " +
-                   $"Nøgleattributter {w.KeyAttributes / t:P0} · Fysik {w.Physical / t:P0}";
+            return L.F("Potentiale {0:P0} · Foran sin alder {1:P0} · Mentalitet {2:P0} · Nøgleattributter {3:P0} · Fysik {4:P0}",
+                w.Potential / t, w.AheadOfAge / t, w.Mentality / t, w.KeyAttributes / t, w.Physical / t);
         }
     }
 
@@ -487,7 +506,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     });
     private RelayCommand? _resetWeights;
 
-    private string _graphicsStatus = "Indlæser grafik…";
+    private string _graphicsStatus = L.T("Indlæser grafik…");
     public string GraphicsStatus { get => _graphicsStatus; private set => Set(ref _graphicsStatus, value); }
 
     public string LogPath => Log.FilePath;
@@ -497,43 +516,84 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     private async Task LoadGraphicsAsync(bool force = false)
     {
-        GraphicsStatus = "Indlæser ansigter, logoer og flag…";
+        GraphicsStatus = L.T("Indlæser ansigter, logoer og flag…");
         var folder = GraphicsFolder;
         var lib = GraphicsLibrary.Current;
         await Task.Run(() => lib.Load(folder, force));
-        GraphicsStatus = lib.Faces + lib.ClubLogos + lib.Flags == 0
-            ? "Ingen grafik fundet i mappen. Spillere vises med initialer."
-            : $"{lib.Faces:N0} ansigter · {lib.ClubLogos:N0} klublogoer · {lib.Flags:N0} flag";
+        _graphicsLoaded = true;
+        GraphicsText();
         RebuildRows(); // new rows pick up the pictures
     }
 
-    private async Task ScanAsync()
+    private bool _graphicsLoaded;
+    private void GraphicsText()
     {
-        IsBusy = true;
-        var scan = Task.Run(_session.Scan); // background thread: the window keeps working
-        await Task.WhenAll(scan, Task.Delay(700)); // let the scan animation show at least briefly
-        var outcome = scan.Result;
-        IsBusy = false;
+        if (!_graphicsLoaded) return;
+        var lib = GraphicsLibrary.Current;
+        GraphicsStatus = lib.Faces + lib.ClubLogos + lib.Flags == 0
+            ? L.T("Ingen grafik fundet i mappen. Spillere vises med initialer.")
+            : L.F("{0:N0} ansigter · {1:N0} klublogoer · {2:N0} flag", lib.Faces, lib.ClubLogos, lib.Flags);
+    }
+
+    private bool _scanning;
+
+    /// <summary>
+    /// One scan. quiet = the automatic tries while waiting for FM (no scan animation, no warning bar:
+    /// the start card shows where we are instead).
+    /// </summary>
+    private async Task ScanAsync(bool quiet = false)
+    {
+        if (_scanning) return;   // one at a time (the game connection is not shared between threads)
+        _scanning = true;
+        ScanOutcome outcome;
+        try
+        {
+            if (!quiet) IsBusy = true;
+            var scan = Task.Run(_session.Scan); // background thread: the window keeps working
+            await Task.WhenAll(scan, Task.Delay(quiet ? 0 : 700)); // let the scan animation show at least briefly
+            outcome = scan.Result;
+        }
+        finally
+        {
+            IsBusy = false;
+            _scanning = false;
+        }
+        SetGameState(outcome);
 
         if (!outcome.Success || outcome.Result == null)
         {
             IsConnected = false;
-            ConnectionText = "Ikke forbundet";
-            Message = outcome.Message;
+            ConnectionText = L.T("Ikke forbundet");
+            // before the first players: only real problems go in the bar (the start card shows the waiting steps)
+            Message = HasData || outcome.Problem == ScanProblem.Error ? outcome.Message : "";
             return;
         }
 
         var r = outcome.Result;
         _lastResult = r;
+        _lastOutcome = outcome;
+        _lastScanAt = DateTime.Now;
         IsConnected = true;
-        ConnectionText = "Forbundet til FM27";
-        GameDateText = r.GameDate is DateOnly d ? d.ToString("d. MMMM yyyy", Danish) : "Ukendt dato";
-        double secs = (r.HeapScanTime + r.ParseTime + r.LocateTime).TotalSeconds;
-        ScanInfo = $"{r.Players.Count:N0} spillere · {secs.ToString("0.0", Danish)} sek. · kl. {DateTime.Now:HH:mm}";
-        BuildText = $"Build {outcome.Version?.SteamBuildId ?? "?"} · {r.WomenExcluded:N0} kvinder sorteret fra · kun læsning";
-        Message = r.Warnings.Count > 0 ? string.Join("  ", r.Warnings) : "";
+        ScanTexts();
         RebuildRows();
+        BuildCurrencyChoices();
         DetectDiscoveries(announce: true); // new wonderkids / hidden gems since the previous scan
+    }
+
+    private ScanOutcome? _lastOutcome;
+    private DateTime _lastScanAt;
+
+    /// <summary>The texts about the last scan (also redone when the language changes).</summary>
+    private void ScanTexts()
+    {
+        if (_lastOutcome is not { Result: { } r } outcome) return;
+        ConnectionText = L.T("Forbundet til FM27");
+        GameDateText = r.GameDate is DateOnly d ? d.ToString(L.T("d. MMMM yyyy"), L.Culture) : L.T("Ukendt dato");
+        double secs = (r.HeapScanTime + r.ParseTime + r.LocateTime).TotalSeconds;
+        ScanInfo = L.F("{0:N0} spillere · {1:0.0} sek. · kl. {2:HH:mm}", r.Players.Count, secs, _lastScanAt);
+        BuildText = $"Build {outcome.Version?.SteamBuildId ?? "?"} · " + (outcome.AutoApproved ? L.T("ny FM-version, automatisk kontrolleret og godkendt") + " · " : "")
+            + L.F("{0:N0} kvinder sorteret fra · kun læsning", r.WomenExcluded);
+        Message = r.Warnings.Count > 0 ? string.Join("  ", r.Warnings) : "";
     }
 
     private void RebuildRows()
@@ -549,17 +609,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             .Select(p => new PlayerRow(p, _currency, scorer.Score(p),
                 p.Club != null && strength.TryGetValue(p.Club.Address, out var s) ? s : null)).ToList();
         ApplyFilters();
+        OnPropertyChanged(nameof(HasData));
+        OnPropertyChanged(nameof(ShowEmptyState));
         RebuildIntakes();
         SelectedPlayer = selectedUid is int uid ? _allRows.FirstOrDefault(r => r.Uid == uid) : null;
         RefreshShortlistPlayers();
         RestoreChecks();
-        UpdateRegenTest();
+        UpdateClubs();
+        BuildClubPage();
     }
 
     private void ApplyFilters()
     {
         Players = FilteredRows().OrderByDescending(r => r.Score).ThenByDescending(r => r.PA).ToList();
-        CountText = _allRows.Count == 0 ? "" : $"{Players.Count:N0} spillere";
+        CountText = _allRows.Count == 0 ? "" : L.F("{0:N0} spillere", Players.Count);
         OnPropertyChanged(nameof(ActiveAttrConditions));
         OnPropertyChanged(nameof(AttrButtonText));
     }
@@ -584,7 +647,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (int.TryParse(MinAge, out int minAge)) q = q.Where(r => r.Age >= minAge);
         if (int.TryParse(MaxAge, out int maxAge)) q = q.Where(r => r.Age <= maxAge);
         if (int.TryParse(MinPa, out int minPa)) q = q.Where(r => r.PA >= minPa);
-        if (double.TryParse(MaxValue, NumberStyles.Float, Danish, out double maxMio))
+        if (ParseNumber(MaxValue) is double maxMio)
             q = q.Where(r => r.Player.HasValue && r.ValueSort <= maxMio * 1_000_000);
         if (OnlyGenerated) q = q.Where(r => r.Player.IsGenerated);
         if (OnlyWonderkids) q = q.Where(r => r.IsWonderkid);
@@ -619,7 +682,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             .Select(g =>
             {
                 int lo = g.Min(r => r.Age!.Value), hi = g.Max(r => r.Age!.Value);
-                return new CohortChoice(g.Key, $"{g.Key} · {(lo == hi ? $"{lo}" : $"{lo}–{hi}")} år", g.Count());
+                return new CohortChoice(g.Key, L.F("{0} · {1} år", g.Key, lo == hi ? $"{lo}" : $"{lo}–{hi}"), g.Count());
             })
             .ToList();
         int? keep = _selectedCohort?.Year;
@@ -651,9 +714,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(CohortRanking));
         OnPropertyChanged(nameof(CohortTitle));
 
-        CohortCountLabel = $"Spillere i årgang {cohort.Year}";
-        NewTalentsText = players.Count.ToString("N0", Danish);
-        WorldClassText = players.Count(r => r.Tier == TalentTier.WorldClass).ToString("N0", Danish);
+        CohortCountLabel = L.F("Spillere i årgang {0}", cohort.Year);
+        NewTalentsText = players.Count.ToString("N0", L.Culture);
+        WorldClassText = players.Count(r => r.Tier == TalentTier.WorldClass).ToString("N0", L.Culture);
         var best = players.FirstOrDefault();
         BiggestTalentText = best == null ? "–" : $"{best.Name} · {best.ScoreText}";
         TopTalents = players.Take(8).ToList();
@@ -681,9 +744,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var list = OnlyStarsPlus ? n.Players.Where(p => p.Tier >= TalentTier.Star).ToList() : n.Players.ToList();
         NationPlayers = list;
         NationPlayersNote = OnlyStarsPlus
-            ? (list.Count == 0 ? "Ingen stjerne-emner i denne årgang. Vælg \"Alle\" for at se alle spillerne."
-                               : $"Viser {list.Count} stjerne-emner og bedre af {n.Count:N0} spillere")
-            : $"Viser alle {n.Count:N0} spillere";
+            ? (list.Count == 0 ? L.T("Ingen stjerne-emner i denne årgang. Vælg \"Alle\" for at se alle spillerne.")
+                               : L.F("Viser {0} stjerne-emner og bedre af {1:N0} spillere", list.Count, n.Count))
+            : L.F("Viser alle {0:N0} spillere", n.Count);
     }
 
     private void ResetFilters()
@@ -710,18 +773,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private string FilterDescription()
     {
         var parts = new List<string>();
-        if (!string.IsNullOrWhiteSpace(Search)) parts.Add($"søgning \"{Search.Trim()}\"");
-        if (!string.IsNullOrWhiteSpace(Nation)) parts.Add($"nation {Nation.Trim()}");
+        if (!string.IsNullOrWhiteSpace(Search)) parts.Add(L.F("søgning \"{0}\"", Search.Trim()));
+        if (!string.IsNullOrWhiteSpace(Nation)) parts.Add(L.F("nation {0}", Nation.Trim()));
         if (Position.Group != PosGroup.All) parts.Add(Position.Label.ToLower());
-        if (int.TryParse(MinAge, out int a0)) parts.Add($"mindst {a0} år");
-        if (int.TryParse(MaxAge, out int a)) parts.Add($"højst {a} år");
-        if (int.TryParse(MinPa, out int pa)) parts.Add($"PA mindst {pa}");
-        if (!string.IsNullOrWhiteSpace(MaxValue)) parts.Add($"værdi højst {MaxValue} mio.");
-        if (OnlyGenerated) parts.Add("kun newgens");
-        if (OnlyWonderkids) parts.Add("kun wonderkids");
-        if (OnlyHiddenGems) parts.Add("kun skjulte perler");
+        if (int.TryParse(MinAge, out int a0)) parts.Add(L.F("mindst {0} år", a0));
+        if (int.TryParse(MaxAge, out int a)) parts.Add(L.F("højst {0} år", a));
+        if (int.TryParse(MinPa, out int pa)) parts.Add(L.F("PA mindst {0}", pa));
+        if (!string.IsNullOrWhiteSpace(MaxValue)) parts.Add(L.F("værdi højst {0} mio.", MaxValue));
+        if (OnlyGenerated) parts.Add(L.T("kun newgens"));
+        if (OnlyWonderkids) parts.Add(L.T("kun wonderkids"));
+        if (OnlyHiddenGems) parts.Add(L.T("kun skjulte perler"));
         parts.AddRange(ActiveAttrConditions.Select(c => c.ChipText));
-        return parts.Count == 0 ? "ingen (alle spillere)" : string.Join(", ", parts);
+        return parts.Count == 0 ? L.T("ingen (alle spillere)") : string.Join(", ", parts);
     }
 
     /// <summary>Saves an HTML report of the current list (max 2000 players) plus Årets årgang, and opens it.</summary>
@@ -730,15 +793,15 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         const int max = 2000;
         var dlg = new SaveFileDialog
         {
-            Title = "Gem rapport",
-            Filter = "HTML-rapport (*.html)|*.html",
+            Title = L.T("Gem rapport"),
+            Filter = L.T("HTML-rapport") + " (*.html)|*.html",
             FileName = $"fm27-youth-radar-{DateTime.Now:yyyy-MM-dd}.html"
         };
         if (dlg.ShowDialog() != true) return;
         try
         {
             var rows = Players.Take(max).ToList();
-            string filters = FilterDescription() + (Players.Count > max ? $" (de {max:N0} bedste af {Players.Count:N0})" : "");
+            string filters = FilterDescription() + (Players.Count > max ? " " + L.F("(de {0:N0} bedste af {1:N0})", max, Players.Count) : "");
             HtmlReport.Write(dlg.FileName, GameDateText, filters, rows, CohortRanking, CohortTitle);
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dlg.FileName) { UseShellExecute = true });
             Message = "";
@@ -746,7 +809,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (Exception ex)
         {
             Log.Error("Report failed", ex);
-            MessageBox.Show("Rapporten kunne ikke laves: " + ex.Message, "Rapport", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(L.T("Rapporten kunne ikke laves:") + " " + ex.Message, L.T("Rapport"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -754,20 +817,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var dlg = new SaveFileDialog
         {
-            Title = "Eksportér spillere",
-            Filter = "CSV-fil (*.csv)|*.csv",
+            Title = L.T("Eksportér spillere"),
+            Filter = L.T("CSV-fil") + " (*.csv)|*.csv",
             FileName = $"fm27-spillere-{DateTime.Now:yyyy-MM-dd}.csv"
         };
         if (dlg.ShowDialog() != true) return;
         try
         {
             CsvExporter.Write(dlg.FileName, Players.Select(r => r.Player), _currency);
-            Message = $"{Players.Count:N0} spillere gemt i {dlg.FileName}";
+            Message = L.F("{0:N0} spillere gemt i {1}", Players.Count, dlg.FileName);
         }
         catch (Exception ex)
         {
             Log.Error("CSV export failed", ex);
-            MessageBox.Show("Filen kunne ikke gemmes: " + ex.Message, "Eksport", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(L.T("Filen kunne ikke gemmes:") + " " + ex.Message, L.T("Eksport"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

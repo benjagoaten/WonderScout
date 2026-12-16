@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.Core.Models;
 
 namespace FM27YouthRadar.Core.Analysis;
@@ -37,13 +38,13 @@ public static class ClubStrength
             .Where(g => g.Count() >= 5)
             .ToDictionary(g => g.Key, g => g.OrderByDescending(p => p.CurrentAbility).Take(15).Average(p => (double)p.CurrentAbility));
 
-    public static string Label(double strength) => strength switch
+    public static string Label(double strength) => L.T(strength switch
     {
         >= 150 => "Topklub",
         >= 130 => "Stærk klub",
         >= 115 => "Middel",
         _ => "Lille klub"
-    };
+    });
 }
 
 /// <summary>Position groups for the position filter.</summary>
@@ -51,7 +52,7 @@ public enum PosGroup { All, Goalkeeper, CentreBack, FullBack, DefMid, CentralMid
 
 public static class PositionGroups
 {
-    public static string Label(PosGroup g) => g switch
+    public static string Label(PosGroup g) => L.T(g switch
     {
         PosGroup.All => "Alle positioner",
         PosGroup.Goalkeeper => "Målmand (MV)",
@@ -63,7 +64,7 @@ public static class PositionGroups
         PosGroup.AttMid => "Offensiv midtbane (OM(C))",
         PosGroup.Striker => "Angriber (A(C))",
         _ => g.ToString()
-    };
+    });
 
     public static PosGroup Of(Pos p) => p switch
     {

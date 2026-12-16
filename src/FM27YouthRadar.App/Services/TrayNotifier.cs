@@ -4,7 +4,7 @@ namespace FM27YouthRadar.App.Services;
 
 /// <summary>
 /// A small radar icon in the Windows tray that shows Windows notifications ("Ny wonderkid fundet")
-/// when Youth Radar is not the active window. Clicking the notification or the icon brings the app forward.
+/// when WonderScout is not the active window. Clicking the notification or the icon brings the app forward.
 /// Uses Windows' built-in NotifyIcon, no extra packages.
 /// </summary>
 public sealed class TrayNotifier : IDisposable
@@ -20,7 +20,7 @@ public sealed class TrayNotifier : IDisposable
 
     public TrayNotifier()
     {
-        _icon = new System.Windows.Forms.NotifyIcon { Text = "FM27 Youth Radar", Visible = true };
+        _icon = new System.Windows.Forms.NotifyIcon { Text = "WonderScout", Visible = true };
         try
         {
             var res = System.Windows.Application.GetResourceStream(new Uri("pack://application:,,,/Assets/app.ico"));

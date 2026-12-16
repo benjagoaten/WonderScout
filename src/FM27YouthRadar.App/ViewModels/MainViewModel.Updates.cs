@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.App.Mvvm;
 using FM27YouthRadar.App.Services;
 
@@ -18,7 +19,7 @@ public sealed partial class MainViewModel
     private bool _updateReady;
     public bool UpdateReady { get => _updateReady; private set => Set(ref _updateReady, value); }
 
-    public string UpdateReadyText => $"Version {_updater.ReadyVersion} er klar";
+    public string UpdateReadyText => L.F("Version {0} er klar", _updater.ReadyVersion);
 
     private bool _checkingUpdates;
 
@@ -26,7 +27,7 @@ public sealed partial class MainViewModel
     {
         if (_checkingUpdates) return;
         _checkingUpdates = true;
-        UpdateStatus = "Søger efter opdateringer …";
+        UpdateStatus = L.T("Søger efter opdateringer …");
         try
         {
             bool ready = await _updater.CheckAsync();
@@ -35,7 +36,7 @@ public sealed partial class MainViewModel
             {
                 UpdateReady = true;
                 OnPropertyChanged(nameof(UpdateReadyText));
-                AddToast(new ToastItem("Opdatering klar", $"Version {_updater.ReadyVersion} er hentet. Tryk Genstart i menuen for at bruge den.", null, false));
+                AddToast(new ToastItem(L.T("Opdatering klar"), L.F("Version {0} er hentet. Tryk Genstart i menuen for at bruge den.", _updater.ReadyVersion), null, false));
             }
         }
         finally { _checkingUpdates = false; }

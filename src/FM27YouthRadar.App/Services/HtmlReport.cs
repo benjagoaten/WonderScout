@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -22,8 +23,8 @@ public static class HtmlReport
         var sb = new StringBuilder();
         sb.Append("""
             <!DOCTYPE html>
-            <html lang="da"><head><meta charset="utf-8">
-            <title>FM27 Youth Radar – rapport</title>
+            <html><head><meta charset="utf-8">
+            <title>WonderScout</title>
             <style>
             body{background:#0f1115;color:#e9ecf2;font-family:"Segoe UI",system-ui,sans-serif;margin:32px;}
             h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;margin:34px 0 10px}
@@ -46,18 +47,18 @@ public static class HtmlReport
             """);
 
         int wonder = players.Count(p => p.IsWonderkid), gems = players.Count(p => p.IsHiddenGem);
-        sb.Append($"<h1>FM27 Youth Radar</h1><div class='muted'>Spillets dato {E(gameDate)} · lavet {DateTime.Now:dd-MM-yyyy HH:mm}</div>");
-        sb.Append($"<div class='faint'>Filtre: {E(filterText)}</div>");
+        sb.Append($"<h1>WonderScout</h1><div class='muted'>{E(L.F("Spillets dato {0} · lavet {1}", gameDate, DateTime.Now.ToString("g", L.Culture)))}</div>");
+        sb.Append($"<div class='faint'>{E(L.T("Filtre:"))} {E(filterText)}</div>");
         sb.Append("<div class='cards'>");
-        sb.Append($"<div class='card'><span class='muted'>Spillere i rapporten</span><b>{players.Count:N0}</b></div>");
-        sb.Append($"<div class='card'><span class='muted'>Wonderkids</span><b style='color:#c4b5fd'>{wonder:N0}</b></div>");
-        sb.Append($"<div class='card'><span class='muted'>Skjulte perler</span><b style='color:#5eead4'>{gems:N0}</b></div>");
+        sb.Append($"<div class='card'><span class='muted'>{E(L.T("Spillere i rapporten"))}</span><b>{players.Count.ToString("N0", L.Culture)}</b></div>");
+        sb.Append($"<div class='card'><span class='muted'>{E(L.T("Wonderkids"))}</span><b style='color:#c4b5fd'>{wonder.ToString("N0", L.Culture)}</b></div>");
+        sb.Append($"<div class='card'><span class='muted'>{E(L.T("Skjulte perler"))}</span><b style='color:#5eead4'>{gems.ToString("N0", L.Culture)}</b></div>");
         sb.Append("</div>");
 
         // ---- players
-        sb.Append("<h2>Spillere</h2><table class='sortable'><thead><tr>");
+        sb.Append($"<h2>{E(L.T("Spillere"))}</h2><table class='sortable'><thead><tr>");
         foreach (var h in new[] { "Spiller", "Alder", "Pos", "Nation", "Klub", "Klubstyrke", "CA", "PA", "Score", "Vurdering", "Værdi" })
-            sb.Append($"<th>{h}</th>");
+            sb.Append($"<th>{E(L.T(h))}</th>");
         sb.Append("</tr></thead><tbody>");
         foreach (var p in players)
         {
@@ -82,9 +83,9 @@ public static class HtmlReport
         // ---- class of the year
         if (classes.Count > 0)
         {
-            sb.Append($"<h2>Stærkeste lande · {E(cohortTitle)}</h2><table class='sortable'><thead><tr>");
+            sb.Append($"<h2>{E(L.T("Stærkeste lande"))} · {E(cohortTitle)}</h2><table class='sortable'><thead><tr>");
             foreach (var h in new[] { "#", "Land", "Spillere", "Verdensklasse", "Stjerne-emner", "Gode talenter", "Snit-score", "Bedste spiller" })
-                sb.Append($"<th>{h}</th>");
+                sb.Append($"<th>{E(L.T(h))}</th>");
             sb.Append("</tr></thead><tbody>");
             foreach (var c in classes)
             {
@@ -103,7 +104,7 @@ public static class HtmlReport
             sb.Append("</tbody></table>");
         }
 
-        sb.Append("<p class='faint'>Score = Youth Radars talent-score (0–100): potentiale, foran sin alder, mentalitet, nøgleattributter og fysik. Klik på en kolonne for at sortere.</p>");
+        sb.Append($"<p class='faint'>{E(L.T("Score = appens talent-score (0–100): potentiale, foran sin alder, mentalitet, nøgleattributter og fysik. Klik på en kolonne for at sortere."))}</p>");
         // Click-to-sort: numbers sort high to low first, text A–Z; click again to reverse.
         sb.Append("""
             <script>

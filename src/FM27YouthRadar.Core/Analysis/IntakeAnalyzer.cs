@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.Core.Models;
 
 namespace FM27YouthRadar.Core.Analysis;
@@ -28,13 +29,13 @@ public static class Talent
         _ => TalentTier.None
     };
 
-    public static string Label(TalentTier t) => t switch
+    public static string Label(TalentTier t) => L.T(t switch
     {
         TalentTier.WorldClass => "Verdensklasse",
         TalentTier.Star => "Stjerne-emne",
         TalentTier.Good => "Godt talent",
         _ => ""
-    };
+    });
 }
 
 /// <summary>One youth intake: players a nation's clubs got on the same intake day.</summary>

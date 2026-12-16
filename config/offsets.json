@@ -61,6 +61,9 @@
         "player.team": "0x130",        // -> db::TEAM the player plays for (current club = team.club)
         "player.previousClub": "0x390",// -> db::CLUB (previous club, e.g. Kane -> Tottenham; not used yet)
         "team.club": "0x30",           // db::TEAM -> db::CLUB
+        "team.name": "0x18",           // -> string, only when FM names the team itself ("Brøndby IF II", "FC Bayern U19"); else null
+        "team.shortName": "0x20",      // -> string, same
+        "team.ageLimit": "0x2C",       // byte: 100 = no limit (first/B team), 21/19/18 = U21/U19/U18. Checked on Brøndby, Man City, Barcelona, Bayern, Ajax
         "nameEntry.string": "0x0",
 
         // db::NATION

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Text;
 using FM27YouthRadar.Core.Logging;
 using FM27YouthRadar.Core.Memory;
@@ -99,6 +99,25 @@ internal static class PlayerCommands
     }
 
     private static string FormatValue(Player p, Currency? c) => MoneyFormat.Value(p, c);
+
+    // ------------------------------------------------------------------ check
+
+    /// <summary>Runs the same proof the app uses on an unknown build, for every profile.</summary>
+    public static int Check(GameProcess game, OffsetsFile config)
+    {
+        bool any = false;
+        foreach (var p in config.Profiles)
+        {
+            try
+            {
+                var problems = LayoutCheck.Run(new PlayerReader(game, p).ScanAll());
+                any |= problems.Count == 0;
+                Console.WriteLine($"{p.Name}: {(problems.Count == 0 ? "FITS" : "REJECTED - " + string.Join("; ", problems))}");
+            }
+            catch (LayoutMismatchException ex) { Console.WriteLine($"{p.Name}: REJECTED - {ex.Message}"); }
+        }
+        return any ? 0 : 4;
+    }
 
     // ------------------------------------------------------------------ intakes
 
@@ -232,10 +251,25 @@ internal static class PlayerCommands
 
     // ------------------------------------------------------------------ helpers
 
+    /// <summary>For research commands: the matching profile, or else the newest verified one that passes LayoutCheck.</summary>
+    public static GameProfile? ResolveForResearch(GameProcess game, OffsetsFile config)
+    {
+        var v = GameVersionDetector.Detect(game);
+        if (OffsetsConfig.FindProfile(config, v) is { } exact) return exact;
+        foreach (var p in config.Profiles.Where(p => p.Verified).Reverse())
+            if (LayoutCheck.Run(new PlayerReader(game, p).ScanAll()).Count == 0)
+            {
+                Console.WriteLine($"(unknown build {v.SteamBuildId}: using '{p.Name}', which passed the layout check)");
+                return p;
+            }
+        Console.WriteLine("No profile fits this build.");
+        return null;
+    }
+
     private static GameProfile? ResolveProfile(GameProcess game, OffsetsFile config, out GameVersionInfo version)
     {
         version = GameVersionDetector.Detect(game);
-        var profile = OffsetsConfig.FindProfile(config, version);
+        var profile = OffsetsConfig.FindProfile(config, version) ?? ResolveForResearch(game, config);
         if (profile == null)
         {
             Console.WriteLine($"This game build (Steam build {version.SteamBuildId ?? "?"}, {version.GameAssemblyFingerprint}) " +

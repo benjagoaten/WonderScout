@@ -1,0 +1,570 @@
+0|An unexpected error occurred. Details were saved in:
+1|{0} players
+2|Add {0} to shortlist
+3|all on the list
+4|{0} on the list
+5|New shortlist…
+6|Remove {0} from {1}
+7|Clear selection
+8|Create
+9|Cancel
+10|New shortlist
+11|The player is added to the list right away.
+12|The {0} players are added to the list right away.
+13|Restore
+14|Maximise
+15|FM27 is not running. Start the game, load your save and press Scan now.
+16|No players found. Load your save in FM27 and press Scan now.
+17|The game's memory doesn't match offsets.json (probably an update). Nothing is shown to avoid showing wrong data. Details in log.txt.
+18|offsets.json is missing or invalid. Details in log.txt.
+19|Unexpected error while scanning. Details in log.txt.
+20|FM27 has been updated (Steam build {0}) and the game's data has moved.
+21|The app shows nothing to avoid showing wrong numbers. It needs to be adapted to the new version.
+22|Game date {0} · made {1}
+23|Filters:
+24|Players in the report
+25|Wonderkids
+26|Hidden gems
+27|Players
+28|Strongest nations
+29|Score = the app's talent score (0–100): potential, ahead of his age, mentality, key attributes and physical. Click a column to sort.
+30|Automatic updates are not set up yet.
+31|Could not start updates.
+32|Updates only work in the installed app (Setup.exe).
+33|You have the latest version.
+34|Downloading version {0} …
+35|Version {0} is ready. Restart to use it.
+36|Could not check for updates (are you online?).
+37|{0} new wonderkids
+38|{0} new hidden gems
+39|Best: {0}, {1}, {2} · score {3}
+40|New wonderkid found
+41|New hidden gem found
+42|{0}, {1}, {2} · {3} · score {4}
+43|Scanning automatically every minute
+44|Scanning automatically every {0} minutes
+45|Automatic scanning is off
+46|Attributes
+47|Attributes ({0})
+48|{0:N0} players match
+49|Not connected
+50|Not scanned yet
+51|Players in the year group
+52|year group {0}
+53|Potential {0:P0} · Ahead of his age {1:P0} · Mentality {2:P0} · Key attributes {3:P0} · Physical {4:P0}
+54|Loading graphics…
+55|Loading faces, logos and flags…
+56|No graphics found in the folder. Players are shown with initials.
+57|{0:N0} faces · {1:N0} club logos · {2:N0} flags
+58|Connected to FM27
+59|d MMMM yyyy
+60|Unknown date
+61|{0:N0} players · {1:0.0} s · at {2:HH:mm}
+62|new FM version, checked and approved automatically
+63|{0:N0} women filtered out · read-only
+64|{0:N0} players
+65|{0} · age {1}
+66|Players born in {0}
+67|No star prospects in this year group. Choose "All" to see every player.
+68|Showing {0} star prospects and better out of {1:N0} players
+69|Showing all {0:N0} players
+70|search "{0}"
+71|nation {0}
+72|at least {0} years old
+73|at most {0} years old
+74|PA at least {0}
+75|value at most {0}M
+76|newgens only
+77|wonderkids only
+78|hidden gems only
+79|none (all players)
+80|Save report
+81|HTML report
+82|(the {0:N0} best of {1:N0})
+83|The report could not be made:
+84|Report
+85|Export players
+86|CSV file
+87|{0:N0} players saved in {1}
+88|The file could not be saved:
+89|Export
+90|Danish krone (kr.)
+91|British pound (£)
+92|Euro (€)
+93|US dollar ($)
+94|Swedish krona (kr)
+95|Norwegian krone (kr)
+96|At least {0}: {1}
+97|Age {0}–{1}
+98|1 player selected
+99|{0} players selected
+100|{0} added to {1}.
+101|{0} added to {1} ({2} were already there).
+102|Shortlist updated
+103|1 player
+104|Shortlist {0}
+105|Shortlist
+106|On {0} shortlists
+107|Delete the shortlist "{0}" with {1}?
+108|This cannot be undone.
+109|Delete shortlist
+110|Choose FM's shortlists folder
+111|The export is ready, but FM27's file format is missing: save one shortlist from FM in the folder so the app can learn the format.
+112|Saved as {0}. In FM: Recruitment → Shortlists → … → Import shortlist.
+113|Could not save:
+114|The list is empty. Open a player and press + Shortlist to add him.
+115|Scan the game to see the players' data.
+116|{0} of the players were not found in the latest scan (see the bottom).
+117|Choose your club
+118|Theme: club colours
+119|Theme: {0}
+120|Colours from {0}
+121|Choose your club at the top to see the squad's gaps and transfer targets.
+122|{0} player(s) – missing a starter
+123|Weakest starter CA {0} · best {1} · {2} players
+124|all positions
+125|{0:N0} possible players for {1}. Showing the 300 best recommendations.
+126|Your weakest starter here has CA {0}.
+127|{0} in moving to {1} (estimate)
+128|Version {0} is ready
+129|Checking for updates …
+130|Update ready
+131|Version {0} has been downloaded. Press Restart in the menu to use it.
+132|Wonderkid · hidden gem
+134|Hidden gem
+135|Both: {0}
+136|Right ({0})
+137|Left ({0})
+138|{0:N0} {1}/month
+139|No contract
+140|Set pieces
+141|Goalkeeping
+142|Technical
+144|Physical
+145|{0} yrs
+146|No club
+147|Made by the game (newgen)
+148|From the game's database
+149|{0:N0} players · {1} world class · {2} star prospects · {3} good talents · average score {4:0}
+150|Key attribute for {0}, but below his level (average {1:0.0})
+151|Key attribute for {0}; next step towards the top level
+152|Cuts Inside From Left Wing
+153|Cuts Inside From Right Wing
+154|As {0} he is on his strong foot when cutting in and can shoot
+155|Runs Down Left Flank
+156|Runs Down Right Flank
+157|As {0} he has pace and crossing on his strong foot
+158|Shoots From Distance
+159|Long Shots only {0}: wastes attacks
+160|Runs With Ball Often
+161|Dribbling only {0}: loses the ball
+162|Tries Killer Balls Often
+163|Passing/Vision too low: gives the ball away
+164|Dives Into Tackles
+165|Tackling only {0}: cards and penalties
+166|Tries Tricks
+167|Flair only {0}: tricks fail
+168|Young: learns traits quickly and has the most to gain from training now. Teach one trait at a time (Individual Training → Player Traits), and pair him with a mentor with high professionalism.
+169|Can still learn traits, but it takes longer. One at a time.
+170|Over 27: new traits are learned slowly. Focus on keeping his attributes and match form instead.
+171|Top club
+172|Strong club
+173|Average
+174|Small club
+175|All positions
+176|Goalkeeper (GK)
+177|Centre-back (D (C))
+178|Full-back / wing-back
+179|Defensive midfield (DM)
+180|Central midfield (M (C))
+181|Winger (M/AM L+R)
+182|Attacking midfield (AM (C))
+183|Striker (ST (C))
+184|World class
+185|Star prospect
+186|Good talent
+187|Potential
+188|Ahead of his age
+189|Mentality
+190|Determination, Important Matches, Consistency, Injuries
+191|Key attributes
+192|Most important for {0}
+193|Physical
+194|Pace, Acceleration, Agility, Natural Fitness
+195|CA {0}, normally {1:0} at age {2}
+196|Very interested
+197|Interested
+198|Maybe
+199|Slightly interested
+200|Not interested
+201|Very strong
+202|Strong
+203|Fairly strong
+204|Reasonable
+205|Weak
+206|Very weak
+207|Not for sale
+208|(base currency)
+209|{1}{0}M
+210|{1}{0}K
+211|Change club or theme
+212|MY CLUB
+213|Closes the app, installs the new version and starts again
+214|Restart
+215|New version
+216|Scan now
+217|Scanning…
+219|Youth intake
+221|Transfer targets
+223|Settings
+224|Export CSV
+225|Saves the list and this year's group as an HTML report and opens it in the browser
+226|Search by name or club
+228|E.g. Denmark or DEN
+229|Age
+230|At least (e.g. 15)
+231|At most (e.g. 17)
+233|Max. value (M)
+234|E.g. 50 or 2.5
+236|Newgens only
+237|At most 19 years old and talent score 75+
+238|At most 21, score 67+ and at a small club (club strength under 115)
+239|Search like in FM: e.g. Finishing at least 17
+240|Reset
+241|Remove
+242|PLAYER
+244|CLUB
+245|VALUE
+247|RATING
+248|Year group
+249|Pick a year group and see which nations have the biggest talents
+250|World-class prospects (score 75+)
+251|Biggest talent
+252|Biggest talents in the year group
+254|Search nation, e.g. Denmark or DEN
+255|World class · star prospects · good talents
+256|WC
+259|STRONGEST YEAR GROUP FIRST
+260|Star prospects+ only
+261|Your own lists. Add players from their profile with + Shortlist.
+262|YOUR LISTS
+263|Name of new list
+264|Create the list
+265|No lists yet. Type a name below, or open a player and press + Shortlist.
+266|Saves the list as an FM shortlist in the folder below
+267|Export to FM
+268|Delete this list
+269|Delete list
+270|Click to rename
+271|Remove from the list
+272| · not found in the scan
+273|FM's shortlist folder
+274|Paste the path to the folder, or choose it with Browse
+275|Browse
+276|The folder is called
+277|and is in
+278|Documents\Sports Interactive\Football Manager 27
+279|If you don't have a folder called shortlists, create it first. In FM you then find the list under Recruitment → Shortlists → … → Import shortlist.
+280|The folder doesn't exist yet. Create a folder called shortlists at that path (or save a shortlist in FM once, and the game creates it).
+281|My club
+282|Click and type the first letters to jump to the club
+283|Find players for this position
+285|Gap
+286|Max. price (M)
+287|Your transfer budget in the shown currency
+288|Max. age
+289|Only those who would come
+290|Hide players who are unlikely to be interested (estimate)
+291|Upgrades only
+292|Only players who are better than your weakest starter in the position
+293|Recommendation = player now (against your weakest starter) · talent · interest · price · how much the squad needs the position. Interest is an estimate from the size of the clubs, whether he is too good for you, whether he is without a club and whether he is from the same country – FM's own assessment on the player's profile also looks at reputation, ambition and wages.
+294|INTEREST
+295|RECOMMENDATION
+296|Appearance
+297|Choose the app's colours. The default is your club's colours, taken from the club logo. The app changes right away.
+298|Your club in FM
+299|Graphics
+300|Folder with faces, club logos and flags (FM's graphics folder)
+301|Reload
+302|Default
+303|Talent score
+304|How much each part counts in the score. Only the shares matter: if you set them all to the same, they count equally.
+305|Potential (PA)
+306|Notifications and automatic scanning
+307|Scan automatically every … minutes (0 = off)
+308|Notify about new wonderkids (at most 19, score 75+)
+309|Notify about new hidden gems (at most 21, score 67+, club strength under 115)
+310|Also show a Windows notification when the app is not in the foreground
+311|New finds are found by comparing with the previous scan while the app is open. Nothing is saved to disk.
+312|Language and currency
+313|Language
+314|Currency
+315|The texts change right away. After a scan you can choose any currency from the game.
+316|Max. age for players in the youth intake
+317|Check for updates
+318|Updates
+319|The app checks for new versions at start and every 3 hours and downloads them in the background. After an FM patch the app tries the known setup itself and checks every field. If they fit, it works right away. Otherwise nothing is shown until new offsets have been downloaded.
+320|Restart and update
+321|Files
+322|Log file (send it if something goes wrong)
+323|Configuration (offsets.json)
+324|The app only reads the game's memory and never changes anything in the game or your save. Female players are filtered out.
+325|  ·  Right-click to add to a shortlist
+326|Clear selection (Esc)
+327|Clear
+328|Open the player
+329|Close
+330|Close (Esc)
+331|ADD TO SHORTLIST
+332|You don't have any lists yet. Create the first one here:
+333|New list…
+334|Hidden attributes
+335|Talent score (0–100)
+336|AGE
+337|Value
+338|Wage
+339|Contract until
+340|Born
+341|Club strength
+342|Average CA of the club's 15 best players
+343|Estimate from the app (Transfer targets). FM's own assessment is on the player's profile in the game.
+344|Interest
+345|Development and traits
+346|Train this (see Development and traits)
+347|Left foot
+348|Right foot
+349|Train him in
+350|Individual Training → Additional Focus. Marked with ▲ under Attributes.
+351|Traits that make him more dangerous
+352|They fit his attributes. The app can't see which ones he already has, so check his profile in FM.
+353|How well his attributes fit the trait
+354|No traits clearly fit yet. Train the attributes on the left first.
+355|Avoid these traits
+356|No traits to worry about.
+357|If he has one of them: Individual Training → Player Traits → teach him to stop.
+358|Search by attributes
+359|Drag the sliders to require a minimum (1–20). At – the attribute doesn't matter.
+360|Show players
+361|Reset attributes
+362|All requirements must be met. The other filters (nation, age, PA …) still apply. Click a preset again to turn it off.
+363|PRESETS · AGE 15–17
+364|Connecting to FM27…
+365|Minimise
+366|Select (hold the mouse down and drag to select more)
+367|Crossing
+369|Finishing
+370|Heading
+371|Long Shots
+372|Marking
+373|Off the Ball
+374|Passing
+375|Penalty Taking
+377|Vision
+378|Handling
+379|Aerial Reach
+380|Command of Area
+381|Communication
+382|Kicking
+383|Throwing
+384|Anticipation
+385|Decisions
+386|One on Ones
+387|Positioning
+388|Reflexes
+389|First Touch
+390|Technique
+391|Left Foot
+392|Right Foot
+394|Corners
+396|Work Rate
+397|Long Throws
+398|Eccentricity
+399|Rushing Out
+400|Punching
+402|Free Kick Taking
+403|Strength
+404|Stamina
+405|Pace
+406|Jumping Reach
+407|Leadership
+408|Dirtiness
+410|Bravery
+411|Consistency
+412|Aggression
+413|Agility
+414|Important Matches
+415|Injury Proneness
+416|Versatility
+417|Natural Fitness
+418|Determination
+419|Composure
+420|Concentration
+421|GK
+422|SW
+423|D (L)
+424|D (C)
+425|D (R)
+427|WB (L)
+428|WB (R)
+429|M (L)
+430|M (C)
+431|M (R)
+432|AM (L)
+433|AM (C)
+434|AM (R)
+435|ST (C)
+436|Places Shots
+437|good finishing and calm in front of goal
+438|sees and hits the decisive pass
+439|strong long shots
+440|Tries To Beat Offside Trap
+441|quick and times his runs well
+442|dribbles past people and has pace
+443|Plays One-Twos
+444|good first touch and combination play
+445|Gets Forward Whenever Possible
+446|can run all match and contributes going forward
+447|Gets Into Opposition Area
+448|finishes well and finds space in the box
+449|Curls Ball
+450|technique for curled crosses and shots
+451|flair and technique to fool defenders
+452|Knocks Ball Past Opponent
+453|so quick he simply runs away from them
+454|Tries To Round Keeper
+455|dribbling, pace and calm one on one with the keeper
+456|Comes Deep To Get Ball
+457|can play the others through
+458|Dictates Tempo
+459|runs the game from the middle
+460|Tries Long Range Passes
+461|accurate long balls
+462|Brings Ball Out Of Defence
+463|calm and technical on the ball
+464|Marks Opponent Tightly
+465|good marking and physique
+466|Stays On Feet
+467|fewer free kicks and penalties against
+468|Uses Long Throw To Start Counter-Attacks
+469|long and accurate throws
+470|Weakest foot
+471|Left foot is only "{0}"; two good feet make him harder to read
+472|Right foot is only "{0}"; two good feet make him harder to read
+473|Night Match
+474|Mint and blue, the app's classic look
+476|Royal blue and gold
+478|Red and orange, full throttle
+480|Purple and pink
+481|Gold
+482|Gold and copper
+483|Ice
+484|Ice blue and lavender
+485|Pitch
+486|Lime and green, like a freshly mown pitch
+487|Choose your club below
+488|Centre-back
+489|Full-back
+490|Wing-back
+491|Defensive midfielder
+492|Central midfielder
+493|Attacking midfielder
+494|Winger
+495|Inverted winger
+496|Striker
+497|Hidden
+498|Player
+500|Club
+504|Rating
+505|Nation
+506|Star prospects
+507|Good talents
+508|Average score
+509|Best player
+368|Dribbling
+510|Show me around
+511|Next
+512|Done
+513|Display
+514|Introduction
+515|See the welcome guide again, or take a tour of the app.
+516|Welcome guide
+517|Start the tour
+518|Welcome to
+519|Find the biggest talents in your FM27 save before everyone else does.
+520|Choose your language
+521|How it works
+522|Three things to know before you start.
+523|Reads FM27 while you play
+524|Start FM27, load your save and press Scan now. The app only reads the game and never changes anything in it or in your save.
+525|Finds the talents for you
+526|Every player gets a talent score from 0 to 100. Wonderkids and hidden gems are found automatically, and you are told when new ones turn up.
+527|Helps you further in the game
+528|Training advice and traits for every player, transfer targets for your squad, and shortlists you can send straight to FM.
+529|Which club do you manage?
+530|The app takes its colours from your club logo and finds transfer targets that fit your squad.
+531|No clubs yet: start FM27 and load your save, and they will show up here. You can also choose later under Settings.
+532|Back
+533|Skip the tour
+534|Skip
+535|The menu
+536|This is where you switch between the app's pages. We'll take them one at a time.
+537|Scan your save
+538|Press Scan now when FM27 is running with your save. The app also scans by itself at regular intervals, and here you can see when it last read the game.
+539|Find players
+540|Search by name, nation, age, PA and value. Wonderkids and Hidden gems are shortcuts to the biggest talents, and Attributes searches like in FM.
+541|The player list
+542|The biggest talents are at the top. Click a player to see the profile with attributes, training advice and traits. Right-click to put him on a shortlist.
+543|Pick a year group and see which nations have the biggest talents. Perfect for finding new regens before they get expensive.
+544|Your own lists of players you're keeping an eye on. You can send them straight to FM as a real shortlist.
+545|The app finds the gaps in your squad. Click a position to get suggestions for players who fit your budget and want to move.
+546|Your club and your theme. Click here to change club or colours: the app uses your club's colours by default.
+547|Language, currency, colours, talent score and notifications. You can also start the tour again from here. Enjoy!
+548|You can always change it later under Settings.
+549|What happened, and what did you do just before? The more precise, the faster it can be fixed.
+550|What are you missing in the app? All ideas are welcome.
+551|Praise, criticism or something else entirely.
+552|Wait {0} seconds before sending again.
+553|Sending …
+554|Thanks! Your message has been sent.
+555|The message could not be sent. Are you online? Try again in a moment.
+556|Report a bug, share an idea or give praise
+557|Send feedback
+558|Your message goes straight to the developer of WonderScout.
+559|Bug
+560|Idea
+561|Other
+562|Contact (optional): Discord name or e-mail if you want a reply
+563|Attach the log file (helps a lot with bugs)
+564|Only your message, your contact, the app version, FM version and language are sent. The log file only if ticked: it shows paths on your PC, e.g. your Windows user name.
+565|Send
+566|Training advice and traits for every player, the best year groups nation by nation, and shortlists you can send straight to FM.
+567|The app takes its colours from your club logo, so it feels like your club.
+568|FM27 is starting …
+569|Looking for players …
+570|Waiting for Football Manager 27 …
+571|FM27 is running. Waiting for you to load your save …
+572|Let's find some talents
+573|WonderScout reads your save straight from FM27. Here is how to get started:
+574|Start Football Manager 27
+575|The app notices by itself when the game is running.
+576|Load your save
+577|Wait until you are in the game, not just the main menu.
+578|The players show up here
+579|The app scans by itself. It only takes a few seconds.
+580|CA (Current Ability) is how good the player is right now, on FM's hidden scale from 1 to 200.
+581|PA (Potential Ability) is how good the player can become at most, also from 1 to 200. FM never shows it directly.
+582|WonderScout's talent score from 0 to 100: potential, how far ahead of his age he is, mentality, key attributes and physical. The weights can be changed under Settings.
+583|World class, star prospect or good talent, based on the talent score and age.
+584|Copy the name so you can paste it into FM's search
+585|Copied
+586|Wonderkid: at most 19 and score 75+. Hidden gem: at most 21, score 67+ and at a small club where few people are watching him.
+587|Average CA of the club's 15 best players. Over 150 is a top club, under 115 a small club.
+588|{0} players · average age {1:0.0} · average CA {2:0}
+589|Choose a club
+590|First team
+591|B team
+592|Show club
+593|Choose your club at the top right to see its squads.
+594|CONTRACT
+595|Brand orange and warm yellow
+596|Min. age

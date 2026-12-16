@@ -1,3 +1,4 @@
+using FM27YouthRadar.Core.Localization;
 using FM27YouthRadar.Core.Models;
 
 namespace FM27YouthRadar.Core.Analysis;
@@ -17,7 +18,7 @@ public sealed record ScorePart(string Name, string Explanation, double Value, do
 public sealed record TalentResult(double Score, IReadOnlyList<ScorePart> Parts);
 
 /// <summary>
-/// Youth Radar's own talent score. FM itself has no such number: it has hidden CA (ability now) and PA
+/// WonderScout's own talent score. FM itself has no such number: it has hidden CA (ability now) and PA
 /// (ceiling), and whether a player reaches his PA depends on personality, training, match time and injuries.
 /// The score combines what we can read:
 ///   Potential      PA (the ceiling)
@@ -54,11 +55,11 @@ public sealed class TalentScorer
     {
         var parts = new List<ScorePart>
         {
-            new("Potentiale", $"PA {p.PotentialAbility}", Potential(p), Weights.Potential),
-            new("Foran sin alder", AheadText(p), AheadOfAge(p), Weights.AheadOfAge),
-            new("Mentalitet", "Beslutsomhed, Store kampe, Stabilitet, Skader", Mentality(p), Weights.Mentality),
-            new("Nøgleattributter", $"Vigtigst for {KeyPositionName(p)}", KeyAttributes(p), Weights.KeyAttributes),
-            new("Fysik", "Hurtighed, Acceleration, Adræthed, Naturlig fitness", Physical(p), Weights.Physical),
+            new(L.T("Potentiale"), $"PA {p.PotentialAbility}", Potential(p), Weights.Potential),
+            new(L.T("Foran sin alder"), AheadText(p), AheadOfAge(p), Weights.AheadOfAge),
+            new(L.T("Mentalitet"), L.T("Beslutsomhed, Store kampe, Stabilitet, Skader"), Mentality(p), Weights.Mentality),
+            new(L.T("Nøgleattributter"), L.F("Vigtigst for {0}", KeyPositionName(p)), KeyAttributes(p), Weights.KeyAttributes),
+            new(L.T("Fysik"), L.T("Hurtighed, Acceleration, Adræthed, Naturlig fitness"), Physical(p), Weights.Physical),
         };
         double total = Weights.Total;
         double score = total <= 0 ? 0 : 100 * parts.Sum(x => x.Value * x.Weight) / total;
@@ -88,7 +89,7 @@ public sealed class TalentScorer
     private string AheadText(Player p)
     {
         if (Curve(p) is not { } c) return $"CA {p.CurrentAbility}";
-        return $"CA {p.CurrentAbility}, normalt {c.Median:0} som {Math.Min(p.Age ?? 23, 23)}-årig";
+        return L.F("CA {0}, normalt {1:0} som {2}-årig", p.CurrentAbility, c.Median, Math.Min(p.Age ?? 23, 23));
     }
 
     private static double Mentality(Player p)
@@ -123,7 +124,7 @@ public sealed class TalentScorer
         return (Pos)best;
     }
 
-    private static string KeyPositionName(Player p) => Positions.Danish[(int)BestPosition(p)];
+    private static string KeyPositionName(Player p) => Positions.Name(BestPosition(p));
 
     /// <summary>The attributes that matter most per position (a common FM community view, simplified).</summary>
     public static IReadOnlyList<Attr> KeyAttributesFor(Pos pos) => pos switch

@@ -36,7 +36,7 @@ public static class Log
         catch { /* logging must never crash the app */ }
 
         Write("INFO", "==================================================================");
-        Write("INFO", $"FM27 Youth Radar session start. OS={Environment.OSVersion}, " +
+        Write("INFO", $"WonderScout session start. OS={Environment.OSVersion}, " +
                       $".NET={Environment.Version}, 64-bit={Environment.Is64BitProcess}");
     }
 

@@ -1,0 +1,572 @@
+0|Une erreur inattendue s'est produite. Les détails ont été enregistrés dans :
+1|{0} joueurs
+2|Ajouter {0} à la liste de suivi
+3|tous dans la liste
+4|{0} dans la liste
+5|Nouvelle liste…
+6|Retirer {0} de {1}
+7|Effacer la sélection
+8|Créer
+9|Annuler
+10|Nouvelle liste
+11|Le joueur est ajouté à la liste tout de suite.
+12|Les {0} joueurs sont ajoutés à la liste tout de suite.
+13|Restaurer
+14|Agrandir
+15|FM27 n'est pas lancé. Lance le jeu, charge ta partie et clique sur Scanner.
+16|Aucun joueur trouvé. Charge ta partie dans FM27 et clique sur Scanner.
+17|La mémoire du jeu ne correspond pas à offsets.json (sans doute une mise à jour). Rien n'est affiché pour ne pas montrer de fausses données. Détails dans log.txt.
+18|offsets.json est manquant ou invalide. Détails dans log.txt.
+19|Erreur inattendue pendant le scan. Détails dans log.txt.
+20|FM27 a été mis à jour (build Steam {0}) et les données du jeu ont changé de place.
+21|L'appli n'affiche rien pour ne pas montrer de faux chiffres. Elle doit être adaptée à la nouvelle version.
+22|Date du jeu {0} · créé le {1}
+23|Filtres :
+24|Joueurs dans le rapport
+25|Wonderkids
+26|Pépites cachées
+27|Joueurs
+28|Pays les plus forts
+29|Score = le score de talent de l'appli (0–100) : potentiel, en avance pour son âge, mental, attributs clés et physique. Clique sur une colonne pour trier.
+30|Les mises à jour automatiques ne sont pas encore configurées.
+31|Impossible de lancer les mises à jour.
+32|Les mises à jour ne fonctionnent que dans l'appli installée (Setup.exe).
+33|Tu as la dernière version.
+34|Téléchargement de la version {0} …
+35|La version {0} est prête. Redémarre pour l'utiliser.
+36|Impossible de chercher des mises à jour (es-tu connecté ?).
+37|{0} nouveaux wonderkids
+38|{0} nouvelles pépites cachées
+39|Meilleur : {0}, {1}, {2} · score {3}
+40|Nouveau wonderkid trouvé
+41|Nouvelle pépite cachée trouvée
+42|{0}, {1}, {2} · {3} · score {4}
+43|Scan automatique chaque minute
+44|Scan automatique toutes les {0} minutes
+45|Le scan automatique est désactivé
+46|Attributs
+47|Attributs ({0})
+48|{0:N0} joueurs correspondent
+49|Non connecté
+50|Pas encore scanné
+51|Joueurs de la génération
+52|génération {0}
+53|Potentiel {0:P0} · En avance pour son âge {1:P0} · Mental {2:P0} · Attributs clés {3:P0} · Physique {4:P0}
+54|Chargement des graphismes…
+55|Chargement des visages, logos et drapeaux…
+56|Aucun graphisme trouvé dans le dossier. Les joueurs sont affichés avec leurs initiales.
+57|{0:N0} visages · {1:N0} logos de clubs · {2:N0} drapeaux
+58|Connecté à FM27
+59|d MMMM yyyy
+60|Date inconnue
+61|{0:N0} joueurs · {1:0.0} s · à {2:HH:mm}
+62|nouvelle version de FM, vérifiée et approuvée automatiquement
+63|{0:N0} femmes exclues · lecture seule
+64|{0:N0} joueurs
+65|{0} · {1} ans
+66|Joueurs de la génération {0}
+67|Aucune future star dans cette génération. Choisis "Tous" pour voir tous les joueurs.
+68|{0} futures stars et mieux sur {1:N0} joueurs
+69|Les {0:N0} joueurs
+70|recherche "{0}"
+71|nation {0}
+72|au moins {0} ans
+73|au plus {0} ans
+74|PA au moins {0}
+75|valeur au plus {0} M
+76|regens uniquement
+77|wonderkids uniquement
+78|pépites cachées uniquement
+79|aucun (tous les joueurs)
+80|Enregistrer le rapport
+81|Rapport HTML
+82|(les {0:N0} meilleurs sur {1:N0})
+83|Le rapport n'a pas pu être créé :
+84|Rapport
+85|Exporter les joueurs
+86|Fichier CSV
+87|{0:N0} joueurs enregistrés dans {1}
+88|Le fichier n'a pas pu être enregistré :
+89|Export
+90|Couronne danoise (kr.)
+91|Livre sterling (£)
+92|Euro (€)
+93|Dollar américain ($)
+94|Couronne suédoise (kr)
+95|Couronne norvégienne (kr)
+96|Au moins {0} : {1}
+97|Âge {0}–{1}
+98|1 joueur sélectionné
+99|{0} joueurs sélectionnés
+100|{0} ajouté(s) à {1}.
+101|{0} ajouté(s) à {1} ({2} y étaient déjà).
+102|Liste mise à jour
+103|1 joueur
+104|Liste {0}
+105|Liste
+106|Dans {0} listes
+107|Supprimer la liste "{0}" avec {1} ?
+108|C'est irréversible.
+109|Supprimer la liste
+110|Choisis le dossier des listes de FM
+111|L'export est prêt, mais le format de fichier de FM27 manque : enregistre une liste depuis FM dans le dossier pour que l'appli apprenne le format.
+112|Enregistré sous {0}. Dans FM : Recrutement → Listes de suivi → … → Importer une liste.
+113|Impossible d'enregistrer :
+114|La liste est vide. Ouvre un joueur et clique sur + Liste pour l'ajouter.
+115|Scanne le jeu pour voir les données des joueurs.
+116|{0} des joueurs n'ont pas été trouvés lors du dernier scan (voir en bas).
+117|Choisis ton club
+118|Thème : couleurs du club
+119|Thème : {0}
+120|Couleurs de {0}
+121|Choisis ton club en haut pour voir les manques de l'effectif et les cibles de transfert.
+122|{0} joueur(s) – il manque un titulaire
+123|Titulaire le plus faible CA {0} · meilleur {1} · {2} joueurs
+124|tous les postes
+125|{0:N0} joueurs possibles pour {1}. Affichage des 300 meilleures recommandations.
+126|Ton titulaire le plus faible ici a un CA de {0}.
+127|{0} par un transfert vers {1} (estimation)
+128|La version {0} est prête
+129|Recherche de mises à jour …
+130|Mise à jour prête
+131|La version {0} a été téléchargée. Clique sur Redémarrer dans le menu pour l'utiliser.
+132|Wonderkid · pépite cachée
+133|Wonderkid
+134|Pépite cachée
+135|Les deux : {0}
+136|Droit ({0})
+137|Gauche ({0})
+138|{0:N0} {1}/mois
+139|Sans contrat
+140|Coups de pied arrêtés
+141|Gardien
+142|Technique
+143|Mental
+144|Physique
+145|{0} ans
+146|Sans club
+147|Créé par le jeu (regen)
+148|De la base de données du jeu
+149|{0:N0} joueurs · {1} classe mondiale · {2} futures stars · {3} bons talents · score moyen {4:0}
+150|Attribut clé pour {0}, mais en dessous de son niveau (moyenne {1:0.0})
+151|Attribut clé pour {0} ; prochaine étape vers le haut niveau
+152|Repique dans l'axe depuis l'aile gauche
+153|Repique dans l'axe depuis l'aile droite
+154|En {0}, il repique sur son bon pied et peut frapper
+155|Déborde sur l'aile gauche
+156|Déborde sur l'aile droite
+157|En {0}, il a la vitesse et le centre sur son bon pied
+158|Tente sa chance de loin
+159|Tirs de loin seulement {0} : gâche des attaques
+160|Porte souvent le ballon
+161|Dribble seulement {0} : perd le ballon
+162|Tente souvent des passes décisives
+163|Passes/vision trop faibles : perd des ballons
+164|Plonge dans les tacles
+165|Tacles seulement {0} : cartons et penaltys
+166|Tente des gestes techniques
+167|Flair seulement {0} : les gestes ratent
+168|Jeune : apprend vite les traits et a le plus à gagner à l'entraînement maintenant. Apprends-lui un trait à la fois (Entraînement individuel → Traits) et associe-le à un mentor très professionnel.
+169|Peut encore apprendre des traits, mais cela prend plus de temps. Un à la fois.
+170|Plus de 27 ans : les nouveaux traits s'apprennent lentement. Concentre-toi plutôt sur le maintien de ses attributs et de sa forme.
+171|Grand club
+172|Club solide
+173|Moyen
+174|Petit club
+175|Tous les postes
+176|Gardien (GK)
+177|Défenseur central (D (C))
+178|Latéral / piston
+179|Milieu défensif (DM)
+180|Milieu central (M (C))
+181|Ailier (M/AM L+R)
+182|Milieu offensif (AM (C))
+183|Attaquant (ST (C))
+184|Classe mondiale
+185|Future star
+186|Bon talent
+187|Potentiel
+188|En avance pour son âge
+189|Mental
+190|Détermination, Grands matchs, Régularité, Blessures
+191|Attributs clés
+192|Les plus importants pour {0}
+193|Physique
+194|Vitesse, Accélération, Agilité, Condition physique naturelle
+195|CA {0}, normalement {1:0} à {2} ans
+196|Très intéressé
+197|Intéressé
+198|Peut-être
+199|Peu intéressé
+200|Pas intéressé
+201|Très bon
+202|Bon
+203|Assez bon
+204|Correct
+205|Faible
+206|Très faible
+207|Pas à vendre
+208|(devise de base)
+209|{0} M{1}
+210|{0} k{1}
+211|Changer de club ou de thème
+212|MON CLUB
+213|Ferme l'appli, installe la nouvelle version et redémarre
+214|Redémarrer
+215|Nouvelle version
+216|Scanner
+217|Scan en cours…
+218|RECRUTEMENT
+219|Centre de formation
+220|Listes
+221|Cibles de transfert
+222|APPLI
+223|Paramètres
+224|Exporter en CSV
+225|Enregistre la liste et la génération de l'année en rapport HTML et l'ouvre dans le navigateur
+226|Rechercher par nom ou club
+228|Ex. France ou FRA
+229|Âge
+230|Minimum (ex. 15)
+231|Maximum (ex. 17)
+232|PA min.
+233|Valeur max. (M)
+234|Ex. 50 ou 2,5
+235|Poste
+236|Regens uniquement
+237|19 ans maximum et score de talent 75+
+238|21 ans maximum, score 67+ et dans un petit club (force du club inférieure à 115)
+239|Recherche comme dans FM : ex. Finition au moins 17
+240|Réinitialiser
+241|Retirer
+242|JOUEUR
+243|POSTE
+244|CLUB
+245|VALEUR
+247|ÉVALUATION
+248|Génération
+249|Choisis une génération et vois quels pays ont les plus grands talents
+250|Talents de classe mondiale (score 75+)
+251|Plus grand talent
+252|Plus grands talents de la génération
+254|Rechercher un pays, ex. France ou FRA
+255|Classe mondiale · futures stars · bons talents
+256|CM
+257|FS
+258|BT
+259|GÉNÉRATION LA PLUS FORTE D'ABORD
+260|Futures stars+ uniquement
+261|Tes propres listes. Ajoute des joueurs depuis leur profil avec + Liste.
+262|TES LISTES
+263|Nom de la nouvelle liste
+264|Créer la liste
+265|Pas encore de listes. Tape un nom ci-dessous, ou ouvre un joueur et clique sur + Liste.
+266|Enregistre la liste comme liste de suivi FM dans le dossier ci-dessous
+267|Exporter vers FM
+268|Supprimer cette liste
+269|Supprimer la liste
+270|Clique pour renommer
+271|Retirer de la liste
+272| · introuvable dans le scan
+273|Dossier des listes de FM
+274|Colle le chemin du dossier ou choisis-le avec Parcourir
+275|Parcourir
+276|Le dossier s'appelle
+277|et se trouve dans
+278|Documents\Sports Interactive\Football Manager 27
+279|Si tu n'as pas de dossier appelé shortlists, crée-le d'abord. Dans FM, tu trouveras ensuite la liste sous Recrutement → Listes de suivi → … → Importer une liste.
+280|Le dossier n'existe pas encore. Crée un dossier appelé shortlists à cet emplacement (ou enregistre une liste dans FM une fois, et le jeu le créera).
+281|Mon club
+282|Clique et tape les premières lettres pour aller au club
+283|Trouver des joueurs pour ce poste
+285|Manque
+286|Prix max. (M)
+287|Ton budget transferts dans la devise affichée
+288|Âge max.
+289|Seulement ceux qui viendraient
+290|Masquer les joueurs sans doute pas intéressés (estimation)
+291|Renforts uniquement
+292|Seulement les joueurs meilleurs que ton titulaire le plus faible au poste
+293|Recommandation = niveau actuel (face à ton titulaire le plus faible) · talent · intérêt · prix · à quel point l'effectif a besoin du poste. L'intérêt est une estimation selon la taille des clubs, s'il est trop bon pour vous, s'il est sans club et s'il vient du même pays – l'évaluation de FM sur le profil du joueur tient aussi compte de la réputation, de l'ambition et du salaire.
+294|INTÉRÊT
+295|RECOMMANDATION
+296|Apparence
+297|Choisis les couleurs de l'appli. Par défaut, ce sont les couleurs de ton club, tirées de son logo. L'appli change tout de suite.
+298|Ton club dans FM
+299|Graphismes
+300|Dossier avec visages, logos de clubs et drapeaux (le dossier graphics de FM)
+301|Recharger
+302|Par défaut
+303|Score de talent
+304|Le poids de chaque partie dans le score. Seules les proportions comptent : si tu les mets toutes pareil, elles comptent autant.
+305|Potentiel (PA)
+306|Notifications et scan automatique
+307|Scanner automatiquement toutes les … minutes (0 = désactivé)
+308|Prévenir des nouveaux wonderkids (19 ans maximum, score 75+)
+309|Prévenir des nouvelles pépites cachées (21 ans maximum, score 67+, force du club inférieure à 115)
+310|Afficher aussi une notification Windows quand l'appli n'est pas au premier plan
+311|Les nouvelles trouvailles sont repérées en comparant avec le scan précédent tant que l'appli est ouverte. Rien n'est enregistré sur le disque.
+312|Langue et devise
+313|Langue
+314|Devise
+315|Les textes changent tout de suite. Après un scan, tu peux choisir n'importe quelle devise du jeu.
+316|Âge max. des joueurs du centre de formation
+317|Rechercher des mises à jour
+318|Mises à jour
+319|L'appli cherche de nouvelles versions au démarrage et toutes les 3 heures et les télécharge en arrière-plan. Après un patch de FM, l'appli essaie elle-même la configuration connue et vérifie tous les champs. S'ils correspondent, elle fonctionne tout de suite. Sinon, rien n'est affiché jusqu'au téléchargement de nouveaux offsets.
+320|Redémarrer et mettre à jour
+321|Fichiers
+322|Fichier journal (envoie-le si quelque chose ne va pas)
+323|Configuration (offsets.json)
+324|L'appli lit seulement la mémoire du jeu et ne modifie jamais rien dans le jeu ni dans ta sauvegarde. Les joueuses sont exclues.
+325|  ·  Clic droit pour ajouter à une liste
+326|Effacer la sélection (Échap)
+327|Effacer
+328|Ouvrir le joueur
+329|Fermer
+330|Fermer (Échap)
+331|AJOUTER À UNE LISTE
+332|Tu n'as pas encore de liste. Crée la première ici :
+333|Nouvelle liste…
+334|Attributs cachés
+335|Score de talent (0–100)
+336|ÂGE
+337|Valeur
+338|Salaire
+339|Contrat jusqu'au
+340|Né le
+341|Force du club
+342|CA moyen des 15 meilleurs joueurs du club
+343|Estimation de l'appli (Cibles de transfert). L'évaluation de FM se trouve sur le profil du joueur dans le jeu.
+344|Intérêt
+345|Progression et traits
+346|À travailler (voir Progression et traits)
+347|Pied gauche
+348|Pied droit
+349|À travailler
+350|Entraînement individuel → Point de travail supplémentaire. Marqué d'un ▲ sous Attributs.
+351|Traits qui le rendent plus dangereux
+352|Ils collent à ses attributs. L'appli ne voit pas ceux qu'il a déjà, alors vérifie son profil dans FM.
+353|À quel point ses attributs collent au trait
+354|Aucun trait ne colle clairement pour l'instant. Travaille d'abord les attributs à gauche.
+355|Traits à éviter
+356|Aucun trait à craindre.
+357|S'il en a un : Entraînement individuel → Traits → apprends-lui à arrêter.
+358|Recherche par attributs
+359|Fais glisser les curseurs pour exiger un minimum (1–20). Sur – l'attribut n'a pas d'importance.
+360|Afficher les joueurs
+361|Réinitialiser les attributs
+362|Toutes les conditions doivent être remplies. Les autres filtres (nation, âge, PA …) s'appliquent toujours. Reclique sur un preset pour le désactiver.
+363|PRESETS · ÂGE 15–17
+364|Connexion à FM27…
+365|Réduire
+366|Sélectionner (maintiens la souris et fais glisser pour en sélectionner plusieurs)
+367|Centres
+368|Dribble
+369|Finition
+370|Jeu de tête
+371|Tirs de loin
+372|Marquage
+373|Démarquage
+374|Passes
+375|Penaltys
+376|Tacles
+377|Vision du jeu
+378|Prise de balle
+379|Jeu aérien
+380|Autorité dans la surface
+381|Communication
+382|Dégagements
+383|Relances à la main
+384|Anticipation
+385|Décisions
+386|Face-à-face
+387|Placement
+388|Réflexes
+389|Contrôle de balle
+390|Technique
+391|Pied gauche
+392|Pied droit
+393|Flair
+394|Corners
+395|Jeu collectif
+396|Volume de jeu
+397|Longues touches
+398|Excentricité
+399|Sorties
+400|Tendance à boxer
+401|Accélération
+402|Coups francs
+403|Puissance
+404|Endurance
+405|Vitesse
+406|Détente
+407|Leadership
+408|Jeu dur
+409|Équilibre
+410|Courage
+411|Régularité
+412|Agressivité
+413|Agilité
+414|Grands matchs
+415|Prédisposition aux blessures
+416|Polyvalence
+417|Condition physique naturelle
+418|Détermination
+419|Sang-froid
+420|Concentration
+436|Place ses tirs
+437|bonne finition et calme devant le but
+438|voit et réussit la passe décisive
+439|frappe de loin puissante
+440|Tente de casser le hors-jeu
+441|rapide et bien dans le timing de ses appels
+442|dribble ses adversaires et a de la vitesse
+443|Joue des une-deux
+444|bon contrôle et jeu combiné
+445|Monte dès que possible
+446|peut courir tout le match et aide en attaque
+447|S'infiltre dans la surface adverse
+448|finit bien et trouve des espaces dans la surface
+449|Brosse le ballon
+450|technique pour les centres et tirs brossés
+451|flair et technique pour tromper les défenseurs
+452|Pousse le ballon et prend de vitesse
+453|si rapide qu'il les laisse simplement sur place
+454|Tente de dribbler le gardien
+455|dribble, vitesse et calme seul face au gardien
+456|Décroche pour chercher le ballon
+457|sait lancer ses coéquipiers
+458|Dicte le tempo
+459|dirige le jeu depuis le milieu
+460|Tente de longues passes
+461|longs ballons précis
+462|Sort le ballon de la défense
+463|calme et technique avec le ballon
+464|Marque son adversaire de près
+465|bon marquage et physique
+466|Reste sur ses appuis
+467|moins de coups francs et de penaltys concédés
+468|Lance les contres par de longues relances à la main
+469|relance à la main longue et précise
+470|Pied le plus faible
+471|Le pied gauche est seulement "{0}" ; deux bons pieds le rendent plus difficile à lire
+472|Le pied droit est seulement "{0}" ; deux bons pieds le rendent plus difficile à lire
+473|Match en nocturne
+474|Menthe et bleu, le look classique de l'appli
+476|Bleu roi et or
+478|Rouge et orange, à fond
+480|Violet et rose
+481|Or
+482|Or et cuivre
+483|Glace
+484|Bleu glacier et lavande
+485|Pelouse
+486|Citron vert et vert, comme une pelouse fraîchement tondue
+487|Choisis ton club ci-dessous
+488|Défenseur central
+489|Latéral
+490|Piston
+491|Milieu défensif
+492|Milieu central
+493|Milieu offensif
+494|Ailier
+495|Ailier inversé
+496|Attaquant
+497|Cachés
+498|Joueur
+499|Poste
+500|Club
+504|Évaluation
+505|Pays
+506|Futures stars
+507|Bons talents
+508|Score moyen
+509|Meilleur joueur
+510|Fais-moi visiter
+511|Suivant
+512|Terminé
+513|Affichage
+514|Introduction
+515|Revois le guide de bienvenue ou fais une visite de l'appli.
+516|Guide de bienvenue
+517|Lancer la visite
+518|Bienvenue dans
+519|Trouve les plus grands talents de ta partie FM27 avant tout le monde.
+520|Choisis ta langue
+521|Comment ça marche
+522|Trois choses à savoir avant de commencer.
+523|Lit FM27 pendant que tu joues
+524|Lance FM27, charge ta partie et clique sur Scanner. L'appli ne fait que lire le jeu et ne modifie jamais rien dans le jeu ni dans ta sauvegarde.
+525|Trouve les talents pour toi
+526|Chaque joueur reçoit un score de talent de 0 à 100. Les wonderkids et les pépites cachées sont repérés automatiquement, et tu es prévenu quand de nouveaux apparaissent.
+527|T'aide à aller plus loin
+528|Conseils d'entraînement et traits pour chaque joueur, cibles de transfert pour ton effectif et listes que tu peux envoyer directement dans FM.
+529|Quel club diriges-tu ?
+530|L'appli prend les couleurs du logo de ton club et trouve des cibles de transfert adaptées à ton effectif.
+531|Pas encore de clubs : lance FM27 et charge ta partie, ils apparaîtront ici. Tu peux aussi choisir plus tard dans Paramètres.
+532|Retour
+533|Passer la visite
+534|Passer
+535|Le menu
+536|C'est ici que tu passes d'une page à l'autre. On les voit une par une.
+537|Scanne ta partie
+538|Clique sur Scanner quand FM27 tourne avec ta partie. L'appli scanne aussi toute seule à intervalles réguliers, et ici tu vois quand elle a lu le jeu pour la dernière fois.
+539|Trouver des joueurs
+540|Cherche par nom, nation, âge, PA et valeur. Wonderkids et Pépites cachées sont des raccourcis vers les plus grands talents, et Attributs cherche comme dans FM.
+541|La liste des joueurs
+542|Les plus grands talents sont en haut. Clique sur un joueur pour voir son profil avec attributs, conseils d'entraînement et traits. Clic droit pour l'ajouter à une liste.
+543|Choisis une génération et vois quels pays ont les plus grands talents. Parfait pour dénicher des regens avant qu'ils ne coûtent cher.
+544|Tes propres listes de joueurs que tu surveilles. Tu peux les envoyer directement dans FM comme une vraie liste de suivi.
+545|L'appli trouve les manques de ton effectif. Clique sur un poste pour voir des joueurs qui rentrent dans ton budget et veulent partir.
+546|Ton club et ton thème. Clique ici pour changer de club ou de couleurs : par défaut, l'appli utilise les couleurs de ton club.
+547|Langue, devise, couleurs, score de talent et notifications. Tu peux aussi relancer la visite d'ici. Amuse-toi bien !
+548|Tu peux toujours la changer plus tard dans Paramètres.
+549|Que s'est-il passé, et qu'as-tu fait juste avant ? Plus c'est précis, plus vite ce sera corrigé.
+550|Qu'est-ce qui te manque dans l'appli ? Toutes les idées sont les bienvenues.
+551|Compliments, critiques ou tout autre chose.
+552|Attends {0} secondes avant de renvoyer.
+553|Envoi …
+554|Merci ! Ton message a été envoyé.
+555|Le message n'a pas pu être envoyé. Es-tu connecté ? Réessaie dans un instant.
+556|Signale un bug, partage une idée ou laisse un compliment
+557|Envoyer un avis
+558|Ton message va directement au développeur de WonderScout.
+559|Bug
+560|Idée
+561|Autre
+562|Contact (facultatif) : pseudo Discord ou e-mail si tu veux une réponse
+563|Joindre le fichier journal (très utile pour les bugs)
+564|Seuls ton message, ton contact, la version de l'appli, la version de FM et la langue sont envoyés. Le journal seulement si la case est cochée : il contient des chemins de ton PC, comme ton nom d'utilisateur Windows.
+565|Envoyer
+566|Conseils d'entraînement et traits pour chaque joueur, les meilleures générations pays par pays et des listes à envoyer directement dans FM.
+567|L'appli prend les couleurs du logo de ton club, pour qu'elle te ressemble.
+568|FM27 démarre …
+569|Recherche de joueurs …
+570|En attente de Football Manager 27 …
+571|FM27 est lancé. En attente du chargement de ta partie …
+572|Trouvons des talents
+573|WonderScout lit ta partie directement dans FM27. Pour commencer :
+574|Lance Football Manager 27
+575|L'appli détecte toute seule quand le jeu tourne.
+576|Charge ta partie
+577|Attends d'être dans le jeu, pas seulement dans le menu principal.
+578|Les joueurs apparaissent ici
+579|L'appli scanne toute seule. Ça ne prend que quelques secondes.
+580|Le CA (Current Ability) indique le niveau actuel du joueur, sur l'échelle cachée de FM de 1 à 200.
+581|Le PA (Potential Ability) indique le niveau maximal qu'il peut atteindre, aussi de 1 à 200. FM ne l'affiche jamais directement.
+582|Le score de talent de WonderScout de 0 à 100 : potentiel, avance sur son âge, mental, attributs clés et physique. Les pondérations se règlent dans Paramètres.
+583|Classe mondiale, future star ou bon talent, selon le score de talent et l'âge.
+584|Copie le nom pour le coller dans la recherche de FM
+585|Copié
+586|Wonderkid : 19 ans maximum et score 75+. Pépite cachée : 21 ans maximum, score 67+ et dans un petit club où peu de gens le surveillent.
+587|CA moyen des 15 meilleurs joueurs du club. Au-dessus de 150, c'est un grand club ; en dessous de 115, un petit club.
+588|{0} joueurs · âge moyen {1:0.0} · CA moyen {2:0}
+589|Choisis un club
+590|Équipe première
+591|Équipe réserve
+592|Voir le club
+593|Choisis ton club en haut à droite pour voir ses effectifs.
+594|CONTRAT
+595|Orange de la marque et jaune chaud
+596|Âge min.

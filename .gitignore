@@ -17,3 +17,6 @@ date-calibration*.json
 
 # Claude Code session files
 .claude/
+
+# Secret: the Discord webhook for the feedback button (copy feedback.example.json to make one)
+config/feedback.json

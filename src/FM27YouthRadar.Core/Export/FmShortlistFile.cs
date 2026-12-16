@@ -45,7 +45,7 @@ public static class FmShortlistFile
         aom.Str("");
         aom.Bytes(new byte[6]);
         aom.Bytes(Enumerable.Repeat((byte)0xFF, 16).ToArray());
-        aom.Str("FM27 Youth Radar");
+        aom.Str("WonderScout");
         aom.Bytes(0x02, 0x00, 0x01, 0x00, 0x02);
         aom.Bytes(0xFB, 0xA1, 0x8D, 0x46);                       // as in FM27's own files
         aom.Bytes(0x01, 0x00, 0x10, 0x01, 0x0B);

@@ -21,7 +21,7 @@ public static class FmShortlistWriter
     {
         var bad = Path.GetInvalidFileNameChars();
         var safe = new string(listName.Select(c => bad.Contains(c) ? '_' : c).ToArray()).Trim();
-        return (safe.Length == 0 ? "Youth Radar" : safe) + ".fmf";
+        return (safe.Length == 0 ? "WonderScout" : safe) + ".fmf";
     }
 
     public static void Write(string path, string listName, IReadOnlyList<ShortlistEntry> players)
