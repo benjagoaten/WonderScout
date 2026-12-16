@@ -7,7 +7,7 @@
                      (needs $env:GITHUB_TOKEN = a GitHub token with "repo" access, and GitHubRepo set in
                       src\FM27YouthRadar.App\Services\AppInfo.cs)
 
-  Output: .\Releases\  ->  FM27HelpToolkit-win-Setup.exe  (what people download)
+  Output: .\Releases\  ->  WonderScout-win-Setup.exe  (what people download)
                            plus the .nupkg / releases.*.json files the auto-updater reads.
   With -Publish everything is uploaded as a GitHub Release "v<Version>"; installed apps pick it up by themselves.
 #>

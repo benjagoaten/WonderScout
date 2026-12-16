@@ -9,7 +9,7 @@ public static class AppInfo
     /// "owner/repo" on GitHub. Updates (new app versions) and new offsets (after FM patches) come from here.
     /// Empty = both are switched off and the app only uses what it was installed with.
     /// </summary>
-    public const string GitHubRepo = "";
+    public const string GitHubRepo = "benjagoaten/WonderScout";
 
     public static bool HasRepo => GitHubRepo.Contains('/');
     public static string RepoUrl => $"https://github.com/{GitHubRepo}";
