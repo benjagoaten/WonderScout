@@ -24,6 +24,13 @@ public sealed partial class MainViewModel
 {
     public IReadOnlyList<Language> Languages => L.Languages;
 
+    /// <summary>The version whose "What's new" was last shown.</summary>
+    public string? LastSeenVersion
+    {
+        get => _settings.LastSeenVersion;
+        set { if (_settings.LastSeenVersion == value) return; _settings.LastSeenVersion = value; _settings.Save(); }
+    }
+
     /// <summary>The welcome guide has been seen (it shows by itself only until then).</summary>
     public bool WelcomeDone
     {

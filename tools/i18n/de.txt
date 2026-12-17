@@ -565,3 +565,9 @@
 597|Trainiert ein Schlüsselattribut für {0}, bei dem er unter seinem Niveau liegt (Ø {1:0.0})
 598|Trainiert {0} Schlüsselattribute für {1}, bei denen er unter seinem Niveau liegt (Ø {2:0.0})
 599|Wähle es in FM unter Training → Individueller Trainingsschwerpunkt. Die Attribute, die ihm fehlen, sind hier hervorgehoben und unter Attribute mit ▲ markiert.
+600|Version {0}
+601|Versionen {0} bis {1}
+602|Was ist neu
+603|Neu in WonderScout
+604|Super!
+605|Alle Änderungen ansehen

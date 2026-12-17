@@ -577,3 +577,9 @@
 597|Treina um atributo-chave para {0} em que ele está abaixo do nível dele (média {1:0.0})
 598|Treina {0} atributos-chave para {1} em que ele está abaixo do nível dele (média {2:0.0})
 599|Escolha no FM em Treino → Foco de treino individual. Os atributos que faltam estão destacados aqui e marcados com ▲ em Atributos.
+600|Versão {0}
+601|Versões {0} a {1}
+602|Novidades
+603|Novidades do WonderScout
+604|Legal!
+605|Ver todas as mudanças

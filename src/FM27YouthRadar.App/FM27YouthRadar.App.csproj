@@ -18,7 +18,7 @@
     <!-- Icon for the .exe (Explorer, taskbar, shortcuts). Rendered from AppIcon.xaml. -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <!-- Version shown in the app and used by the installer/updates. Raise it for every release. -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <!-- Our own Main (Program.cs) so Velopack can run before the app starts -->
     <StartupObject>FM27YouthRadar.App.Program</StartupObject>
   </PropertyGroup>
@@ -42,6 +42,9 @@
     <None Include="..\..\config\offsets.json" Link="offsets.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- Discord webhook for "Send feedback" (secret, not in git: see config/feedback.example.json). Missing = button hidden. -->
     <None Include="..\..\config\feedback.json" Link="feedback.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\config\feedback.json')" />
+    <!-- patch notes for the "What's new" window (Services/Changelog.cs) -->
+    <None Include="..\..\CHANGELOG.md" Link="CHANGELOG.md" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\changelog\*.md" Link="changelog\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- translations (Core/Localization/L.cs); Danish is built in -->
     <None Include="i18n\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

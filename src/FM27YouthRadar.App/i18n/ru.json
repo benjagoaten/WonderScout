@@ -577,5 +577,11 @@
  "Min. alder": "Мин. возраст",
  "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "Развивает ключевой атрибут для {0}, по которому он ниже своего уровня (среднее {1:0.0})",
  "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "Развивает ключевые атрибуты для {1} ({0} шт.), по которым он ниже своего уровня (среднее {2:0.0})",
- "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Выберите это в FM: Тренировки → Индивидуальный акцент тренировок. Недостающие атрибуты подсвечены здесь и отмечены ▲ в Атрибутах."
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Выберите это в FM: Тренировки → Индивидуальный акцент тренировок. Недостающие атрибуты подсвечены здесь и отмечены ▲ в Атрибутах.",
+ "Version {0}": "Версия {0}",
+ "Version {0} til {1}": "Версии {0}–{1}",
+ "Hvad er nyt": "Что нового",
+ "Nyt i WonderScout": "Что нового в WonderScout",
+ "Fedt!": "Отлично!",
+ "Se alle ændringer": "Все изменения"
 }

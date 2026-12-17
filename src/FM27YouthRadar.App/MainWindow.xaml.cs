@@ -45,6 +45,7 @@ public partial class MainWindow : Window
             try { await Services.OffsetsUpdater.RefreshAsync(TimeSpan.FromSeconds(3)); await _vm.StartAsync(); }
             finally { await minimum; HideSplash(); }
             ShowWelcomeIfNew();
+            ShowWhatsNewIfUpdated();
             _vm.StartUpdateChecks();
         };
         StateChanged += (_, _) => OnWindowStateChanged();
@@ -89,7 +90,8 @@ public partial class MainWindow : Window
                 return;
             }
             if (e.Key != Key.Escape) return;
-            if (_vm.IsFeedbackOpen) { _vm.IsFeedbackOpen = false; e.Handled = true; }
+            if (WhatsNewLayer.Visibility == Visibility.Visible) { CloseLayer(WhatsNewLayer, WhatsNewScale); e.Handled = true; }
+            else if (_vm.IsFeedbackOpen) { _vm.IsFeedbackOpen = false; e.Handled = true; }
             else if (WelcomeOpen) { CloseWelcome(); e.Handled = true; }
             else if (_vm.IsShortlistPickerOpen) { _vm.IsShortlistPickerOpen = false; e.Handled = true; }
             else if (_vm.IsAttrSearchOpen) { _vm.ApplyAttrSearchCommand.Execute(null); e.Handled = true; }

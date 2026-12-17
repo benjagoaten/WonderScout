@@ -580,5 +580,11 @@
  "Min. alder": "最小年龄",
  "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "训练 {0} 的一项关键属性，他在这方面低于自身水平（平均 {1:0.0}）",
  "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "训练 {1} 的 {0} 项关键属性，他在这些方面低于自身水平（平均 {2:0.0}）",
- "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "在 FM 的 训练 → 个人训练重点 中选择。他欠缺的属性在此处高亮显示，并在“属性”中以 ▲ 标记。"
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "在 FM 的 训练 → 个人训练重点 中选择。他欠缺的属性在此处高亮显示，并在“属性”中以 ▲ 标记。",
+ "Version {0}": "版本 {0}",
+ "Version {0} til {1}": "版本 {0} 至 {1}",
+ "Hvad er nyt": "新功能",
+ "Nyt i WonderScout": "WonderScout 新功能",
+ "Fedt!": "好的！",
+ "Se alle ændringer": "查看所有更改"
 }

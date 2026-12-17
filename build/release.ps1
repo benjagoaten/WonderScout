@@ -9,6 +9,7 @@
                       src\FM27YouthRadar.App\Services\AppInfo.cs)
 
   Patch notes: write a "## <Version> – <date>" section in CHANGELOG.md first; it becomes the release text.
+               Translate it into changelog\<code>.md too (the app shows the notes in its own language).
 
   Output: .\Releases\  ->  WonderScout-win-Setup.exe  (what people download)
                            plus the .nupkg / releases.*.json files the auto-updater reads.
@@ -47,6 +48,12 @@ $m = [regex]::Match($changelog, "(?ms)^## $([regex]::Escape($Version))\b[^\n]*\n
 if (-not $m.Success) { throw "CHANGELOG.md has no '## $Version' section. Write the patch notes first." }
 New-Item -ItemType Directory -Force (Join-Path $root 'Releases') | Out-Null
 Set-Content -Encoding UTF8 -Path $notesFile -Value $m.Groups[1].Value.Trim()
+# The app shows the notes in its own language (changelog\<code>.md); a missing one falls back to English
+foreach ($f in Get-ChildItem (Join-Path $root 'changelog') -Filter *.md) {
+    if (-not (Select-String -Path $f.FullName -Pattern "^## $([regex]::Escape($Version))\b" -Quiet)) {
+        Write-Warning "changelog\$($f.Name) has no '## $Version' section: those users get the English notes."
+    }
+}
 
 Write-Host '== Packing installer + update files'
 vpk pack --packId $packId --packVersion $Version --packDir publish --mainExe 'WonderScout.exe' `

@@ -565,5 +565,11 @@
  "Min. alder": "Min. Alter",
  "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "Trainiert ein Schlüsselattribut für {0}, bei dem er unter seinem Niveau liegt (Ø {1:0.0})",
  "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "Trainiert {0} Schlüsselattribute für {1}, bei denen er unter seinem Niveau liegt (Ø {2:0.0})",
- "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Wähle es in FM unter Training → Individueller Trainingsschwerpunkt. Die Attribute, die ihm fehlen, sind hier hervorgehoben und unter Attribute mit ▲ markiert."
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Wähle es in FM unter Training → Individueller Trainingsschwerpunkt. Die Attribute, die ihm fehlen, sind hier hervorgehoben und unter Attribute mit ▲ markiert.",
+ "Version {0}": "Version {0}",
+ "Version {0} til {1}": "Versionen {0} bis {1}",
+ "Hvad er nyt": "Was ist neu",
+ "Nyt i WonderScout": "Neu in WonderScout",
+ "Fedt!": "Super!",
+ "Se alle ændringer": "Alle Änderungen ansehen"
 }

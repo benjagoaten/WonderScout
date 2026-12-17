@@ -2,6 +2,12 @@
 
 What's new in each version of WonderScout. The newest version is at the top.
 
+## 1.0.2 – 2026-12-17
+
+### New
+- **"What's new" window:** after an update, WonderScout shows the patch notes of the new version once. You can open them again under Settings → Introduction.
+- **Patch notes in your language:** the notes follow the language you use in the app.
+
 ## 1.0.1 – 2026-12-17
 
 ### Fixed

@@ -1209,7 +1209,10 @@
                                 <TextBlock Text="{l:T 'Introduktion'}" Style="{StaticResource SectionTitle}"/>
                                 <TextBlock Text="{l:T 'Se velkomstguiden igen, eller få en rundvisning i appen.'}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <Button Padding="14,8" Margin="0,0,10,0" Click="ShowWelcome_Click" AutomationProperties.AutomationId="ShowWelcomeButton">
+                                    <Button Padding="14,8" Margin="0,0,10,0" Click="ShowWhatsNew_Click">
+                                    <TextBlock Text="{l:T 'Hvad er nyt'}"/>
+                                </Button>
+                                <Button Padding="14,8" Margin="0,0,10,0" Click="ShowWelcome_Click" AutomationProperties.AutomationId="ShowWelcomeButton">
                                         <TextBlock Text="{l:T 'Velkomstguide'}"/>
                                     </Button>
                                     <Button Style="{StaticResource PrimaryButton}" Padding="14,8" Click="StartTour_Click" AutomationProperties.AutomationId="StartTourButton">
@@ -2290,6 +2293,47 @@
                     </TextBlock>
                 </DockPanel>
             </StackPanel>
+        </Border>
+    </Grid>
+
+    <!-- ================= What's new: the patch notes, shown once after an update (MainWindow.WhatsNew.cs) ================= -->
+    <Grid x:Name="WhatsNewLayer" Visibility="Collapsed" Opacity="0">
+        <Border Background="#99070A0F" MouseLeftButtonDown="WhatsNewBackdrop_MouseLeftButtonDown"/>
+        <Border Width="600" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" RenderTransformOrigin="0.5,0.5"
+                BorderBrush="{DynamicResource CardEdgeBrush}" BorderThickness="1" CornerRadius="12" Background="{DynamicResource BgBrush}">
+            <Border.RenderTransform>
+                <ScaleTransform x:Name="WhatsNewScale" ScaleX="1" ScaleY="1"/>
+            </Border.RenderTransform>
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="50" ShadowDepth="16" Direction="270" Opacity="0.75" Color="Black"/>
+            </Border.Effect>
+            <Grid>
+                <Border CornerRadius="12" Background="#0AFFFFFF" IsHitTestVisible="False"/>
+                <Border Height="3" VerticalAlignment="Top" CornerRadius="12,12,0,0" Background="#FF681F" IsHitTestVisible="False"/>
+                <DockPanel Margin="28,24,28,22">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                        <Image DockPanel.Dock="Left" Source="Assets/app-512.png" Width="44" Height="44" Margin="0,0,14,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" VerticalAlignment="Top" Click="WhatsNewClose_Click" ToolTip="{l:T 'Luk (Esc)'}">
+                            <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                        </Button>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{l:T 'Nyt i WonderScout'}" FontFamily="{StaticResource DisplayFont}" FontSize="22" FontWeight="Bold"/>
+                            <TextBlock x:Name="WhatsNewSubtitle" Foreground="{StaticResource MutedBrush}"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,18,0,0" LastChildFill="False">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryButton}" Padding="20,8" Click="WhatsNewClose_Click" AutomationProperties.AutomationId="WhatsNewClose">
+                            <TextBlock Text="{l:T 'Fedt!'}"/>
+                        </Button>
+                        <Button DockPanel.Dock="Left" Style="{StaticResource GhostButton}" Click="WhatsNewAll_Click">
+                            <TextBlock Text="{l:T 'Se alle ændringer'}" Foreground="{DynamicResource AccentBrush}"/>
+                        </Button>
+                    </DockPanel>
+                    <ScrollViewer MaxHeight="440" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="WhatsNewBody" Margin="0,0,8,0"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
         </Border>
     </Grid>
 

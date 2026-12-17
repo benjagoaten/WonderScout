@@ -577,3 +577,9 @@
 597|{0} için seviyesinin altında kaldığı bir kilit özelliği çalıştırır (ortalama {1:0.0})
 598|{1} için seviyesinin altında kaldığı {0} kilit özelliği çalıştırır (ortalama {2:0.0})
 599|FM'de Antrenman → Bireysel antrenman odağı altından seç. Eksik olduğu özellikler burada vurgulanır ve Özellikler altında ▲ ile işaretlenir.
+600|Sürüm {0}
+601|Sürüm {0} – {1}
+602|Yenilikler
+603|WonderScout'ta yenilikler
+604|Harika!
+605|Tüm değişiklikleri gör

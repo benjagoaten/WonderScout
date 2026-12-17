@@ -598,5 +598,11 @@
 "Min. alder",
 "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})",
 "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})",
-"Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter."
+"Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.",
+"Version {0}",
+"Version {0} til {1}",
+"Hvad er nyt",
+"Nyt i WonderScout",
+"Fedt!",
+"Se alle ændringer"
 ]

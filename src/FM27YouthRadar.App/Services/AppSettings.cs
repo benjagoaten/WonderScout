@@ -23,6 +23,8 @@ public sealed class AppSettings
     public bool WindowsNotifications { get; set; } = true;
     /// <summary>True once the welcome guide has been seen (closed, skipped or finished).</summary>
     public bool WelcomeDone { get; set; }
+    /// <summary>The app version whose patch notes were last shown ("What's new" appears once after each update).</summary>
+    public string? LastSeenVersion { get; set; }
 
     /// <summary>FM's own shortlist folder, where "Eksportér til FM" puts the files.</summary>
     public string FmShortlistFolder { get; set; } = Path.Combine(

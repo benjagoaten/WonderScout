@@ -577,3 +577,9 @@
 597|Entrena un atributo clave para {0} en el que está por debajo de su nivel (media {1:0.0})
 598|Entrena {0} atributos clave para {1} en los que está por debajo de su nivel (media {2:0.0})
 599|Elígelo en FM en Entrenamiento → Enfoque de entrenamiento individual. Los atributos que le faltan están resaltados aquí y marcados con ▲ en Atributos.
+600|Versión {0}
+601|Versiones {0} a {1}
+602|Novedades
+603|Novedades de WonderScout
+604|¡Genial!
+605|Ver todos los cambios

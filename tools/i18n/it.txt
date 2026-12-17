@@ -577,3 +577,9 @@
 597|Allena un attributo chiave per {0} in cui è sotto il suo livello (media {1:0.0})
 598|Allena {0} attributi chiave per {1} in cui è sotto il suo livello (media {2:0.0})
 599|Sceglilo in FM in Allenamento → Focus di allenamento individuale. Gli attributi che gli mancano sono evidenziati qui e segnati con ▲ sotto Attributi.
+600|Versione {0}
+601|Versioni da {0} a {1}
+602|Novità
+603|Novità di WonderScout
+604|Ottimo!
+605|Vedi tutte le modifiche

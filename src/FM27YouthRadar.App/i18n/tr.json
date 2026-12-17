@@ -577,5 +577,11 @@
  "Min. alder": "Min. yaş",
  "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "{0} için seviyesinin altında kaldığı bir kilit özelliği çalıştırır (ortalama {1:0.0})",
  "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "{1} için seviyesinin altında kaldığı {0} kilit özelliği çalıştırır (ortalama {2:0.0})",
- "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "FM'de Antrenman → Bireysel antrenman odağı altından seç. Eksik olduğu özellikler burada vurgulanır ve Özellikler altında ▲ ile işaretlenir."
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "FM'de Antrenman → Bireysel antrenman odağı altından seç. Eksik olduğu özellikler burada vurgulanır ve Özellikler altında ▲ ile işaretlenir.",
+ "Version {0}": "Sürüm {0}",
+ "Version {0} til {1}": "Sürüm {0} – {1}",
+ "Hvad er nyt": "Yenilikler",
+ "Nyt i WonderScout": "WonderScout'ta yenilikler",
+ "Fedt!": "Harika!",
+ "Se alle ændringer": "Tüm değişiklikleri gör"
 }
