@@ -20,8 +20,11 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // "--screenshot": a developer copy for website screenshots, next to the user's own app (see MainWindow.Screenshot)
+        bool screenshot = e.Args.Contains("--screenshot");
+        if (screenshot) Services.AppSettings.ReadOnly = true;
         _singleInstance = new Mutex(true, @"Local\FM27YouthRadar.SingleInstance", out bool isFirst);
-        if (!isFirst)
+        if (!isFirst && !screenshot)
         {
             // Already running: show that window instead of starting a second scanner.
             var me = Process.GetCurrentProcess();

@@ -10,6 +10,11 @@ namespace FM27YouthRadar.App.ViewModels;
 /// </summary>
 public sealed partial class MainViewModel
 {
+    /// <summary>A player by name (screenshot mode).</summary>
+    public PlayerRow? FindPlayer(string name) =>
+        _allRows.FirstOrDefault(r => r.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
+        ?? _allRows.FirstOrDefault(r => r.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+
     /// <summary>A scan has found players.</summary>
     public bool HasData => _allRows.Count > 0;
     public bool ShowEmptyState => !HasData;

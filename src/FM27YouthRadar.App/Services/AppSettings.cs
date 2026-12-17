@@ -64,8 +64,12 @@ public sealed class AppSettings
         return new AppSettings { Language = "en" };
     }
 
+    /// <summary>Screenshot mode: never write the user's settings.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public static bool ReadOnly { get; set; }
+
     public void Save()
     {
+        if (ReadOnly) return;
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);

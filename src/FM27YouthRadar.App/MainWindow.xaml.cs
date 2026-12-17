@@ -35,7 +35,7 @@ public partial class MainWindow : Window
         DataContext = _vm;
         SourceInitialized += (_, _) => UseDarkTitleBar();
         // Developer testing: "--secondary-screen" opens the window on another monitor, without taking focus
-        if (Environment.GetCommandLineArgs().Contains("--secondary-screen")) OpenOnSecondaryScreen();
+        if (Environment.GetCommandLineArgs().Contains("--secondary-screen") || Screenshot) OpenOnSecondaryScreen();
         // Start screen while pictures load and the first scan runs (at least ~1.3 s, so it never just flickers).
         Loaded += async (_, _) =>
         {
@@ -44,6 +44,7 @@ public partial class MainWindow : Window
             // Newest offsets from GitHub first (max 3 s; after an FM patch this is what makes the scan work again)
             try { await Services.OffsetsUpdater.RefreshAsync(TimeSpan.FromSeconds(3)); await _vm.StartAsync(); }
             finally { await minimum; HideSplash(); }
+            if (Screenshot) { await ApplyScreenshotArgs(); return; }
             ShowWelcomeIfNew();
             ShowWhatsNewIfUpdated();
             _vm.StartUpdateChecks();
@@ -76,7 +77,7 @@ public partial class MainWindow : Window
         };
         _vm.Discovery += (title, text, row) =>
         {
-            if (_vm.WindowsNotifications && !IsActive) _tray.Show(title, text, row);
+            if (_vm.WindowsNotifications && !IsActive && !Screenshot) _tray.Show(title, text, row);
         };
         Closed += (_, _) => _tray.Dispose();
         PreviewKeyDown += (_, e) =>
@@ -370,6 +371,25 @@ public partial class MainWindow : Window
     /// <summary>Asks Windows 10/11 to draw the title bar dark, so it matches the app.</summary>
     [DllImport("user32.dll")]
     private static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+
+    /// <summary>
+    /// Developer screenshots: "--screenshot" (with --page=N, --player=Name, --tab=dev) opens a copy on another monitor,
+    /// never takes focus, shows no pop-ups or notifications and never saves settings.
+    /// </summary>
+    private static bool Screenshot => Environment.GetCommandLineArgs().Contains("--screenshot");
+
+    private static string? Arg(string name) =>
+        Environment.GetCommandLineArgs().FirstOrDefault(a => a.StartsWith("--" + name + "=", StringComparison.OrdinalIgnoreCase))?[(name.Length + 3)..];
+
+    private async Task ApplyScreenshotArgs()
+    {
+        if (Arg("lang") is { } lang) _vm.LanguageCode = lang;
+        if (Arg("theme") is { } theme) _vm.ThemeKey = theme;
+        if (int.TryParse(Arg("page"), out int page)) _vm.Page = page;
+        await Task.Delay(400);
+        if (Arg("player") is { } name && _vm.FindPlayer(name) is { } row) _vm.SelectedPlayer = row;
+        if (Arg("tab") == "dev") TabDev.IsChecked = true;
+    }
 
     private void OpenOnSecondaryScreen()
     {
