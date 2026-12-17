@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WonderScout – downloads</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  :root { --bg: #100c0a; --card: #1d1713; --line: #2e2520; --text: #fff3e7; --muted: #b4a79d; --faint: #7d726a; --orange: #ff681f; --orange2: #ffb547; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 22px 60px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  header img { width: 36px; height: 36px; border-radius: 8px; }
+  h1 { font-size: 24px; margin: 0; }
+  h1 b { color: var(--orange); font-style: italic; }
+  .muted { color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 26px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .tile .n { font-size: 34px; font-weight: 800; line-height: 1.1; }
+  .tile .n.big { color: var(--orange); }
+  .tile .l { color: var(--muted); font-size: 13.5px; }
+  .tile .h { color: var(--faint); font-size: 12px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--faint); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.v { font-weight: 700; }
+  .tag { background: var(--orange); color: #1a0d05; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; margin-left: 8px; }
+  .bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--orange); vertical-align: middle; margin-right: 8px; }
+  .note { color: var(--faint); font-size: 13px; margin-top: 18px; }
+  a { color: var(--orange); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/icon.png" alt="">
+    <div>
+      <h1>WONDER<b>SCOUT</b> downloads</h1>
+      <div class="muted" id="updated">Loading from GitHub…</div>
+    </div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="n big" id="installs">–</div><div class="l">Installer downloads</div><div class="h">WonderScout-win-Setup.exe, all versions</div></div>
+    <div class="tile"><div class="n" id="portable">–</div><div class="l">Portable downloads</div><div class="h">the .zip without installer</div></div>
+    <div class="tile"><div class="n" id="updates">–</div><div class="l">Auto-updates</div><div class="h">installed apps that updated themselves</div></div>
+    <div class="tile"><div class="n" id="checks">–</div><div class="l">Update checks</div><div class="h">app starts and checks every 3 hours</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Version</th><th>Released</th><th>Installer</th><th>Portable</th><th>Updates</th><th>Checks</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6" class="muted">Loading…</td></tr></tbody>
+  </table>
+
+  <p class="note">
+    Counted by GitHub: every time a file in a release is downloaded. "Auto-updates" are the update packages installed
+    apps download; "Update checks" are the small file an installed app reads when it looks for a new version, so it shows
+    how much WonderScout is used, not how many people. The numbers include your own downloads and test installs.
+    <a href="https://github.com/benjagoaten/WonderScout/releases">Releases on GitHub</a>
+  </p>
+</div>
+
+<script>
+  (async () => {
+    const $ = id => document.getElementById(id);
+    const fmt = n => n.toLocaleString('en-GB');
+    try {
+      const r = await fetch('https://api.github.com/repos/benjagoaten/WonderScout/releases?per_page=100');
+      if (!r.ok) throw new Error('GitHub answered ' + r.status);
+      const rels = (await r.json()).filter(x => !x.draft);
+      let tot = { inst: 0, port: 0, upd: 0, chk: 0 };
+      const rows = rels.map((x, i) => {
+        const c = { inst: 0, port: 0, upd: 0, chk: 0 };
+        for (const a of x.assets) {
+          const n = a.download_count;
+          if (/Setup\.exe$/i.test(a.name)) c.inst += n;
+          else if (/Portable\.zip$/i.test(a.name)) c.port += n;
+          else if (/\.nupkg$/i.test(a.name)) c.upd += n;
+          else if (/^releases\..*\.json$/i.test(a.name)) c.chk += n;
+        }
+        for (const k in tot) tot[k] += c[k];
+        return { x, c, latest: i === 0 };
+      });
+      const max = Math.max(1, ...rows.map(r => r.c.inst));
+      $('rows').innerHTML = rows.map(({ x, c, latest }) =>
+        '<tr><td class="v">' + x.tag_name + (latest ? '<span class="tag">LATEST</span>' : '') + '</td>' +
+        '<td class="muted">' + new Date(x.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + '</td>' +
+        '<td><span class="bar" style="width:' + Math.round(60 * c.inst / max) + 'px"></span>' + fmt(c.inst) + '</td>' +
+        '<td>' + fmt(c.port) + '</td><td>' + fmt(c.upd) + '</td><td>' + fmt(c.chk) + '</td></tr>').join('');
+      $('installs').textContent = fmt(tot.inst);
+      $('portable').textContent = fmt(tot.port);
+      $('updates').textContent = fmt(tot.upd);
+      $('checks').textContent = fmt(tot.chk);
+      $('updated').textContent = 'Live from GitHub · ' + new Date().toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+    } catch (e) {
+      $('updated').textContent = 'Could not load the numbers (' + e.message + '). GitHub allows 60 look-ups an hour; try again in a bit.';
+      $('rows').innerHTML = '<tr><td colspan="6" class="muted">No data</td></tr>';
+    }
+  })();
+</script>
+</body>
+</html>
