@@ -571,3 +571,4 @@
 603|Neu in WonderScout
 604|Super!
 605|Alle Änderungen ansehen
+606|Gesichter für Regens: WonderScout funktioniert mit dem Facepack NG_Regens. Starte es und klicke dann hier auf Neu laden.

@@ -583,3 +583,4 @@
 603|WonderScout'ta yenilikler
 604|Harika!
 605|Tüm değişiklikleri gör
+606|Regen yüzleri: WonderScout, NG_Regens yüz paketiyle çalışır. Onu çalıştır, sonra burada Yeniden yükle'ye bas.

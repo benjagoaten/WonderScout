@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using FM27YouthRadar.App.Services;
 using FM27YouthRadar.Core.Localization;
 
@@ -103,6 +104,14 @@ public partial class MainWindow
     {
         var entries = Changelog.All.OrderByDescending(x => x.Version).Take(3).ToList();
         if (entries.Count > 0) ShowWhatsNew(entries);
+    }
+
+    /// <summary>Opens a link from a Hyperlink in the browser.</summary>
+    private void Link_RequestNavigate(object sender, RequestNavigateEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); }
+        catch (Exception ex) { FM27YouthRadar.Core.Logging.Log.Warn($"Could not open {e.Uri}: {ex.Message}"); }
+        e.Handled = true;
     }
 
     private void WhatsNewAll_Click(object sender, RoutedEventArgs e)

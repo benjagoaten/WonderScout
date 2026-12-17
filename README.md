@@ -33,6 +33,8 @@
 - **Themes:** your club's colours by default, or one of the built-in themes.
 - **Welcome guide and tour** for new users, and a **Send feedback** button for bugs and ideas.
 - **HTML report** and **CSV export**. Faces, logos and flags from your graphics packs.
+- **Newgen faces:** works with the [NG_Regens](https://ngregens.org/) face pack. Run it, then press
+  **Reload** under Settings → Graphics.
 - **Automatic updates**, and new memory offsets after FM patches without a new version.
 
 ## Installation

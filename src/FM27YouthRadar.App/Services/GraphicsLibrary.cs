@@ -29,7 +29,7 @@ public sealed class GraphicsLibrary
 {
     public static GraphicsLibrary Current { get; } = new();
 
-    private const int CacheVersion = 2; // bump when the indexing rules change, so old caches are rebuilt
+    private const int CacheVersion = 3; // bump when the indexing rules change, so old caches are rebuilt
     private List<(string Folder, string Prefix)> _folders = new();
     private Dictionary<long, int> _index = new();              // (kind,id) -> folder number
     private Dictionary<long, string> _oddNames = new();        // (kind,id) -> full path without extension
@@ -172,6 +172,8 @@ public sealed class GraphicsLibrary
         int idEnd = line.IndexOf('/', slash + 1);
         if (idEnd < 0) return false;
         idText = line.Substring(slash + 1, idEnd - slash - 1);
+        // newgen face packs (NG_Regens / NewGAN) write regens as "r-<uid>"
+        if (idText.StartsWith("r-", StringComparison.OrdinalIgnoreCase)) idText = idText[2..];
         // only the main picture: portrait for people, logo for clubs and nations
         var what = line.AsSpan(idEnd + 1);
         if (!(what.StartsWith("portrait") || what.StartsWith("logo"))) return false;

@@ -2,6 +2,9 @@
 
 ## 1.0.2 – 2026-12-17
 
+### Düzeltildi
+- **NG_Regens regen yüzleri artık görünüyor.** WonderScout, NG_Regens yüz paketinin (ngregens.org) regen'lere verdiği yüzleri atlıyordu. NG_Regens'i çalıştır, sonra Ayarlar → Grafik altında Yeniden yükle'ye bas.
+
 ### Yeni
 - **"Yenilikler" penceresi:** bir güncellemeden sonra WonderScout yeni sürümün notlarını bir kez gösterir. Ayarlar → Tanıtım altından tekrar açabilirsin.
 - **Notlar kendi dilinde:** notlar uygulamada kullandığın dili takip eder.

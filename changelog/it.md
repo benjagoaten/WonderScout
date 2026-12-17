@@ -2,6 +2,9 @@
 
 ## 1.0.2 – 2026-12-17
 
+### Corretto
+- **I volti dei regen di NG_Regens ora si vedono.** WonderScout saltava i volti che il facepack NG_Regens (ngregens.org) assegna ai regen. Avvia NG_Regens e poi premi Ricarica in Impostazioni → Grafica.
+
 ### Novità
 - **Finestra "Novità":** dopo un aggiornamento, WonderScout mostra una volta le note della nuova versione. Puoi riaprirle in Impostazioni → Introduzione.
 - **Note nella tua lingua:** le note seguono la lingua che usi nell'app.

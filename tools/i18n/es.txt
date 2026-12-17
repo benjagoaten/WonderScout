@@ -583,3 +583,4 @@
 603|Novedades de WonderScout
 604|¡Genial!
 605|Ver todos los cambios
+606|Caras para los regens: WonderScout funciona con el face pack NG_Regens. Ejecútalo y luego pulsa Recargar aquí.

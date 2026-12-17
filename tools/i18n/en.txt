@@ -577,3 +577,4 @@
 603|What's new in WonderScout
 604|Nice!
 605|See all changes
+606|Faces for newgens: WonderScout works with the NG_Regens face pack. Run it, then press Reload here.

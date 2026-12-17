@@ -4,6 +4,9 @@ Det nye i hver version af WonderScout. Den nyeste version står øverst.
 
 ## 1.0.2 – 2026-12-17
 
+### Rettet
+- **Newgen-ansigter fra NG_Regens vises nu.** WonderScout sprang de ansigter over, som face packen NG_Regens (ngregens.org) giver newgens. Kør NG_Regens, og tryk så Genindlæs under Indstillinger → Grafik.
+
 ### Nyt
 - **"Hvad er nyt"-vindue:** efter en opdatering viser WonderScout én gang patch notes for den nye version. Du kan åbne dem igen under Indstillinger → Introduktion.
 - **Patch notes på dit sprog:** noterne følger det sprog, du bruger i appen.

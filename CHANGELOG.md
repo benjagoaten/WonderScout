@@ -4,6 +4,9 @@ What's new in each version of WonderScout. The newest version is at the top.
 
 ## 1.0.2 – 2026-12-17
 
+### Fixed
+- **Newgen faces from NG_Regens now show up.** WonderScout skipped the faces the NG_Regens face pack (ngregens.org) gives to newgens. Run NG_Regens, then press Reload under Settings → Graphics.
+
 ### New
 - **"What's new" window:** after an update, WonderScout shows the patch notes of the new version once. You can open them again under Settings → Introduction.
 - **Patch notes in your language:** the notes follow the language you use in the app.

@@ -1294,6 +1294,16 @@
                                     <TextBox Text="{Binding GraphicsFolder, UpdateSourceTrigger=PropertyChanged}"/>
                                 </DockPanel>
                                 <TextBlock Text="{Binding GraphicsStatus}" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0"/>
+                                <!-- newgen faces: NG_Regens works out of the box (its "r-<uid>" records are read) -->
+                                <Border Margin="0,10,0,0" Padding="10,8" CornerRadius="6" Background="{DynamicResource AccentSoftBrush}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Text="&#xE77B;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="0,1,10,0"/>
+                                        <TextBlock TextWrapping="Wrap" FontSize="12">
+                                            <Run Text="{l:T 'Ansigter til newgens: WonderScout virker med face packen NG_Regens. Kør den, og tryk så Genindlæs her.'}"/>
+                                            <Hyperlink NavigateUri="https://ngregens.org/" RequestNavigate="Link_RequestNavigate" Foreground="{DynamicResource AccentBrush}">ngregens.org</Hyperlink>
+                                        </TextBlock>
+                                    </DockPanel>
+                                </Border>
                             </StackPanel>
                         </Border>
                         <Border Style="{StaticResource Card}" Margin="0,0,0,10">

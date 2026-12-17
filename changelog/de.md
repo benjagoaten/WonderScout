@@ -2,6 +2,9 @@
 
 ## 1.0.2 – 2026-12-17
 
+### Behoben
+- **Regen-Gesichter aus NG_Regens werden jetzt angezeigt.** WonderScout hat die Gesichter übersprungen, die das Facepack NG_Regens (ngregens.org) Regens gibt. Starte NG_Regens und klicke dann unter Einstellungen → Grafik auf Neu laden.
+
 ### Neu
 - **„Was ist neu"-Fenster:** nach einem Update zeigt WonderScout einmal die Patch Notes der neuen Version. Unter Einstellungen → Einführung kannst du sie erneut öffnen.
 - **Patch Notes in deiner Sprache:** die Notizen folgen der Sprache, die du in der App nutzt.

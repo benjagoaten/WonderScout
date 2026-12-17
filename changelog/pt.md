@@ -2,6 +2,9 @@
 
 ## 1.0.2 – 2026-12-17
 
+### Corrigido
+- **Os rostos de regens do NG_Regens agora aparecem.** O WonderScout pulava os rostos que o face pack NG_Regens (ngregens.org) dá aos regens. Rode o NG_Regens e clique em Recarregar em Configurações → Gráficos.
+
 ### Novo
 - **Janela de novidades:** depois de uma atualização, o WonderScout mostra uma vez as notas da nova versão. Você pode abri-las de novo em Configurações → Introdução.
 - **Notas no seu idioma:** as notas seguem o idioma que você usa no app.

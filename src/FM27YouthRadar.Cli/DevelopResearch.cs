@@ -18,7 +18,7 @@ internal static class DevelopResearch
                  ?? result.Players.FirstOrDefault(x => x.DisplayName.Contains(name, StringComparison.OrdinalIgnoreCase));
             if (p == null) { Console.WriteLine($"No player '{name}'"); continue; }
             var plan = DevelopmentAdvisor.For(p);
-            Console.WriteLine($"\n{p.DisplayName} ({p.Age}) {p.PositionText}  best={TalentScorer.BestPosition(p)}");
+            Console.WriteLine($"\n{p.DisplayName} ({p.Age}) uid={p.Uid} {p.PositionText}  best={TalentScorer.BestPosition(p)}");
             Console.WriteLine("  raw position ratings by index: " + string.Join(" ", p.PositionRatings.Select((r, i) => $"[{i}]={r}")));
             foreach (var t in plan?.Training ?? Array.Empty<TrainingTip>())
                 Console.WriteLine($"  {t.Priority}. {t.English}: " + string.Join(", ", t.Attrs.Select(a => $"{a.Attr} {a.Value}{(a.Needs ? "*" : "")}")) + $"   — {t.Reason}");
