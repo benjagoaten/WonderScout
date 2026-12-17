@@ -568,5 +568,8 @@
  "Vælg din klub øverst til højre for at se dens trupper.": "Choose your club at the top right to see its squads.",
  "KONTRAKT": "CONTRACT",
  "Brand-orange og varm gul": "Brand orange and warm yellow",
- "Min. alder": "Min. age"
+ "Min. alder": "Min. age",
+ "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "Trains a key attribute for {0} where he is below his level (average {1:0.0})",
+ "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "Trains {0} key attributes for {1} where he is below his level (average {2:0.0})",
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Pick it in FM under Training → Individual Training Focus. The attributes he lacks are highlighted here and marked ▲ under Attributes."
 }

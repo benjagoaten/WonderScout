@@ -574,3 +574,6 @@
 594|CONTRATO
 595|Laranja da marca e amarelo quente
 596|Idade mín.
+597|Treina um atributo-chave para {0} em que ele está abaixo do nível dele (média {1:0.0})
+598|Treina {0} atributos-chave para {1} em que ele está abaixo do nível dele (média {2:0.0})
+599|Escolha no FM em Treino → Foco de treino individual. Os atributos que faltam estão destacados aqui e marcados com ▲ em Atributos.

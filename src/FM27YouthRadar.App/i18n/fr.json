@@ -570,5 +570,8 @@
  "Vælg din klub øverst til højre for at se dens trupper.": "Choisis ton club en haut à droite pour voir ses effectifs.",
  "KONTRAKT": "CONTRAT",
  "Brand-orange og varm gul": "Orange de la marque et jaune chaud",
- "Min. alder": "Âge min."
+ "Min. alder": "Âge min.",
+ "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "Travaille un attribut clé pour {0} où il est en dessous de son niveau (moyenne {1:0.0})",
+ "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "Travaille {0} attributs clés pour {1} où il est en dessous de son niveau (moyenne {2:0.0})",
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Choisis-le dans FM sous Entraînement → Point de travail individuel. Les attributs qui lui manquent sont mis en avant ici et marqués ▲ sous Attributs."
 }

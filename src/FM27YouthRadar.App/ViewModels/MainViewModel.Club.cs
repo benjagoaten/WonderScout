@@ -31,6 +31,10 @@ public sealed partial class MainViewModel
 {
     public bool IsClubPage { get => Page == 4; set { if (value) Page = 4; } }
 
+    /// <summary>FM's squad order: keepers, defenders right to left, wing-backs, midfield, attack.</summary>
+    private static readonly Pos[] SquadOrder =
+        { Pos.GK, Pos.SW, Pos.DR, Pos.DC, Pos.DL, Pos.WBR, Pos.WBL, Pos.DM, Pos.MR, Pos.MC, Pos.ML, Pos.AMR, Pos.AMC, Pos.AML, Pos.ST };
+
     private ClubChoice? _clubPageClub;
     /// <summary>The club shown on the page (my club until another is picked).</summary>
     public ClubChoice? ClubPageClub
@@ -88,7 +92,7 @@ public sealed partial class MainViewModel
 
         // squad order like FM: goalkeepers first, then defence, midfield, attack; best first within a position
         List<PlayerRow> Sorted(IEnumerable<PlayerRow> rows) =>
-            rows.OrderBy(r => (int)TalentScorer.BestPosition(r.Player)).ThenByDescending(r => r.CA).ToList();
+            rows.OrderBy(r => Array.IndexOf(SquadOrder, TalentScorer.BestPosition(r.Player))).ThenByDescending(r => r.CA).ToList();
 
         var seniors = groups.Where(g => g.Team?.AgeLimit == null).OrderByDescending(g => g.Rows.Average(r => (double)r.CA)).ToList();
         var youth = groups.Where(g => g.Team?.AgeLimit != null).OrderByDescending(g => g.Team!.AgeLimit).ToList();

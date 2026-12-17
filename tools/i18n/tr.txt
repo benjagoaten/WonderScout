@@ -574,3 +574,6 @@
 594|SÖZLEŞME
 595|Marka turuncusu ve sıcak sarı
 596|Min. yaş
+597|{0} için seviyesinin altında kaldığı bir kilit özelliği çalıştırır (ortalama {1:0.0})
+598|{1} için seviyesinin altında kaldığı {0} kilit özelliği çalıştırır (ortalama {2:0.0})
+599|FM'de Antrenman → Bireysel antrenman odağı altından seç. Eksik olduğu özellikler burada vurgulanır ve Özellikler altında ▲ ile işaretlenir.

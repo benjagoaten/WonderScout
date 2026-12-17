@@ -3,8 +3,18 @@ using FM27YouthRadar.Core.Models;
 
 namespace FM27YouthRadar.Core.Analysis;
 
-/// <summary>One thing to train: the attribute, how important it is (1 = most) and why.</summary>
-public sealed record TrainingTip(string Focus, int Value, string Reason, int Priority);
+/// <summary>An attribute inside a training focus, with his value and whether it is a key attribute for his position.</summary>
+public sealed record FocusAttr(Attr Attr, int Value, bool IsKey, bool Needs);
+
+/// <summary>
+/// One FM individual training focus to pick ("Endurance" = Stamina + Work Rate), its attributes, why, and the
+/// order (1 = most useful). Danish/English are FM's own names for the focus.
+/// </summary>
+public sealed record TrainingTip(string Danish, string English, IReadOnlyList<FocusAttr> Attrs, string Reason, int Priority)
+{
+    /// <summary>FM's name in the app's language: Danish, or FM's English name for every other language.</summary>
+    public string Focus => L.IsDanish ? Danish : English;
+}
 
 /// <summary>A player trait (FM's "spillervaner"): Danish text, FM's English name, why, and how well it fits (0..1).</summary>
 public sealed record TraitTip(string Name, string FmName, string Reason, double Fit);
@@ -13,10 +23,14 @@ public sealed record DevelopmentPlan(
     IReadOnlyList<TrainingTip> Training,
     IReadOnlyList<TraitTip> Traits,
     IReadOnlyList<TraitTip> Avoid,
-    string Note);
+    string Note)
+{
+    /// <summary>The key attributes the suggested focuses should lift (marked ▲ in the attribute list).</summary>
+    public IReadOnlySet<Attr> TrainAttrs { get; } = Training.SelectMany(t => t.Attrs).Where(x => x.Needs).Select(x => x.Attr).ToHashSet();
+}
 
 /// <summary>
-/// "What would make him better": the weakest key attributes for his positions (what to train)
+/// "What would make him better": the FM training focuses that lift his weakest key attributes (what to train)
 /// and which player traits suit his attributes (and which would hurt him).
 /// The rules are the FM community's common advice, simplified; the game itself is not asked.
 /// The app cannot read which traits he already has, so the card says to check that in FM.
@@ -40,15 +54,6 @@ public static class DevelopmentAdvisor
     private static bool IsLeft(Pos p) => p is Pos.DL or Pos.WBL or Pos.ML or Pos.AML;
     private static bool IsRight(Pos p) => p is Pos.DR or Pos.WBR or Pos.MR or Pos.AMR;
 
-    // Attributes that individual training barely moves; never suggested as a focus.
-    private static readonly HashSet<Attr> NotTrainable = new()
-    {
-        Attr.NaturalFitness, Attr.Determination, Attr.Leadership, Attr.Flair, Attr.WorkRate,
-        Attr.Consistency, Attr.ImportantMatches, Attr.InjuryProneness, Attr.Versatility, Attr.Dirtiness,
-        Attr.LeftFoot, Attr.RightFoot
-    };
-
-    private static string Danish(Attr a) => AttributeCatalog.All.First(x => x.Attr == a).Danish;
 
     public static DevelopmentPlan? For(Player p)
     {
@@ -66,38 +71,95 @@ public static class DevelopmentAdvisor
 
     // ------------------------------------------------------------------ training
 
+    /// <summary>
+    /// FM27's individual training focuses and the attributes each one trains, as the game shows them when you hover
+    /// a focus (read off FM27 by the user, December 2026). Danish names as in the Danish game where known.
+    /// </summary>
+    private sealed record Focus(string Danish, string English, Attr[] Attrs);
+
+    private static readonly Focus[] Focuses =
+    {
+        new("Hurtighed", "Quickness", new[] { Attr.Pace, Attr.Acceleration }),
+        new("Adræthed og balance", "Agility and Balance", new[] { Attr.Agility, Attr.Balance }),
+        new("Modstandsdygtighed", "Resistance", new[] { Attr.Strength, Attr.JumpingReach }),
+        new("Udholdenhed", "Endurance", new[] { Attr.Stamina, Attr.WorkRate }),
+        new("Chanceomsætning", "Chance Conversion", new[] { Attr.Finishing, Attr.Heading, Attr.LongShots, Attr.Technique, Attr.Anticipation, Attr.Composure, Attr.OffTheBall }),
+        new("Chanceskabelse", "Chance Creation", new[] { Attr.Crossing, Attr.Passing, Attr.Technique, Attr.Decisions, Attr.Flair, Attr.Vision }),
+        new("Boldfastholdelse", "Ball Retention", new[] { Attr.FirstTouch, Attr.Concentration, Attr.Composure, Attr.Decisions, Attr.Teamwork }),
+        new("Boldfremdrift", "Ball Progression", new[] { Attr.Dribbling, Attr.Passing, Attr.Anticipation, Attr.Decisions, Attr.Teamwork, Attr.Vision }),
+        new("Presspil", "Pressing", new[] { Attr.Tackling, Attr.Aggression, Attr.Anticipation, Attr.Decisions, Attr.WorkRate }),
+        new("Inddæmning", "Containment", new[] { Attr.Marking, Attr.Anticipation, Attr.Concentration, Attr.Positioning, Attr.Teamwork }),
+        new("Defensiv positionering", "Defensive Positioning", new[] { Attr.Concentration, Attr.Positioning, Attr.Decisions }),
+        new("Offensive bevægelsesmønstre", "Attacking Movement", new[] { Attr.OffTheBall, Attr.Anticipation, Attr.Decisions }),
+        new("Sidste tredjedel", "Final Third", new[] { Attr.Composure, Attr.Decisions, Attr.Vision }),
+        new("Skud", "Shooting", new[] { Attr.Finishing, Attr.LongShots, Attr.Technique }),
+        new("Aflevering", "Passing", new[] { Attr.Passing, Attr.Technique }),
+        new("Indlæg", "Crossing", new[] { Attr.Crossing, Attr.Technique }),
+        new("Boldkontrol", "Ball Control", new[] { Attr.FirstTouch, Attr.Dribbling, Attr.Technique }),
+        new("Tacklinger", "Tackling", new[] { Attr.Tackling, Attr.Aggression }),
+        new("Opdækning", "Marking", new[] { Attr.Marking, Attr.Concentration }),
+        new("Luftspil", "Aerial", new[] { Attr.Heading, Attr.Bravery }),
+        new("Frispark", "Free Kick Taking", new[] { Attr.FreeKicks, Attr.Technique }),
+        new("Hjørnespark", "Corner Taking", new[] { Attr.Corners, Attr.Technique }),
+        // Danish names below not seen in the Danish game yet
+        new("Straffespark", "Penalty Taking", new[] { Attr.PenaltyTaking, Attr.Technique }),
+        new("Lange indkast", "Long Throws", new[] { Attr.LongThrows }),
+        new("MV skudstop", "GK Shot Stopping", new[] { Attr.Reflexes, Attr.Anticipation, Attr.Positioning, Attr.Agility }),
+        new("MV boldbehandling", "GK Handling", new[] { Attr.AerialReach, Attr.Handling, Attr.Concentration, Attr.Balance }),
+        new("MV feje", "GK Sweeping", new[] { Attr.OneOnOnes, Attr.Communication, Attr.CommandOfArea, Attr.RushingOut }),
+        new("MV udspil", "GK Distribution", new[] { Attr.Kicking, Attr.Throwing, Attr.FirstTouch, Attr.Passing, Attr.Composure, Attr.Vision }),
+    };
+
+    private static bool PhysicalFocus(Focus f) => f.English is "Quickness" or "Agility and Balance" or "Resistance" or "Endurance";
+
+    /// <summary>
+    /// The three focuses that help him most. Each attribute in a focus counts by how far it is below his level
+    /// (key attributes for his position fully, the others a little), and a focus that spreads over many
+    /// attributes counts a bit less, because FM shares the training out over all of them.
+    /// </summary>
     private static List<TrainingTip> Training(Player p, PlayerAttributes a, Pos best)
     {
-        var keys = TalentScorer.KeyAttributesFor(best);
+        var keys = TalentScorer.KeyAttributesFor(best).ToList();
         double avg = keys.Average(k => a[k]);
+        double target = Math.Min(20, avg + 2);
         string pos = Positions.Name(best);
 
-        // how far each trainable key attribute is below his own level; the first keys in the list matter most
-        var gaps = keys.Select((k, i) => (Attr: k, Value: a[k], Gap: (avg - a[k]) * (1.0 - i * 0.04)))
-                       .Where(x => !NotTrainable.Contains(x.Attr))
-                       .OrderByDescending(x => x.Gap)
-                       .Take(3)
-                       .ToList();
+        bool keeper = best == Pos.GK;
+        // goalkeepers get the GK focuses and the physical ones; outfield players never get a GK focus
+        var options = Focuses.Where(f => f.English.StartsWith("GK ") ? keeper : !keeper || PhysicalFocus(f)).ToList();
+
+        // picked one by one: once a focus covers an attribute, that attribute counts much less for the next pick,
+        // so the three tips don't all chase the same weak spot
+        var covered = new HashSet<Attr>();
+        double Need(Attr x) => Math.Max(0, target - a[x]) * (covered.Contains(x) ? 0.35 : 1.0);
+        var scored = new List<(Focus Focus, List<FocusAttr> Attrs, double Score, int KeyNeeds)>();
+        for (int pick = 0; pick < 3; pick++)
+        {
+            var next = options.Except(scored.Select(x => x.Focus))
+                .Select(f =>
+                {
+                    var attrs = f.Attrs.Select(x => new FocusAttr(x, a[x], keys.Contains(x), keys.Contains(x) && a[x] < target)).ToList();
+                    // key attributes count fully; the rest only a little (and only a few points below his level),
+                    // so a centre-back isn't sent to finishing just because his finishing is poor
+                    double gain = f.Attrs.Sum(x => keys.Contains(x) ? Need(x) * (1.0 - keys.IndexOf(x) * 0.03) : Math.Min(Need(x), 3) * 0.1);
+                    return (Focus: f, Attrs: attrs, Score: gain / Math.Pow(f.Attrs.Length, 0.6), KeyNeeds: attrs.Count(x => x.Needs));
+                })
+                .Where(x => x.KeyNeeds > 0 && x.Score > 0.15)
+                .OrderByDescending(x => x.Score)
+                .FirstOrDefault();
+            if (next.Focus == null) break;
+            scored.Add(next);
+            foreach (var x in next.Focus.Attrs) covered.Add(x);
+        }
 
         var tips = new List<TrainingTip>();
         int prio = 1;
-        foreach (var g in gaps)
+        foreach (var s in scored)
         {
-            string reason = g.Value < avg - 0.5
-                ? L.F("Nøgleattribut for {0}, men under hans niveau (snit {1:0.0})", pos, avg)
-                : L.F("Nøgleattribut for {0}; næste skridt mod topniveau", pos);
-            tips.Add(new TrainingTip(Danish(g.Attr), g.Value, reason, prio++));
-        }
-
-        // the weaker foot: FM has its own focus for it, and it pays off most while young
-        int l = a[Attr.LeftFoot], r = a[Attr.RightFoot];
-        int weak = Math.Min(l, r);
-        if (weak < 14 && (p.Age ?? 30) <= 24 && best != Pos.GK)
-        {
-            string text = l < r
-                ? "Venstre fod er kun \"{0}\"; to gode ben gør ham sværere at læse"
-                : "Højre fod er kun \"{0}\"; to gode ben gør ham sværere at læse";
-            tips.Add(new TrainingTip("Svageste fod", weak, L.F(text, PlayerAttributes.FootLabel(weak).ToLower(L.Culture)), prio));
+            string reason = s.KeyNeeds == 1
+                ? L.F("Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})", pos, avg)
+                : L.F("Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})", s.KeyNeeds, pos, avg);
+            tips.Add(new TrainingTip(s.Focus.Danish, s.Focus.English, s.Attrs, reason, prio++));
         }
         return tips;
     }

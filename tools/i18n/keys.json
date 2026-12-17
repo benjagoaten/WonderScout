@@ -595,5 +595,8 @@
 "Vælg din klub øverst til højre for at se dens trupper.",
 "KONTRAKT",
 "Brand-orange og varm gul",
-"Min. alder"
+"Min. alder",
+"Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})",
+"Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})",
+"Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter."
 ]

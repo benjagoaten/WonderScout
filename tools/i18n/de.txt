@@ -562,3 +562,6 @@
 594|VERTRAG
 595|Markenorange und warmes Gelb
 596|Min. Alter
+597|Trainiert ein Schlüsselattribut für {0}, bei dem er unter seinem Niveau liegt (Ø {1:0.0})
+598|Trainiert {0} Schlüsselattribute für {1}, bei denen er unter seinem Niveau liegt (Ø {2:0.0})
+599|Wähle es in FM unter Training → Individueller Trainingsschwerpunkt. Die Attribute, die ihm fehlen, sind hier hervorgehoben und unter Attribute mit ▲ markiert.

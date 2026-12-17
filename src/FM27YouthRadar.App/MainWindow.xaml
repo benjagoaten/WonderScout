@@ -1917,39 +1917,56 @@
 
                     <!-- ============ Udvikling: what to train, traits that suit him, traits to avoid ============ -->
                     <Border x:Name="DevView" Visibility="Collapsed">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="16"/>
-                                <ColumnDefinition Width="1.25*"/>
-                                <ColumnDefinition Width="16"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                        <!-- stacked in full width: the panel is too narrow for columns -->
+                        <StackPanel>
 
                             <!-- Træn i -->
-                            <Border Grid.Column="0" Style="{StaticResource InfoBox}" Padding="16,14">
+                            <Border Style="{StaticResource InfoBox}" Padding="14,12" Margin="0,0,0,10">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                         <TextBlock Text="&#xE945;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource AccentBrush}" Margin="0,0,8,0"/>
                                         <TextBlock Text="{l:T 'Træn ham i'}" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="SemiBold"/>
                                     </StackPanel>
-                                    <TextBlock Text="{l:T 'Individuel træning → Ekstra fokus. Mærket med ▲ under Attributter.'}" Foreground="{StaticResource FaintBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                                    <TextBlock Text="{l:T 'Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.'}" Foreground="{StaticResource FaintBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,10"/>
                                     <ItemsControl ItemsSource="{Binding TrainingTips}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Background="#0DFFFFFF" CornerRadius="10" Padding="10,8" Margin="0,0,0,6">
+                                                <Border Background="#0DFFFFFF" CornerRadius="6" Padding="10,7" Margin="0,0,0,5">
                                                     <DockPanel>
-                                                        <Border DockPanel.Dock="Left" Width="26" Height="26" CornerRadius="8" Margin="0,0,10,0" VerticalAlignment="Top"
-                                                                Background="{DynamicResource AccentGradient}">
+                                                        <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="6" Margin="0,0,10,0" VerticalAlignment="Top"
+                                                                Background="{DynamicResource AccentBrush}">
                                                             <TextBlock Text="{Binding Priority}" Foreground="{DynamicResource OnAccentBrush}" FontWeight="Bold"
                                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                                         </Border>
                                                         <StackPanel>
-                                                            <DockPanel>
-                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Value}" Foreground="{Binding ValueBrush}" FontWeight="Bold" FontSize="15"/>
-                                                                <TextBlock Text="{Binding Focus}" FontWeight="SemiBold" FontSize="13.5"/>
-                                                            </DockPanel>
-                                                            <TextBlock Text="{Binding Reason}" Foreground="{StaticResource MutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                            <!-- FM's focus name, as you pick it in the game -->
+                                                            <TextBlock Text="{Binding Focus}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap"/>
+                                                            <!-- its attributes; the ones he needs (key, below his level) stand out -->
+                                                            <ItemsControl ItemsSource="{Binding Attrs}" Margin="0,5,0,0">
+                                                                <ItemsControl.ItemsPanel>
+                                                                    <ItemsPanelTemplate>
+                                                                        <WrapPanel/>
+                                                                    </ItemsPanelTemplate>
+                                                                </ItemsControl.ItemsPanel>
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <Border x:Name="Chip" CornerRadius="4" Padding="6,1" Margin="0,0,4,4" Background="#0DFFFFFF" BorderThickness="1" BorderBrush="Transparent">
+                                                                            <StackPanel Orientation="Horizontal">
+                                                                                <TextBlock x:Name="Nm" Text="{Binding Name}" FontSize="11.5" Foreground="{StaticResource MutedBrush}"/>
+                                                                                <TextBlock Text="{Binding Value}" FontSize="11.5" FontWeight="Bold" Foreground="{Binding ValueBrush}" Margin="5,0,0,0"/>
+                                                                            </StackPanel>
+                                                                        </Border>
+                                                                        <DataTemplate.Triggers>
+                                                                            <DataTrigger Binding="{Binding Needs}" Value="True">
+                                                                                <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource AccentEdgeBrush}"/>
+                                                                                <Setter TargetName="Chip" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
+                                                                                <Setter TargetName="Nm" Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                                                            </DataTrigger>
+                                                                        </DataTemplate.Triggers>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                            <TextBlock Text="{Binding Reason}" Foreground="{StaticResource FaintBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,1,0,0"/>
                                                         </StackPanel>
                                                     </DockPanel>
                                                 </Border>
@@ -1960,7 +1977,7 @@
                             </Border>
 
                             <!-- Traits der gør ham bedre -->
-                            <Border Grid.Column="2" Style="{StaticResource InfoBox}" Padding="16,14">
+                            <Border Style="{StaticResource InfoBox}" Padding="14,12" Margin="0,0,0,10">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
                                         <TextBlock Text="&#xE735;" Style="{StaticResource Icon}" FontSize="14" Foreground="#C4B5FD" Margin="0,0,8,0"/>
@@ -1970,7 +1987,7 @@
                                     <ItemsControl ItemsSource="{Binding GoodTraits}">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border CornerRadius="10" Padding="12,9" Margin="0,0,0,6" BorderThickness="1" BorderBrush="#33C4B5FD">
+                                                <Border CornerRadius="6" Padding="10,8" Margin="0,0,0,5" BorderThickness="1" BorderBrush="#33C4B5FD">
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                                             <GradientStop Color="#26A78BFA" Offset="0"/>
@@ -1985,7 +2002,7 @@
                                                                     <Border CornerRadius="2.5" HorizontalAlignment="Left" Background="#C4B5FD" Width="{Binding FitBar}"/>
                                                                 </Grid>
                                                             </StackPanel>
-                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
+                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap"/>
                                                         </DockPanel>
                                                         <TextBlock Text="{Binding FmName}" Foreground="{StaticResource FaintBrush}" FontSize="11" FontStyle="Italic"/>
                                                         <TextBlock Text="{Binding Reason}" Foreground="{StaticResource MutedBrush}" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0"/>
@@ -2000,8 +2017,8 @@
                             </Border>
 
                             <!-- Undgå + note -->
-                            <StackPanel Grid.Column="4">
-                                <Border Style="{StaticResource InfoBox}" Padding="16,14">
+                            <StackPanel>
+                                <Border Style="{StaticResource InfoBox}" Padding="14,12">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                                             <TextBlock Text="&#xE7BA;" Style="{StaticResource Icon}" FontSize="14" Foreground="#F87171" Margin="0,0,8,0"/>
@@ -2010,7 +2027,7 @@
                                         <ItemsControl ItemsSource="{Binding AvoidTraits}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border CornerRadius="10" Padding="12,8" Margin="0,0,0,6" Background="#1AF87171" BorderBrush="#33F87171" BorderThickness="1">
+                                                    <Border CornerRadius="6" Padding="10,7" Margin="0,0,0,5" Background="#1AF87171" BorderBrush="#33F87171" BorderThickness="1">
                                                         <StackPanel>
                                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
                                                             <TextBlock Text="{Binding FmName}" Foreground="{StaticResource FaintBrush}" FontSize="11" FontStyle="Italic"/>
@@ -2026,14 +2043,14 @@
                                                    Visibility="{Binding HasAvoidTraits, Converter={StaticResource BoolVis}}"/>
                                     </StackPanel>
                                 </Border>
-                                <Border Margin="0,10,0,0" CornerRadius="12" Padding="14,12" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentEdgeBrush}" BorderThickness="1">
+                                <Border Margin="0,10,0,0" CornerRadius="8" Padding="12,10" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource AccentEdgeBrush}" BorderThickness="1">
                                     <DockPanel>
                                         <TextBlock DockPanel.Dock="Left" Text="&#xE82F;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Top" Margin="0,1,10,0"/>
                                         <TextBlock Text="{Binding DevelopmentNote}" TextWrapping="Wrap" FontSize="12"/>
                                     </DockPanel>
                                 </Border>
                             </StackPanel>
-                        </Grid>
+                        </StackPanel>
                     </Border>
                     </Grid>
                   </StackPanel>

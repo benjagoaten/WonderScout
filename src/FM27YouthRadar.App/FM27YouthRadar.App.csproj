@@ -18,7 +18,7 @@
     <!-- Icon for the .exe (Explorer, taskbar, shortcuts). Rendered from AppIcon.xaml. -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <!-- Version shown in the app and used by the installer/updates. Raise it for every release. -->
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <!-- Our own Main (Program.cs) so Velopack can run before the app starts -->
     <StartupObject>FM27YouthRadar.App.Program</StartupObject>
   </PropertyGroup>

@@ -98,7 +98,7 @@ public sealed class PlayerRow : Mvvm.ObservableObject
     public bool HasGoodTraits => Plan?.Traits.Count > 0;
     public bool HasAvoidTraits => Plan?.Avoid.Count > 0;
     public string DevelopmentNote => Plan?.Note ?? "";
-    private HashSet<string> TrainNames => Plan?.Training.Select(t => t.Focus).ToHashSet() ?? new();
+    private IReadOnlySet<Attr> TrainAttrs => Plan?.TrainAttrs ?? new HashSet<Attr>();
 
     private IReadOnlyList<AttrCell>? _hidden;
     /// <summary>The hidden attributes (consistency, important matches, injury proneness...).</summary>
@@ -122,11 +122,11 @@ public sealed class PlayerRow : Mvvm.ObservableObject
         var da = StringComparer.Create(L.Culture, false);
         var best = TalentScorer.BestPosition(Player);
         var key = TalentScorer.KeyAttributesFor(best).ToHashSet();
-        var train = TrainNames;
+        var train = TrainAttrs;
         bool keeper = best == Pos.GK;
 
         List<object> Cells(IEnumerable<AttrInfo> attrs) => attrs.OrderBy(x => x.Name, da)
-            .Select(x => (object)new AttrCell(x.Name, a[x.Attr], key.Contains(x.Attr), train.Contains(x.Danish))).ToList();
+            .Select(x => (object)new AttrCell(x.Name, a[x.Attr], key.Contains(x.Attr), train.Contains(x.Attr))).ToList();
         IEnumerable<AttrInfo> Group(AttrGroup g) => AttributeCatalog.All.Where(x => x.Group == g);
 
         var first = keeper
@@ -241,13 +241,22 @@ public sealed class AttrCell(string name, int value, bool isKey = false, bool is
 }
 
 /// <summary>One line of "Træn i": priority badge, attribute, its value and why.</summary>
+/// <summary>One FM training focus to pick, with its attributes as small chips (the ones he needs are highlighted).</summary>
 public sealed class TrainingRow(TrainingTip t)
 {
     public string Priority => t.Priority.ToString();
-    public string Focus => L.T(t.Focus);
-    public int Value => t.Value;
-    public Brush ValueBrush => TierBrushes.ForAttribute(t.Value);
+    public string Focus => t.Focus;
+    public IReadOnlyList<FocusAttrChip> Attrs { get; } = t.Attrs.Select(x => new FocusAttrChip(x)).ToList();
     public string Reason => t.Reason;
+}
+
+public sealed class FocusAttrChip(FocusAttr x)
+{
+    public string Name { get; } = AttributeCatalog.All.First(i => i.Attr == x.Attr).Name;
+    public int Value => x.Value;
+    public Brush ValueBrush => TierBrushes.ForAttribute(x.Value);
+    /// <summary>A key attribute for his position that is below his level: what this focus is chosen for.</summary>
+    public bool Needs => x.Needs;
 }
 
 /// <summary>A trait suggestion (or one to avoid) with a fit bar out of 60 px.</summary>

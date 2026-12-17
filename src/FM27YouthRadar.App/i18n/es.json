@@ -574,5 +574,8 @@
  "Vælg din klub øverst til højre for at se dens trupper.": "Elige tu club arriba a la derecha para ver sus plantillas.",
  "KONTRAKT": "CONTRATO",
  "Brand-orange og varm gul": "Naranja de la marca y amarillo cálido",
- "Min. alder": "Edad mín."
+ "Min. alder": "Edad mín.",
+ "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "Entrena un atributo clave para {0} en el que está por debajo de su nivel (media {1:0.0})",
+ "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "Entrena {0} atributos clave para {1} en los que está por debajo de su nivel (media {2:0.0})",
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "Elígelo en FM en Entrenamiento → Enfoque de entrenamiento individual. Los atributos que le faltan están resaltados aquí y marcados con ▲ en Atributos."
 }

@@ -8,6 +8,8 @@
                       or in %USERPROFILE%\.wonderscout\github-token.txt, and GitHubRepo set in
                       src\FM27YouthRadar.App\Services\AppInfo.cs)
 
+  Patch notes: write a "## <Version> – <date>" section in CHANGELOG.md first; it becomes the release text.
+
   Output: .\Releases\  ->  WonderScout-win-Setup.exe  (what people download)
                            plus the .nupkg / releases.*.json files the auto-updater reads.
   With -Publish everything is uploaded as a GitHub Release "v<Version>"; installed apps pick it up by themselves.
@@ -38,9 +40,17 @@ if ($repoUrl) {
     vpk download github --repoUrl $repoUrl -o Releases 2>$null
 }
 
+# Patch notes: the "## <Version>" section of CHANGELOG.md becomes the release notes (GitHub release text)
+$notesFile = Join-Path $root "Releases\notes-$Version.md"
+$changelog = Get-Content -Raw -Encoding UTF8 (Join-Path $root 'CHANGELOG.md')
+$m = [regex]::Match($changelog, "(?ms)^## $([regex]::Escape($Version))\b[^\n]*\n(.*?)(?=^## |\z)")
+if (-not $m.Success) { throw "CHANGELOG.md has no '## $Version' section. Write the patch notes first." }
+New-Item -ItemType Directory -Force (Join-Path $root 'Releases') | Out-Null
+Set-Content -Encoding UTF8 -Path $notesFile -Value $m.Groups[1].Value.Trim()
+
 Write-Host '== Packing installer + update files'
 vpk pack --packId $packId --packVersion $Version --packDir publish --mainExe 'WonderScout.exe' `
-    --packTitle 'WonderScout' --icon 'src\FM27YouthRadar.App\Assets\app.ico' -o Releases
+    --packTitle 'WonderScout' --icon 'src\FM27YouthRadar.App\Assets\app.ico' --releaseNotes $notesFile -o Releases
 if ($LASTEXITCODE -ne 0) { throw 'vpk pack failed' }
 
 if ($Publish) {

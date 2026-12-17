@@ -577,5 +577,8 @@
  "Vælg din klub øverst til højre for at se dens trupper.": "在右上角选择你的俱乐部即可查看各级阵容。",
  "KONTRAKT": "合同",
  "Brand-orange og varm gul": "品牌橙和暖黄色",
- "Min. alder": "最小年龄"
+ "Min. alder": "最小年龄",
+ "Træner en nøgleattribut for {0}, hvor han er under sit niveau (snit {1:0.0})": "训练 {0} 的一项关键属性，他在这方面低于自身水平（平均 {1:0.0}）",
+ "Træner {0} nøgleattributter for {1}, hvor han er under sit niveau (snit {2:0.0})": "训练 {1} 的 {0} 项关键属性，他在这些方面低于自身水平（平均 {2:0.0}）",
+ "Vælg det i FM under Træning → Individuelt træningsfokus. Attributterne, han mangler, er fremhævet her og mærket med ▲ under Attributter.": "在 FM 的 训练 → 个人训练重点 中选择。他欠缺的属性在此处高亮显示，并在“属性”中以 ▲ 标记。"
 }

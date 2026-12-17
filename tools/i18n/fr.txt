@@ -570,3 +570,6 @@
 594|CONTRAT
 595|Orange de la marque et jaune chaud
 596|Âge min.
+597|Travaille un attribut clé pour {0} où il est en dessous de son niveau (moyenne {1:0.0})
+598|Travaille {0} attributs clés pour {1} où il est en dessous de son niveau (moyenne {2:0.0})
+599|Choisis-le dans FM sous Entraînement → Point de travail individuel. Les attributs qui lui manquent sont mis en avant ici et marqués ▲ sous Attributs.

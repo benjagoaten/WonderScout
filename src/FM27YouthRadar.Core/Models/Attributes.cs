@@ -113,8 +113,12 @@ public sealed class PlayerAttributes(byte[] raw)
     });
 }
 
-/// <summary>Positions in FM27's stored order (15 ratings of 1..20 from player.positions).</summary>
-public enum Pos { GK, SW, DL, DC, DR, DM, WBL, WBR, ML, MC, MR, AML, AMC, AMR, ST }
+/// <summary>
+/// Positions in FM27's stored order (15 ratings of 1..20 from player.positions). The wing-backs come last.
+/// Checked 2026-12-17 against FM's own profile: Malte Stahlfest "M (RC), AM (R)", Haaland ST, Rice DM/MC,
+/// Bellingham AM(C)/MC/DM, Saka AM(R)/AM(L), Vinícius AM(L)/M(L), Cubarsí D(C).
+/// </summary>
+public enum Pos { GK, SW, DL, DC, DR, DM, ML, MC, MR, AML, AMC, AMR, ST, WBL, WBR }
 
 public static class Positions
 {
@@ -123,7 +127,7 @@ public static class Positions
     /// <summary>Short Danish codes like the game ("F(C)" = central defender).</summary>
     public static readonly string[] Danish =
     {
-        "MV", "LIB", "F(V)", "F(C)", "F(H)", "DM", "WB(V)", "WB(H)", "M(V)", "M(C)", "M(H)", "OM(V)", "OM(C)", "OM(H)", "A(C)"
+        "MV", "LIB", "F(V)", "F(C)", "F(H)", "DM", "M(V)", "M(C)", "M(H)", "OM(V)", "OM(C)", "OM(H)", "A(C)", "WB(V)", "WB(H)"
     };
 
     /// <summary>The position code in the chosen language ("F(C)" in Danish, "D(C)" in English).</summary>

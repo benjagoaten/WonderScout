@@ -115,6 +115,18 @@
   details p { color: var(--muted); margin: 10px 0 0; }
   .faq { max-width: 780px; margin: 0 auto; }
 
+  /* what's new: filled from the GitHub releases (see the script at the bottom) */
+  .news { max-width: 780px; margin: 0 auto; }
+  .rel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; }
+  .rel h3 { margin: 0; font-size: 19px; display: flex; align-items: baseline; gap: 10px; }
+  .rel h3 span { color: var(--faint); font-size: 13.5px; font-weight: 400; }
+  .rel .latest { background: var(--orange); color: #1a0d05; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+  .rel h4 { margin: 14px 0 4px; font-size: 13px; color: var(--orange2); text-transform: uppercase; letter-spacing: 1px; }
+  .rel ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .rel li { margin: 4px 0; }
+  .rel li b { color: var(--text); }
+  .news .more { text-align: center; margin-top: 18px; }
+
   .final { text-align: center; }
   .final p { color: var(--muted); }
 
@@ -139,6 +151,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#safe">Safety</a>
+      <a href="#news">What's new</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/benjagoaten/WonderScout">GitHub</a>
     </nav>
@@ -225,6 +238,20 @@
     </div>
   </section>
 
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <small>What's new</small>
+        <h2>Patch notes</h2>
+        <p>WonderScout updates itself, so you always get these automatically.</p>
+      </div>
+      <div class="news" id="news-list">
+        <div class="rel"><p style="margin:0;color:var(--muted)">Loading the latest releases…</p></div>
+      </div>
+      <div class="news"><p class="more"><a href="https://github.com/benjagoaten/WonderScout/blob/main/CHANGELOG.md">Full changelog on GitHub →</a></p></div>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="head">
@@ -260,5 +287,41 @@
   </div>
 </footer>
 
+<script>
+  // What's new: the newest GitHub releases and their notes (written in CHANGELOG.md, attached by build/release.ps1)
+  (async () => {
+    const box = document.getElementById('news-list');
+    const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+    // tiny markdown: "### Heading", "- item" (with indented continuation lines), plain lines
+    const md = text => {
+      let html = '', item = null, open = false;
+      const flush = () => { if (item !== null) { html += '<li>' + inline(item) + '</li>'; item = null; } };
+      for (const raw of (text || '').split(/\r?\n/)) {
+        const line = raw.trimEnd();
+        if (/^###\s+/.test(line)) { flush(); if (open) { html += '</ul>'; open = false; } html += '<h4>' + esc(line.replace(/^###\s+/, '')) + '</h4>'; }
+        else if (/^\s*-\s+/.test(line)) { flush(); if (!open) { html += '<ul>'; open = true; } item = line.replace(/^\s*-\s+/, ''); }
+        else if (item !== null && /^\s+\S/.test(line)) { item += ' ' + line.trim(); }
+        else if (line.trim()) { flush(); if (open) { html += '</ul>'; open = false; } html += '<p>' + inline(line) + '</p>'; }
+      }
+      flush(); if (open) html += '</ul>';
+      return html;
+    };
+    try {
+      const r = await fetch('https://api.github.com/repos/benjagoaten/WonderScout/releases?per_page=3');
+      if (!r.ok) throw new Error(r.status);
+      const list = (await r.json()).filter(x => !x.draft);
+      if (!list.length) throw new Error('none');
+      box.innerHTML = list.map((x, i) => {
+        const date = new Date(x.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        return '<div class="rel"><h3>' + esc(x.name || x.tag_name) + ' <span>' + date + '</span>' +
+               (i === 0 ? ' <em class="latest">LATEST</em>' : '') + '</h3>' +
+               (md(x.body) || '<p style="color:var(--muted)">No notes for this release.</p>') + '</div>';
+      }).join('');
+    } catch {
+      box.innerHTML = '<div class="rel"><p style="margin:0;color:var(--muted)">See the <a href="https://github.com/benjagoaten/WonderScout/releases">releases on GitHub</a>.</p></div>';
+    }
+  })();
+</script>
 </body>
 </html>
