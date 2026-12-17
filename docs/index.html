@@ -38,9 +38,6 @@
   nav.main a { color: var(--muted); }
   nav.main a:hover { color: var(--text); text-decoration: none; }
   .right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .lang { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-  .lang button { background: transparent; border: 0; color: var(--muted); font: 600 12.5px var(--ui); padding: 6px 10px; cursor: pointer; }
-  .lang button.on { background: var(--card2); color: var(--text); }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 22px; border-radius: 9px; border: 0; cursor: pointer;
          background: var(--orange); color: #1a0d05; font: 700 15px var(--ui); white-space: nowrap; transition: transform .15s, box-shadow .15s; }
   .btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 10px 28px rgba(255, 104, 31, .35); }
@@ -134,21 +131,11 @@
   footer .row { display: flex; flex-wrap: wrap; gap: 12px 26px; justify-content: space-between; }
   footer a { color: var(--muted); }
 
-  /* ---------- overlays: language gate and picture viewer ---------- */
+  /* ---------- overlay: picture viewer ---------- */
   .overlay { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px;
              background: rgba(10, 8, 7, .82); backdrop-filter: blur(10px); opacity: 0; transition: opacity .25s; }
   .overlay.show { display: flex; }
   .overlay.in { opacity: 1; }
-  .gate { text-align: center; width: 100%; max-width: 620px; transform: translateY(10px) scale(.98); transition: transform .3s; }
-  .overlay.in .gate { transform: none; }
-  .gate .logo { width: 118px; height: 118px; margin: 0 auto 22px; border-radius: 26px; box-shadow: 0 0 0 1px rgba(255, 104, 31, .5), 0 0 60px rgba(255, 104, 31, .45); }
-  .gate h2 { margin: 0; font-size: 32px; }
-  .gate .alt { color: var(--muted); font: 400 30px var(--display); margin: 2px 0 28px; }
-  .gate .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .gate button { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 16px 20px; cursor: pointer; color: var(--text); font: 800 19px var(--display); transition: border-color .15s, transform .15s; }
-  .gate button:hover { border-color: var(--orange); transform: translateY(-2px); }
-  .gate button small { display: block; color: var(--muted); font: 400 13px var(--ui); margin-top: 4px; }
-  .flag { width: 64px; height: 44px; margin: 0 auto 12px; border-radius: 5px; overflow: hidden; }
   .lightbox img { max-width: min(1500px, 96vw); max-height: 86vh; border-radius: 10px; box-shadow: 0 30px 90px rgba(0, 0, 0, .6); border: 1px solid var(--line); }
   .lightbox .close { position: absolute; top: 18px; right: 22px; background: var(--card); border: 1px solid var(--line); color: var(--text); width: 40px; height: 40px; border-radius: 10px; cursor: pointer; font-size: 18px; }
   .lightbox .cap { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 14px; }
@@ -160,7 +147,7 @@
     .steps { grid-template-columns: 1fr; }
     .shotpanel { min-height: 300px; }
   }
-  @media (max-width: 560px) { .gate .choices, .actions, .strip { grid-template-columns: 1fr; } .right .btn { display: none; } }
+  @media (max-width: 560px) { .actions, .strip { grid-template-columns: 1fr; } .right .btn { display: none; } }
 </style>
 </head>
 <body>
@@ -176,7 +163,6 @@
       <a href="#faq" data-i="nav_faq">FAQ</a>
     </nav>
     <div class="right">
-      <div class="lang"><button data-lang="da">DA</button><button data-lang="en">EN</button></div>
       <a class="btn ghost small" href="https://github.com/benjagoaten/WonderScout">GitHub</a>
       <a class="btn small" href="https://github.com/benjagoaten/WonderScout/releases/latest/download/WonderScout-win-Setup.exe" data-i="download">Download</a>
     </div>
@@ -289,19 +275,6 @@
   </div>
 </footer>
 
-<!-- language gate: shown on the first visit; the choice is remembered -->
-<div class="overlay" id="gate">
-  <div class="gate">
-    <img class="logo" src="images/icon.png" alt="WonderScout">
-    <h2>Vælg sprog</h2>
-    <div class="alt">Choose language</div>
-    <div class="choices">
-      <button data-pick="da"><div class="flag"><svg viewBox="0 0 37 28" width="64" height="44" preserveAspectRatio="none"><rect width="37" height="28" fill="#C8102E"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></svg></div>Dansk<small>Gå til siden</small></button>
-      <button data-pick="en"><div class="flag"><svg viewBox="0 0 60 30" width="64" height="44" preserveAspectRatio="none"><clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></div>English<small>Go to the site</small></button>
-    </div>
-  </div>
-</div>
-
 <!-- picture viewer -->
 <div class="overlay lightbox" id="lightbox">
   <button class="close" aria-label="Close">✕</button>
@@ -358,68 +331,16 @@ const T = {
       ['I found a bug or have an idea', "Use the Send feedback button in the app, or open an issue on <a href=\"https://github.com/benjagoaten/WonderScout/issues\">GitHub</a>. It's an early version and ideas are very welcome."],
     ],
   },
-  da: {
-    nav_screens: 'Billeder', nav_features: 'Funktioner', nav_start: 'Kom i gang', nav_news: 'Hvad er nyt', nav_faq: 'FAQ', download: 'Download',
-    intro_h: 'Scout-hjælper til Football Manager 27',
-    intro_p: 'Læser dit save, mens du spiller. Finder wonderkids, skjulte perler og de nyeste regens før alle andre.',
-    panel_sub: 'Alle spillere i dit save, rangeret efter en talent-score fra 0 til 100.',
-    pill_free: 'Gratis',
-    info_p: "En gratis app, der kører ved siden af FM27 og kun læser spillets hukommelse. Talent-score, træningsråd med FM's egne træningsfokus, ungdomsindtag, klubtrupper og shortlists, du kan sende direkte til FM.",
-    price: 'Gratis', price_note: 'open source · ingen reklamer · opdaterer sig selv', dl_big: '⬇ Download', see_more: 'Se billeder',
-    s1: 'Kun læsning', s1t: 'Ændrer aldrig dit spil eller save', s2: 'Gratis og open source', s2t: 'Al koden ligger på GitHub',
-    s3: '10 sprog', s3t: 'Og alle valutaer fra spillet', s4: 'Opdaterer sig selv', s4t: 'Rettelser efter FM-patches kommer af sig selv',
-    screens_h: 'Se den i brug', screens_p: 'Rigtige skærmbilleder fra et save. Klik på et billede for at se det i fuld størrelse.',
-    feat_h: 'Alt, en scout har brug for', feat_p: 'Den scanner dit save på få sekunder og holder øje, mens du spiller.',
-    f1: 'Talent-score', f1t: 'En score fra 0 til 100: potentiale, hvor langt foran sin alder han er, mentalitet, nøgleattributter og fysik. Du kan selv justere vægtene.',
-    f2: 'Wonderkids og skjulte perler', f2t: 'Ét klik viser de bedste under 19 år, eller talenterne i små klubber. Du får besked, når der dukker nye op.',
-    f3: 'Træningsråd', f3t: 'Præcis hvilket individuelt træningsfokus du skal vælge i FM, hvilke attributter det træner, og traits der gør ham farligere.',
-    f4: 'Søg som i FM', f4t: 'Filtrér på nation, alder, PA, værdi og position, eller sæt et minimum for enhver attribut, med presets til 10 roller.',
-    f5: 'Ungdomsindtag', f5t: 'Vælg en årgang og se, hvilke lande der har de største talenter. Find regens, før de bliver dyre.',
-    f6: 'Klubtrupper', f6t: 'Kig ind i enhver klub, hold for hold: A-trup, B-hold, U21 og U19.',
-    f7: 'Shortlists til FM', f7t: 'Lav dine egne lister og send dem direkte ind i spillet som en rigtig FM-shortlist.',
-    f8: 'Newgen-ansigter', f8t: 'Ansigter, logoer og flag fra dine grafikpakker. Virker med face packen NG_Regens.',
-    start_h: 'Klar på et minut', start_p: 'Ingen opsætning og ingen konto. En kort velkomstguide viser dig rundt første gang.',
-    st1: 'Hent og installér', st1t: 'Kør WonderScout-win-Setup.exe. Alt er med; du behøver hverken .NET eller administratorrettigheder.',
-    st2: 'Start FM27', st2t: 'Indlæs dit save. WonderScout opdager selv spillet og scanner, så snart dit save er indlæst.',
-    st3: 'Begynd at scoute', st3t: 'Gennemse de største talenter, åbn en spiller for hele profilen, og sæt dem, du kan lide, på en shortlist.',
-    news_h: 'Hvad er nyt', news_p: 'WonderScout opdaterer sig selv, så du får altid det nye automatisk.', news_all: 'Alle ændringer →',
-    faq_h: 'Spørgsmål og svar', faq_p: 'Noget andet? Brug knappen Send feedback i appen.',
-    cta_h: 'Din næste wonderkid er allerede i dit save.', cta_p: 'Find ham.', cta_btn: '⬇ Hent WonderScout',
-    disclaimer: 'Et uofficielt fanprojekt. Ikke tilknyttet Sports Interactive eller SEGA. Football Manager er et varemærke tilhørende Sports Interactive/SEGA.',
-    latest: 'NYESTE', version: 'Version',
-    shots: [
-      ['players', 'Spillere', 'Alle spillere i dit save, rangeret efter talent-score, med filtre og attributsøgning som i FM.'],
-      ['profile', 'Spillerprofil', 'Alle attributter (også de skjulte), præcis CA og PA, kontrakt, værdi og hvordan scoren er bygget op.'],
-      ['development', 'Træningsråd', 'Det individuelle træningsfokus, du skal vælge i FM, attributterne det træner, og traits der passer til ham.'],
-      ['intake', 'Ungdomsindtag', 'Vælg en årgang og se, hvilke lande der har de største talenter.'],
-      ['club', 'Klub', 'Enhver klubs trupper, hold for hold: A-trup, B-hold, U19.'],
-    ],
-    faq: [
-      ['Er det gratis?', 'Ja, helt. WonderScout er gratis og open source under MIT-licensen. Ingen reklamer og intet, man skal betale for.'],
-      ['Windows siger "Windows beskyttede din pc". Er det et problem?', 'Nej. Installeren er ikke kodesigneret (det koster penge), så SmartScreen advarer. Klik Flere oplysninger → Kør alligevel. Koden ligger på GitHub, hvis du vil tjekke den.'],
-      ['Kan den ødelægge mit save?', 'Nej. Den læser kun spillets hukommelse med læserettigheder og skriver aldrig noget i spillet eller dine save-filer.'],
-      ['Viser den skjulte tal?', 'Ja, fx CA, PA og de skjulte attributter, lidt ligesom Genie Scout. Kan du bedst lide at scoute uden, er den måske ikke noget for dig.'],
-      ['Hvad sker der, når FM bliver opdateret?', 'WonderScout tjekker selv alle felter mod den nye version. Passer alt, virker den med det samme; ellers viser den ingenting, indtil en rettelse er hentet automatisk.'],
-      ['Kan jeg se ansigter på newgens?', 'Ja. Den viser ansigterne fra din FM-grafikmappe og virker med face packen <a href="https://ngregens.org/">NG_Regens</a>. Kør NG_Regens, og tryk så Genindlæs under Indstillinger → Grafik.'],
-      ['Er den lavet med AI?', 'Ja, koden er skrevet med hjælp fra AI (Claude). Idéerne, designet og testen i rigtige saves er mine, og al koden ligger på GitHub.'],
-      ['Jeg har fundet en fejl eller har en idé', 'Brug knappen Send feedback i appen, eller opret et issue på <a href="https://github.com/benjagoaten/WonderScout/issues">GitHub</a>. Det er en tidlig version, og idéer er meget velkomne.'],
-    ],
-  },
 };
 
-let lang = null;
-try { lang = localStorage.getItem('ws-lang'); } catch {}
+const lang = 'en';
 let shot = 'players';
 const $ = id => document.getElementById(id);
 const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-function setLang(l) {
-  lang = l;
-  try { localStorage.setItem('ws-lang', l); } catch {}
-  document.documentElement.lang = l;
-  const t = T[l];
+function render() {
+  const t = T[lang];
   document.querySelectorAll('[data-i]').forEach(e => { if (t[e.dataset.i] != null) e.textContent = t[e.dataset.i]; });
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
   $('tabs').innerHTML = t.shots.map(s => '<button data-shot="' + s[0] + '">' + s[1] + '</button>').join('');
   $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => showShot(b.dataset.shot));
   showShot(shot);
@@ -453,14 +374,12 @@ $('viewer').onclick = () => zoom(shot);
 document.querySelector('.shotpanel').onclick = () => zoom('players');
 $('lightbox').onclick = () => hide($('lightbox'));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide($('lightbox')); });
-document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { setLang(b.dataset.pick); hide($('gate')); });
-document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 
-// What's new: the patch notes in the site's language, straight from the repo (CHANGELOG.md / changelog/da.md)
+// What's new: the patch notes straight from the repo (CHANGELOG.md)
 const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
 async function loadNews() {
   const box = $('news-list'), t = T[lang], want = lang;
-  const file = lang === 'da' ? 'changelog/da.md' : 'CHANGELOG.md';
+  const file = 'CHANGELOG.md';
   try {
     const r = await fetch('https://raw.githubusercontent.com/benjagoaten/WonderScout/main/' + file);
     if (!r.ok) throw new Error(r.status);
@@ -487,7 +406,7 @@ async function loadNews() {
   }
 }
 
-if (lang === 'da' || lang === 'en') setLang(lang); else { setLang('en'); show($('gate')); }
+render();
 </script>
 </body>
 </html>
