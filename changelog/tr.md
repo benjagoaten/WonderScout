@@ -1,5 +1,11 @@
 # Değişiklik günlüğü
 
+## 1.0.3 – 2026-12-24
+
+### Düzeltildi
+- **Tıklama doğru oyuncuyu açıyor.** Profil açılırken liste biraz kayıyordu, bu yüzden tıkladığın oyuncunun yanındaki açılabiliyordu. Çift tıklama da düzeltildi.
+- **Ülke adları uygulamanın dilinde.** Önceden hep FM'in dilinde görünüyordu. Her iki adla ve kodla (ör. DEN) arayabilirsin.
+
 ## 1.0.2 – 2026-12-17
 
 ### Düzeltildi

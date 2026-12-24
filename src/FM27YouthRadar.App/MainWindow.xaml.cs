@@ -67,6 +67,7 @@ public partial class MainWindow : Window
         TintGlow(null);
         _vm.ApplyTheme(keepUntilKnown: true);
         SetupSelection();
+        SetupPlayerClicks();
 
         // Windows notifications for new wonderkids / hidden gems while the app is in the background.
         _tray.IconClicked += BringToFront;
@@ -232,14 +233,55 @@ public partial class MainWindow : Window
     {
         if (sender is not System.Windows.Controls.Primitives.Selector list) return;
         if (e.AddedItems.Count != 1 || e.AddedItems[0] is not PlayerRow row) return;
-        // A real pick = the mouse button is down on the list, or the list has keyboard focus (arrow keys).
         // Only a left click or the arrow keys open a profile (never a right-click or a list refresh).
+        if (_leftDown)
+        {
+            // Mouse: remember the row that was pressed and open it when the button is released (OpenPressedPlayer).
+            // Opening it now would make the list narrower and move it down under the mouse, and with the button
+            // still held the list then picks the neighbour as well. Later picks in the same press don't count.
+            if (_repeatClick) { list.SelectedItem = null; return; }
+            _pressedRow ??= row;
+            _pressedList ??= list;
+            return;
+        }
         bool arrowKey = Keyboard.IsKeyDown(Key.Up) || Keyboard.IsKeyDown(Key.Down) || Keyboard.IsKeyDown(Key.PageUp)
                         || Keyboard.IsKeyDown(Key.PageDown) || Keyboard.IsKeyDown(Key.Home) || Keyboard.IsKeyDown(Key.End);
-        bool byUser = Mouse.RightButton != MouseButtonState.Pressed &&
-                      ((list.IsMouseOver && Mouse.LeftButton == MouseButtonState.Pressed) || (list.IsKeyboardFocusWithin && arrowKey));
-        if (!byUser) { list.SelectedItem = null; return; }
+        if (!list.IsKeyboardFocusWithin || !arrowKey) { list.SelectedItem = null; return; }
+        OpenFromList(row, list);
+    }
 
+    private bool _leftDown;                                            // the left button is held in this window
+    private bool _repeatClick;                                         // second click of a double-click
+    private PlayerRow? _pressedRow;                                    // the player that was pressed, until release
+    private System.Windows.Controls.Primitives.Selector? _pressedList;
+
+    /// <summary>Follows the left button for the player lists; the window sees it before any list does.</summary>
+    private void SetupPlayerClicks()
+    {
+        PreviewMouseLeftButtonDown += (_, e) =>
+        {
+            _leftDown = true;
+            // The first click may just have moved the list, so the second one would hit another player: ignore it.
+            _repeatClick = e.ClickCount > 1;
+            _pressedRow = null;
+            _pressedList = null;
+        };
+        PreviewMouseLeftButtonUp += (_, _) => OpenPressedPlayer();
+        Deactivated += (_, _) => { _leftDown = false; _pressedRow = null; _pressedList = null; };
+    }
+
+    private void OpenPressedPlayer()
+    {
+        _leftDown = false;
+        if (_pressedRow is not { } row || _pressedList is not { } list) return;
+        _pressedRow = null;
+        _pressedList = null;
+        // after the list is completely done with this click
+        Dispatcher.BeginInvoke(() => OpenFromList(row, list), System.Windows.Threading.DispatcherPriority.Input);
+    }
+
+    private void OpenFromList(PlayerRow row, System.Windows.Controls.Primitives.Selector list)
+    {
         _vm.SelectedPlayer = row;
         // Clear after this event has finished, so the click doesn't leave a stale highlight behind.
         Dispatcher.BeginInvoke(() => list.SelectedItem = null, System.Windows.Threading.DispatcherPriority.Background);

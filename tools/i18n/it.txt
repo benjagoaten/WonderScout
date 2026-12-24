@@ -584,3 +584,8 @@
 604|Ottimo!
 605|Vedi tutte le modifiche
 606|Volti per i regen: WonderScout funziona con il facepack NG_Regens. Avvialo e poi premi Ricarica qui.
+607|Allenatore del {0}
+608|Osservatore in Football Manager 27
+609|Stagione {0}/{1} · {2}
+610|In attesa di FM27
+611|Mostra sul mio profilo Discord che uso WonderScout (club, stagione e data)

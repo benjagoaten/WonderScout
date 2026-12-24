@@ -1,5 +1,11 @@
 # Registro delle modifiche
 
+## 1.0.3 – 2026-12-24
+
+### Corretto
+- **Un clic apre il giocatore giusto.** La lista si spostava un po' all'apertura del profilo, quindi poteva aprirsi il giocatore accanto. Corretto anche il doppio clic.
+- **I nomi delle nazioni seguono la lingua dell'app.** Prima erano sempre nella lingua di FM. Puoi cercare con entrambi i nomi e con il codice (es. DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Corretto

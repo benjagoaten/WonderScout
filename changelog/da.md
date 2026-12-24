@@ -2,6 +2,12 @@
 
 Det nye i hver version af WonderScout. Den nyeste version står øverst.
 
+## 1.0.3 – 2026-12-24
+
+### Rettet
+- **Et klik åbner den rigtige spiller.** Listen flyttede sig en smule, når profilen åbnede, så naboen til den, du trykkede på, kunne åbne i stedet. Dobbeltklik er også rettet.
+- **Landenavne følger appens sprog.** De stod altid på det sprog, FM kører på. Du kan søge på begge navne og på koden (fx DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Rettet

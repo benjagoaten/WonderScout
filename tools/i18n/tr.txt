@@ -584,3 +584,8 @@
 604|Harika!
 605|Tüm değişiklikleri gör
 606|Regen yüzleri: WonderScout, NG_Regens yüz paketiyle çalışır. Onu çalıştır, sonra burada Yeniden yükle'ye bas.
+607|{0} teknik direktörü
+608|Football Manager 27'de yetenek avında
+609|{0}/{1} sezonu · {2}
+610|FM27 bekleniyor
+611|Discord profilimde WonderScout kullandığımı göster (kulüp, sezon ve tarih)

@@ -112,7 +112,7 @@ public sealed partial class MainViewModel
         OnPropertyChanged(nameof(SelectedClubTeam));
 
         var first = players.FirstOrDefault();
-        string nation = first?.Player.Club?.Nation?.Name ?? "";
+        string nation = first?.Player.Club?.Nation?.DisplayName ?? "";
         string strength = first?.ClubStrengthText ?? "";
         ClubPageInfo = string.Join(" · ", new[] { nation, strength, L.F("{0} spillere", players.Count) }.Where(x => x.Length > 0));
     }

@@ -11,6 +11,12 @@ public static class AppInfo
     /// </summary>
     public const string GitHubRepo = "benjagoaten/WonderScout";
 
+    /// <summary>
+    /// The Discord application (discord.com/developers) whose name and "logo" image the Discord status shows.
+    /// Public id, not a secret. Empty = the Discord status is switched off.
+    /// </summary>
+    public const string DiscordClientId = "";
+
     public static bool HasRepo => GitHubRepo.Contains('/');
     public static string RepoUrl => $"https://github.com/{GitHubRepo}";
 

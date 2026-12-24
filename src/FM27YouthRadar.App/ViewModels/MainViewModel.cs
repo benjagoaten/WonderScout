@@ -31,6 +31,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         _currencyNation = _settings.CurrencyNation;
         HookLanguage();
         HookClubPage();
+        HookDiscord();
         BuildCurrencyChoices();   // the common currencies until the first scan
         _intakeMaxAge = _settings.IntakeMaxAge;
         _graphicsFolder = _settings.GraphicsFolder;
@@ -642,7 +643,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         {
             var n = Nation.Trim();
             q = q.Where(r => string.Equals(r.NationCode, n, StringComparison.OrdinalIgnoreCase) ||
-                             TextSearch.StartsWith(r.NationName, n));
+                             TextSearch.StartsWith(r.NationName, n) || TextSearch.StartsWith(r.Player.Nation?.Name, n));
         }
         if (int.TryParse(MinAge, out int minAge)) q = q.Where(r => r.Age >= minAge);
         if (int.TryParse(MaxAge, out int maxAge)) q = q.Where(r => r.Age <= maxAge);
@@ -732,7 +733,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var s = NationSearch.Trim();
         NationRows = s.Length == 0 ? _allNationRows
-            : _allNationRows.Where(n => TextSearch.Contains(n.NationName, s) ||
+            : _allNationRows.Where(n => TextSearch.Contains(n.NationName, s) || TextSearch.Contains(n.Nation.Name, s) ||
                                         string.Equals(n.Nation.Code, s, StringComparison.OrdinalIgnoreCase)).ToList();
         if (_selectedNation != null && !NationRows.Contains(_selectedNation) && NationRows.Count > 0)
             SelectedNation = NationRows[0];
@@ -834,5 +835,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
     }
 
-    public void Dispose() => _session.Dispose();
+    public void Dispose()
+    {
+        _discord?.Dispose();
+        _session.Dispose();
+    }
 }

@@ -1232,6 +1232,8 @@
                                 <CheckBox Content="{l:T 'Giv besked om nye wonderkids (højst 19 år, score 75+)'}" IsChecked="{Binding NotifyWonderkids}"/>
                                 <CheckBox Content="{l:T 'Giv besked om nye skjulte perler (højst 21 år, score 67+, klubstyrke under 115)'}" IsChecked="{Binding NotifyHiddenGems}"/>
                                 <CheckBox Content="{l:T 'Vis også Windows-notifikation, når programmet ikke er i forgrunden'}" IsChecked="{Binding WindowsNotifications}"/>
+                                <CheckBox Content="{l:T 'Vis på min Discord-profil, at jeg bruger WonderScout (klub, sæson og dato)'}" IsChecked="{Binding DiscordStatus}" Margin="0,4,0,0"
+                                          Visibility="{Binding CanUseDiscord, Converter={StaticResource BoolVis}}"/>
                                 <TextBlock TextWrapping="Wrap" Foreground="{StaticResource FaintBrush}" Margin="0,10,0,0"
                                            Text="{l:T 'Nye fund findes ved at sammenligne med den forrige scanning, mens programmet er åbent. Der gemmes intet på disken.'}"/>
                             </StackPanel>

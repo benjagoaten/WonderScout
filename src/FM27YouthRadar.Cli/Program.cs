@@ -63,6 +63,7 @@ internal static class Program
                 "calibrate-date" => PlayerCommands.CalibrateDate(game, config, opts),
                 "explore" => PlayerCommands.ResolveForResearch(game, config) is { } ep ? Explore.Run(game, ep, opts.Argument, opts.GetInt("depth") ?? 2) : 3,
                 "develop" => PlayerCommands.ResolveForResearch(game, config) is { } dp ? DevelopResearch.Run(game, dp, opts.Argument) : 3,
+                "nations" => PlayerCommands.ResolveForResearch(game, config) is { } np ? NationResearch.Run(game, np) : 3,
                 "teams" => PlayerCommands.ResolveForResearch(game, config) is { } tp ? TeamResearch.Run(game, tp, opts.Argument, opts.GetInt("bytes") ?? 0x200) : 3,
                 "check" => PlayerCommands.Check(game, config),
                 "rtti" => PlayerCommands.RttiInfo(game, config, opts.Argument),

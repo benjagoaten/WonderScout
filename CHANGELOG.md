@@ -2,6 +2,12 @@
 
 What's new in each version of WonderScout. The newest version is at the top.
 
+## 1.0.3 – 2026-12-24
+
+### Fixed
+- **Clicking a player opens the right one.** The list moved a little as the profile opened, so the player next to the one you clicked could open instead. Double-clicks are safe too.
+- **Nation names follow the app's language.** They were always shown in the language FM runs in. Searching works with both names and with the code (e.g. DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Fixed

@@ -587,5 +587,10 @@
  "Nyt i WonderScout": "WonderScout 新功能",
  "Fedt!": "好的！",
  "Se alle ændringer": "查看所有更改",
- "Ansigter til newgens: WonderScout virker med face packen NG_Regens. Kør den, og tryk så Genindlæs her.": "新生成球员头像：WonderScout 支持 NG_Regens 头像包。运行它后，在这里点击“重新加载”。"
+ "Ansigter til newgens: WonderScout virker med face packen NG_Regens. Kør den, og tryk så Genindlæs her.": "新生成球员头像：WonderScout 支持 NG_Regens 头像包。运行它后，在这里点击“重新加载”。",
+ "Manager for {0}": "{0} 主教练",
+ "Scouter i Football Manager 27": "正在 Football Manager 27 中球探",
+ "Sæson {0}/{1} · {2}": "{0}/{1} 赛季 · {2}",
+ "Venter på FM27": "正在等待 FM27",
+ "Vis på min Discord-profil, at jeg bruger WonderScout (klub, sæson og dato)": "在我的 Discord 个人资料上显示我正在使用 WonderScout（俱乐部、赛季和日期）"
 }

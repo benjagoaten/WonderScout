@@ -12,7 +12,11 @@ public sealed record Currency(string Name, string? Symbol, float RateFromBase)
 
 /// <summary>A nation (db::NATION). More fields (Youth Rating etc.) arrive in Milestone 3.</summary>
 /// Uid is FM's nation ID, the one graphics packs use ("graphics/pictures/nation/764/logo" = Danmark's flag).
-public sealed record Nation(nint Address, int Uid, string Name, string? ShortName, string? Code, Currency? Currency);
+public sealed record Nation(nint Address, int Uid, string Name, string? ShortName, string? Code, Currency? Currency)
+{
+    /// <summary>The name in the app's language (Name is in the language the game runs in).</summary>
+    public string DisplayName => Localization.NationNames.Get(Uid, Name);
+}
 
 /// <summary>
 /// A club (db::CLUB). Uid is the ID logo packs use ("graphics/pictures/club/496/logo" = Brøndby).

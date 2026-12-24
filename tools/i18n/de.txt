@@ -572,3 +572,8 @@
 604|Super!
 605|Alle Änderungen ansehen
 606|Gesichter für Regens: WonderScout funktioniert mit dem Facepack NG_Regens. Starte es und klicke dann hier auf Neu laden.
+607|Trainer von {0}
+608|Scoutet in Football Manager 27
+609|Saison {0}/{1} · {2}
+610|Wartet auf FM27
+611|Auf meinem Discord-Profil zeigen, dass ich WonderScout nutze (Verein, Saison und Datum)

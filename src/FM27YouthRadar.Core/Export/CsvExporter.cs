@@ -17,8 +17,8 @@ public static class CsvExporter
         foreach (var p in players)
             sb.AppendLine(string.Join(';',
                 p.Uid, E(p.DisplayName), E(p.FirstName), E(p.SecondName), E(p.FullName), p.Age?.ToString() ?? "",
-                p.DateOfBirth?.ToString("yyyy-MM-dd") ?? "", E(p.Nation?.Name), E(p.Nation?.Code), E(p.Club?.Name),
-                E(p.Club?.Nation?.Name), p.CurrentAbility, p.PotentialAbility,
+                p.DateOfBirth?.ToString("yyyy-MM-dd") ?? "", E(p.Nation?.DisplayName), E(p.Nation?.Code), E(p.Club?.Name),
+                E(p.Club?.Nation?.DisplayName), p.CurrentAbility, p.PotentialAbility,
                 p.HasValue ? Math.Round(currency?.FromBase(p.ValueBase) ?? p.ValueBase).ToString(CultureInfo.InvariantCulture) : "",
                 E(currency?.Symbol), p.IsNotForSale ? "1" : "0", p.ValueBase, p.IsGenerated ? "1" : "0",
                 E(p.PositionText), p.HeightCm?.ToString() ?? "", p.Contract?.WeeklyWageBase.ToString() ?? "",

@@ -578,3 +578,8 @@
 604|Nice!
 605|See all changes
 606|Faces for newgens: WonderScout works with the NG_Regens face pack. Run it, then press Reload here.
+607|Manager of {0}
+608|Scouting in Football Manager 27
+609|Season {0}/{1} · {2}
+610|Waiting for FM27
+611|Show on my Discord profile that I use WonderScout (club, season and date)

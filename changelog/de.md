@@ -1,5 +1,11 @@
 # Änderungsprotokoll
 
+## 1.0.3 – 2026-12-24
+
+### Behoben
+- **Ein Klick öffnet den richtigen Spieler.** Die Liste verschob sich beim Öffnen des Profils ein wenig, sodass sich stattdessen der Spieler daneben öffnen konnte. Auch Doppelklicks sind behoben.
+- **Ländernamen folgen der Sprache der App.** Bisher standen sie immer in der Sprache von FM. Du kannst nach beiden Namen und nach dem Kürzel suchen (z. B. DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Behoben

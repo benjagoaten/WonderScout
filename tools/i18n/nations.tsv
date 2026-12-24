@@ -1,0 +1,220 @@
+5	ALG	Algeriet	Algeriet
+6	ANG	Angola	Angola
+7	BEN	Benin	Benin
+8	BOT	Botswana	Botswana
+9	BFA	Burkina Faso	Burkina Faso
+10	BDI	Burundi	Burundi
+11	CMR	Cameroun	Cameroun
+12	CPV	Kap Verde	Kap Verde
+13	CTA	Den Centralafrikanske Republik	Centralafrikanske Rep.
+14	CHA	Tchad	Tchad
+15	DJI	Djibouti	Djibouti
+16	EGY	Egypten	Egypten
+17	EQG	Ækvatorialguinea	Ækvatorialguinea
+18	ETH	Etiopien	Etiopien
+19	GAB	Gabon	Gabon
+20	GAM	Gambia	Gambia
+21	GHA	Ghana	Ghana
+22	GUI	Guinea	Guinea
+23	GNB	Guinea-Bissau	Guinea-Bissau
+24	CIV	Elfenbenskysten	Elfenbenskysten
+25	KEN	Kenya	Kenya
+26	LES	Lesotho	Lesotho
+27	LBR	Liberia	Liberia
+28	LBY	Libyen	Libyen
+29	MAD	Madagaskar	Madagaskar
+30	MWI	Malawi	Malawi
+31	MLI	Mali	Mali
+32	MTN	Mauretanien	Mauretanien
+33	MRI	Mauritius	Mauritius
+34	MAR	Marokko	Marokko
+35	MOZ	Mozambique	Mozambique
+36	NAM	Namibia	Namibia
+37	NIG	Niger	Niger
+38	NGA	Nigeria	Nigeria
+39	RWA	Rwanda	Rwanda
+40	STP	São Tomé og Principe	São Tomé og Principe
+41	SEN	Senegal	Senegal
+42	SEY	Seychellerne	Seychellerne
+43	SLE	Sierra Leone	Sierra Leone
+44	SOM	Somalia	Somalia
+45	RSA	Sydafrika	Sydafrika
+46	SDN	Sudan	Sudan
+47	SWZ	Eswatini	Eswatini
+48	TAN	Tanzania	Tanzania
+49	CGO	Congo	Congo
+50	TOG	Togo	Togo
+51	TUN	Tunesien	Tunesien
+52	UGA	Uganda	Uganda
+53	COD	Den Demokratiske Republik Congo	DR Congo
+54	ZAM	Zambia	Zambia
+55	ZIM	Zimbabwe	Zimbabwe
+106	AFG	Afghanistan	Afghanistan
+107	BHR	Bahrain	Bahrain
+108	BAN	Bangladesh	Bangladesh
+109	BRU	Brunei	Brunei
+110	CHN	Kina	Kina
+111	HKG	Hongkong (Folkerepublikken Kina)	Hongkong (FR Kina)
+112	IND	Indien	Indien
+113	IDN	Indonesien	Indonesien
+114	IRN	Iran	Iran
+115	IRQ	Irak	Irak
+116	JPN	Japan	Japan
+117	JOR	Jordan	Jordan
+118	CAM	Cambodja	Cambodja
+119	KAZ	Kasakhstan	Kasakhstan
+120	KUW	Kuwait	Kuwait
+121	KGZ	Kirgisistan	Kirgisistan
+122	LAO	Laos	Laos
+123	LBN	Libanon	Libanon
+124	MAC	Macao (Folkerepublikken Kina)	Macao (FR Kina)
+125	MAS	Malaysia	Malaysia
+126	MDV	Maldiverne	Maldiverne
+127	MYA	Myanmar	Myanmar
+128	NEP	Nepal	Nepal
+129	PRK	Nordkorea	Nordkorea
+130	OMA	Oman	Oman
+131	PAK	Pakistan	Pakistan
+132	QAT	Qatar	Qatar
+133	KSA	Saudi Arabien	Saudi Arabien
+134	SGP	Singapore	Singapore
+135	KOR	Sydkorea	Sydkorea
+136	SRI	Sri Lanka	Sri Lanka
+137	SYR	Syrien	Syrien
+138	TPE	Kinesisk Taipei (Folkerepublikken Kina)	Kinesisk Taipei (FR Kina)
+139	TJK	Tadsjikistan	Tadsjikistan
+140	THA	Thailand	Thailand
+141	PHI	Philippinerne	Philippinerne
+142	TKM	Turkmenistan	Turkmenistan
+143	UAE	Forenede Arabiske Emirater	Emiraterne
+144	UZB	Usbekistan	Usbekistan
+145	VIE	Vietnam	Vietnam
+146	YEM	Yemen	Yemen
+359	ATG	Antigua og Barbuda	Antigua & Barbuda
+360	ARU	Aruba	Aruba
+361	BRB	Barbados	Barbados
+362	BLZ	Belize	Belize
+363	BER	Bermuda	Bermuda
+364	CAN	Canada	Canada
+365	CAY	Caymanøerne	Caymanøerne
+366	CRC	Costa Rica	Costa Rica
+367	CUB	Cuba	Cuba
+368	DMA	Dominica	Dominica
+370	SLV	El Salvador	El Salvador
+371	GRN	Grenada	Grenada
+373	GUA	Guatemala	Guatemala
+374	GUY	Guyana	Guyana
+375	HAI	Haiti	Haiti
+376	HON	Honduras	Honduras
+377	JAM	Jamaica	Jamaica
+379	MEX	Mexico	Mexico
+380	CUW	Curaçao	Curaçao
+381	NCA	Nicaragua	Nicaragua
+382	PAN	Panama	Panama
+383	PUR	Puerto Rico	Puerto Rico
+384	LCA	Saint Lucia	St. Lucia
+385	SKN	Saint Kitts og Nevis	St. Kitts & Nevis
+386	VIN	Saint Vincent og Grenadinerne	St. Vincent
+387	SUR	Surinam	Surinam
+388	BAH	Bahamas	Bahamas
+389	TRI	Trinidad og Tobago	Trinidad & Tobago
+390	USA	Amerikas Forenede Stater	USA
+752	ALB	Albanien	Albanien
+753	AND	Andorra	Andorra
+754	ARM	Armenien	Armenien
+755	AUT	Østrig	Østrig
+756	AZE	Aserbajdsjan	Aserbajdsjan
+757	BEL	Belgien	Belgien
+758	BLR	Belarus	Belarus
+759	BIH	Bosnien og Hercegovina	Bosnien-Hercegovina
+760	BUL	Bulgarien	Bulgarien
+761	CRO	Kroatien	Kroatien
+762	CYP	Cypern	Cypern
+763	CZE	Tjekkiet	Tjekkiet
+764	DEN	Danmark	Danmark
+765	ENG	England	England
+766	EST	Estland	Estland
+767	FRO	Færøerne	Færøerne
+768	FIN	Finland	Finland
+769	FRA	Frankrig	Frankrig
+770	GEO	Georgien	Georgien
+771	GER	Tyskland	Tyskland
+772	GRE	Grækenland	Grækenland
+773	HUN	Ungarn	Ungarn
+774	ISL	Island	Island
+775	ISR	Israel	Israel
+776	ITA	Italien	Italien
+777	LVA	Letland	Letland
+778	LIE	Liechtenstein	Liechtenstein
+779	LTU	Litauen	Litauen
+780	LUX	Luxembourg	Luxembourg
+781	MKD	Republikken Nordmakedonien	Nordmakedonien
+782	MLT	Malta	Malta
+783	MDA	Moldova	Moldova
+784	NED	Holland	Holland
+785	NIR	Nordirland	Nordirland
+786	NOR	Norge	Norge
+787	POL	Polen	Polen
+788	POR	Portugal	Portugal
+789	IRL	Republikken Irland	Irland
+790	ROU	Rumænien	Rumænien
+791	RUS	Rusland	Rusland
+792	SMR	San Marino	San Marino
+793	SCO	Skotland	Skotland
+794	SVK	Slovakiet	Slovakiet
+795	SVN	Slovenien	Slovenien
+796	ESP	Spanien	Spanien
+797	SWE	Sverige	Sverige
+798	SUI	Schweiz	Schweiz
+799	TUR	Tyrkiet	Tyrkiet
+800	UKR	Ukraine	Ukraine
+801	WAL	Wales	Wales
+802	SRB	Serbien	Serbien
+1435	AUS	Australien	Australien
+1437	FIJ	Fiji	Fiji
+1438	NZL	New Zealand	New Zealand
+1439	PNG	Papua Ny Guinea	Papua Ny Guinea
+1440	SOL	Salomonøerne	Salomonøerne
+1441	TAH	Tahiti	Tahiti
+1443	VAN	Vanuatu	Vanuatu
+1444	SAM	Samoa	Samoa
+1649	ARG	Argentina	Argentina
+1650	BOL	Bolivia	Bolivia
+1651	BRA	Brasilien	Brasilien
+1652	CHI	Chile	Chile
+1653	COL	Colombia	Colombia
+1654	ECU	Ecuador	Ecuador
+1655	PAR	Paraguay	Paraguay
+1656	PER	Peru	Peru
+1657	URU	Uruguay	Uruguay
+1658	VEN	Venezuela	Venezuela
+1662	PLE	Palæstina	Palæstina
+129504	ASA	Amerikansk Samoa	Amerikansk Samoa
+129505	MNG	Mongoliet	Mongoliet
+129508	GUM	Guam	Guam
+129511	ERI	Eritrea	Eritrea
+129514	AIA	Anguilla	Anguilla
+129517	VGB	De Britiske Jomfruøer	Britiske Jomfruøer
+129520	MSR	Montserrat	Montserrat
+129523	VIR	De Amerikanske Jomfruøer	De Amerikanske Jomfruøer
+129526	TCA	Turks- og Caicosøerne	Turks & Caicosøerne
+129532	NCL	Ny Kaledonien	Ny Kaledonien
+131012	BHU	Bhutan	Bhutan
+142527	DOM	Den Dominikanske Republik	Dominikanske Republik
+214394	GIB	Gibraltar	Gibraltar
+214395	BOE	Bonaire	Bonaire
+217945	KOS	Kosovo	Kosovo
+917496	GUF	Fransk Guyana	Fransk Guyana
+917498	GLP	Guadeloupe	Guadeloupe
+917502	MTQ	Martinique	Martinique
+917506	SMA	Sint Maarten	Sint Maarten
+917508	SMN	Saint Martin	St. Martin
+917510	REU	Réunion	Réunion
+918740	MAY	Mayotte	Mayotte
+919586	COM	Comorerne	Comorerne
+5626837	TLS	Østtimor	Østtimor
+13100103	ZAN	Zanzibar	Zanzibar
+13113220	SSD	Sydsudan	Sydsudan
+15064643	FSM	Mikronesien	Mikronesien
+62002127	MNE	Montenegro	Montenegro
+82082526	BLM	Saint Barthélemy	Saint Barthélemy

@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 1.0.3 – 2026-12-24
+
+### Corregido
+- **Al hacer clic se abre el jugador correcto.** La lista se movía un poco al abrirse el perfil, así que podía abrirse el jugador de al lado. El doble clic también está corregido.
+- **Los países aparecen en el idioma de la app.** Antes salían siempre en el idioma de FM. Puedes buscar por ambos nombres y por el código (p. ej. DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Corregido

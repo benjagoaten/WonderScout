@@ -20,3 +20,6 @@ date-calibration*.json
 
 # Secret: the Discord webhook for the feedback button (copy feedback.example.json to make one)
 config/feedback.json
+
+# screenshots for Reddit etc. (local only)
+promo/

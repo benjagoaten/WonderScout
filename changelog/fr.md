@@ -1,5 +1,11 @@
 # Journal des modifications
 
+## 1.0.3 – 2026-12-24
+
+### Corrigé
+- **Un clic ouvre le bon joueur.** La liste bougeait un peu à l'ouverture du profil, et le joueur d'à côté pouvait s'ouvrir à la place. Le double-clic est corrigé aussi.
+- **Les pays s'affichent dans la langue de l'appli.** Ils étaient toujours dans la langue de FM. Tu peux chercher avec les deux noms et avec le code (ex. DEN).
+
 ## 1.0.2 – 2026-12-17
 
 ### Corrigé

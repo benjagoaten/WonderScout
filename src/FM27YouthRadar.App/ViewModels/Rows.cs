@@ -151,7 +151,7 @@ public sealed class PlayerRow : Mvvm.ObservableObject
     public int? Age => Player.Age;
     public string AgeText => L.F("{0} år", Player.Age is int a ? a.ToString() : "?");
     public string NationCode => Player.Nation?.Code ?? "?";
-    public string NationName => Player.Nation?.Name ?? "?";
+    public string NationName => Player.Nation?.DisplayName ?? "?";
     public string ClubName => Player.Club?.Name ?? L.T("Ingen klub");
     public short CA => Player.CurrentAbility;
     public short PA => Player.PotentialAbility;
@@ -319,7 +319,7 @@ public sealed class CohortNationRow(Nation nation, IReadOnlyList<PlayerRow> play
 {
     public Nation Nation { get; } = nation;
     public IReadOnlyList<PlayerRow> Players { get; } = players;   // best score first
-    public string NationName => Nation.Name;
+    public string NationName => Nation.DisplayName;
     public int Count => Players.Count;
     public int WorldClass { get; } = players.Count(p => p.Tier == TalentTier.WorldClass);
     public int Stars { get; } = players.Count(p => p.Tier == TalentTier.Star);

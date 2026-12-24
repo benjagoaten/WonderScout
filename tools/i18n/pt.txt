@@ -584,3 +584,8 @@
 604|Legal!
 605|Ver todas as mudanças
 606|Rostos para os regens: o WonderScout funciona com o face pack NG_Regens. Rode-o e depois clique em Recarregar aqui.
+607|Técnico do {0}
+608|Olheirando no Football Manager 27
+609|Temporada {0}/{1} · {2}
+610|Aguardando o FM27
+611|Mostrar no meu perfil do Discord que uso o WonderScout (clube, temporada e data)

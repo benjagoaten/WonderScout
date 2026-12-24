@@ -21,6 +21,8 @@ public sealed class AppSettings
     public bool NotifyWonderkids { get; set; } = true;
     public bool NotifyHiddenGems { get; set; } = true;
     public bool WindowsNotifications { get; set; } = true;
+    /// <summary>Show "Playing WonderScout" with club, season and date on the user's Discord profile.</summary>
+    public bool DiscordPresence { get; set; } = true;
     /// <summary>True once the welcome guide has been seen (closed, skipped or finished).</summary>
     public bool WelcomeDone { get; set; }
     /// <summary>The app version whose patch notes were last shown ("What's new" appears once after each update).</summary>
